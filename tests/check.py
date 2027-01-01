@@ -43,7 +43,7 @@ class Numbrilend(unittest.TestCase):
         self.page.keyboard.press("Escape")
         self.find("#go").click()
         check_text()
-        self.find("#challengeToggle").click()
+        self.start_prediction()
         check_text()
         self.find("#finishExercise").click()
         self.find("#additionStart").click()
@@ -96,7 +96,7 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#plus")).to_be_disabled()
         self.find("#rangeChoice").select_option("9")
         expect(self.find("#num")).to_have_text("9")
-        self.find("#challengeToggle").click()
+        self.start_prediction()
         self.find("#clue").click()
         expect(self.find("#challengeText")).to_contain_text("+ 1")
         self.find("#additionStart").click()
@@ -128,7 +128,7 @@ class Numbrilend(unittest.TestCase):
         field.fill("6")
         field.press("Enter")
         expect(self.find("#num")).to_have_text("6")
-        self.find("#challengeToggle").click()
+        self.start_prediction()
         expect(field).to_be_hidden()
 
     def test_loendamine(self):
@@ -183,7 +183,7 @@ class Numbrilend(unittest.TestCase):
         self.find("#rangeChoice").select_option("1000")
         self.choose(777)
         check_fit("loendur")
-        self.find("#challengeToggle").click()
+        self.start_prediction()
         check_fit("ennustus")
         self.page.set_viewport_size(dict(width=320, height=568))
         self.find("#keys button").first.click()
@@ -206,18 +206,46 @@ class Numbrilend(unittest.TestCase):
         self.find("#clue").click()
         check_fit("lahutamine")
 
-    def test_ennustus(self):
+    def start_prediction(self, limit=50):
         self.find("#challengeToggle").click()
+        self.find(f'#predictionRange button[value="{limit}"]').click()
+        expect(self.find("#guess")).to_be_editable()
+
+    def test_ennustamise_piirid(self):
+        self.page.evaluate("""() => {
+            const generate = makeQuestions
+            makeQuestions = limit => {
+                let i = 0
+                return generate(limit, () => i++ ? 0 : .99999)
+            }
+        }""")
+        for limit in (10, 20, 50, 100, 1000):
+            self.start_prediction(limit)
+            expect(self.find("#num")).to_have_text(str(limit-1))
+            for digit in str(limit):
+                self.find("#keys").get_by_text(digit, exact=True).click()
+            self.find("#checkAnswer").click()
+            expect(self.find("#num")).to_have_text("1 000" if limit==1000 else str(limit))
+            self.find("#finishExercise").click()
+
+    def test_ennustus(self):
+        self.start_prediction()
         expect(self.find("#plus")).to_be_hidden()
         guess = self.find("#guess")
         check = self.find("#checkAnswer")
         for value in ("", "1.5", "-1", "100"):
             guess.fill(value)
             expect(check).to_be_disabled()
-        start = int(self.find("#num").text_content())
-        self.assertTrue(1 <= start <= 45)
+        seen = []
         for step in range(1, 6):
-            answer = start + step
+            expect(guess).to_be_editable()
+            current = int(self.find("#num").text_content())
+            self.assertTrue(1 <= current < 50)
+            self.assertNotIn(current, seen)
+            if seen:
+                self.assertGreater(abs(current - seen[-1]), 1)
+            seen.append(current)
+            answer = current + 1
             guess.fill("1")
             check.click()
             expect(self.find("#feedback")).to_have_text("✗ 1 on vale. Proovi uuesti!")
@@ -228,6 +256,7 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#num")).to_have_text(str(answer))
             expect(self.find("#feedback")).to_have_text(f"✓ Õige! {answer}")
             expect(check).to_be_disabled()
+        self.assertTrue(any(x % 10 == 9 for x in seen))
         expect(self.find("#challengeProgress")).to_have_text("VIIS SAMMU TEHTUD.")
         self.find("#newChallenge").click()
         expect(guess).to_be_editable()

@@ -161,6 +161,14 @@ footer label{font-size:13px}
 @media(max-width:1050px){nav button{padding:0 6px;font-size:13px}nav span{display:none}}
 @media(max-width:760px){nav button{font-size:clamp(10px,2.7vw,13px);padding:0 1px}}
 @media(max-width:359px){nav{gap:1px}nav button{font-size:9px}}
+#predictionRange button{min-width:88px}
+.challenge-mode #board{container-type:inline-size}
+.challenge-mode article{font-size:clamp(10px,3cqw,15px)}
+.challenge-mode .dots{max-width:90%}
+@container (max-width:415px){
+  #board:has(article:nth-child(2):not([hidden])) article{font-size:2.7cqw;padding-inline:0}
+  #board:has(article:first-child:not([hidden])) article{font-size:2.18cqw}
+}
 </style>
 <header>
 <div class="logo"><svg width="35" height="32" viewBox="0 0 36 32" aria-hidden="true"><path fill="#087856" d="M1 12 35 1 21 31 15 18Z"/><path fill="#a2dfc1" d="M15 18 35 1 11 22 9 29Z"/></svg>NUMBRILEND</div>
@@ -194,6 +202,14 @@ footer label{font-size:13px}
 <div class="row"><label for="rangeChoice">VAHEMIK</label><select id="rangeChoice" aria-label="ÕPPEVAHEMIK"><option value="auto">AUTO</option><option value="9">1–9</option><option value="99">1–99</option><option value="999">1–999</option><option value="1000">1–1 000</option></select><button id=jump>VALI ARV</button></div>
 <button id=reset aria-label="Alusta ühest">↺</button><button id=minus>−1</button><button id=go>▶︎ Alusta</button><button id=plus>+1</button>
 </footer>
+<dialog id="predictionRange" aria-labelledby="rangeTitle">
+  <div id="rangeTitle">VALI ENNUSTAMISE VAHEMIK</div>
+  <form method="dialog">
+    <button value="10">1–10</button><button value="20">1–20</button>
+    <button value="50">1–50</button><button value="100">1–100</button>
+    <button value="1000">1–1 000</button><button value="">TAGASI</button>
+  </form>
+</dialog>
 <dialog id="limits" aria-label="LIITMINE">
   <form id="limitForm">
     <label for="limit"><span id="limitLabel">SUURIM SUMMA</span> <output for="limit" id="limitValue">10</output></label>
@@ -274,7 +290,7 @@ for(const ch of fmt(n)){
   digit.style.color=cards[place--].style.getPropertyValue("--c")
   num.append(digit)
 }
-const visibleLimit=challengeOn?50:rangeChoice.value==="auto"?n:maximum()
+const visibleLimit=challengeOn?n:rangeChoice.value==="auto"?n:maximum()
 cards.forEach((card,j)=>card.hidden=10**j>visibleLimit)
 word.textContent=spell(n)
 minus.disabled=n===1
@@ -436,7 +452,7 @@ function updateChallenge(){
   challengeProgress.textContent=complete?"VIIS SAMMU TEHTUD.":"SAMM "+(stepsDone+1)+" / "+steps
   guessForm.hidden=complete
   guess.disabled=complete
-  checkButton.disabled=complete||!/^\d{1,3}$/.test(guess.value)||!guess.validity.valid
+  checkButton.disabled=complete||!/^\d{1,4}$/.test(guess.value)||!guess.validity.valid
   newChallenge.hidden=!complete
   clue.hidden=complete
   if(complete){
@@ -445,6 +461,24 @@ function updateChallenge(){
   }
 }
 
+const predictionRange=document.getElementById("predictionRange")
+let predictionLimit=50
+let questions=[]
+function makeQuestions(limit,random=Math.random){
+  const pool=Array.from({length:limit-1},(_,i)=>i+1)
+  const pick=list=>list[Math.floor(random()*list.length)]
+  // Üks juhuslik samm harjutab üleminekut uude kümnesse.
+  const boundary=pick(pool.filter(x=>x%10===9))
+  const position=Math.floor(random()*steps)
+  const round=[]
+  for(let i=0;i<steps;i++){
+    const choices=pool.filter(x=>x!==boundary&&!round.includes(x)
+      &&(!i||Math.abs(x-round[i-1])>1)
+      &&(i!==position-1||Math.abs(x-boundary)>1))
+    round.push(i===position?boundary:pick(choices))
+  }
+  return round
+}
 function showQuestion(){
   challengeText.textContent=""
   challengeTitle.classList.toggle("sum",operation)
@@ -463,6 +497,7 @@ function showQuestion(){
     }
     challengeTitle.innerHTML='<span style="color:var(--green)">'+n+'</span> '+operation+' <span style="color:var(--blue)">'+Math.abs(offset)+'</span> = ?'
   }else{
+    manual(questions[stepsDone])
     challengeTitle.textContent="Mis arv tuleb järgmiseks?"
   }
   updateChallenge()
@@ -493,25 +528,23 @@ checkButton.onclick=()=>{
     if(operation==="−")groups.classList.add("solved")
     else combine()
     challengeTitle.textContent=expression()+" = "+answer
-  }else manual(answer)
+  }else{
+    manual(answer)
+    challengeTitle.textContent="ÕIGE VASTUS"
+  }
   updateChallenge()
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
     stars.animate([{transform:"scale(1.12)"},{transform:"none"}],350)
   if(stepsDone===steps){newChallenge.focus();return}
-  if(operation){
-    guess.disabled=true
-    keypad.inert=true
-    clue.disabled=true
-    advanceTimer=setTimeout(()=>{
-      unlock()
-      feedback.textContent=""
-      showQuestion()
-      guess.focus()
-    },1050)
-  }else{
+  guess.disabled=true
+  keypad.inert=true
+  clue.disabled=true
+  advanceTimer=setTimeout(()=>{
+    unlock()
+    feedback.textContent=""
     showQuestion()
     guess.focus()
-  }
+  },1050)
 }
 function unlock(){
   clearTimeout(advanceTimer)
@@ -548,18 +581,27 @@ function startChallenge(mode){
   challengeOn=true
   operation=mode
   selectMode(operation==="−"?subtractButton:operation?additionButton:challengeToggle)
-  guess.max=operation?100:99
+  guess.max=operation?100:predictionLimit
   stepsDone=0
   guess.value=""
   feedback.textContent=""
   if(!operation){
     offset=1
-    manual(1+Math.floor(Math.random()*45))
+    questions=makeQuestions(predictionLimit)
   }
   showQuestion()
   guess.focus()
 }
-challengeToggle.onclick=()=>{if(!challengeOn||operation)startChallenge(null)}
+challengeToggle.onclick=()=>{
+  stop()
+  predictionRange.returnValue=""
+  predictionRange.showModal()
+}
+predictionRange.onclose=()=>{
+  if(!predictionRange.returnValue)return
+  predictionLimit=Number(predictionRange.returnValue)
+  startChallenge(null)
+}
 countMode.onclick=document.getElementById("finishExercise").onclick=()=>{
   if(!challengeOn)return
   unlock()
