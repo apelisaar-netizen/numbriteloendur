@@ -221,6 +221,7 @@ body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!i
 #quest{background:white;border-radius:24px;padding:clamp(8px,2.5dvh,28px) 2%;display:grid;gap:clamp(6px,2dvh,20px)}
 #instruction{font-size:clamp(16px,min(5vw,4dvh),30px);margin:0}
 #task{font-size:clamp(21px,min(7vw,8dvh),64px);color:var(--green)}
+.answer-slot{display:inline-grid;place-items:center;min-width:1.05em;min-height:1.05em;border:3px solid #ef76ae;border-radius:10px;background:#fff5fa;color:#8f2d62;line-height:1}
 #play button{background:#e5effb}
 #answers button,#task button{font-size:clamp(18px,5vw,32px);min-width:44px;padding:0 9px;min-height:clamp(44px,9dvh,80px)}
 #play .primary,#settings .primary,#play button.matched{background:var(--green);color:white;opacity:1}
@@ -232,6 +233,7 @@ body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!i
 .cluster i.blank{background:#e3e8ec}
 #task .place{display:grid;gap:4px;background:#f6f7fa;border-radius:14px;padding:5px;flex:1;max-width:160px}
 .place small{font-size:clamp(10px,2.6vw,16px)}
+.place input{width:100%;min-width:0;box-sizing:border-box;text-align:center;font-size:clamp(22px,6vw,42px);font-weight:800;border:2px solid #9db5ca;border-radius:9px;padding:3px;background:#fff;color:inherit}
 #answers.line{flex-wrap:nowrap;gap:0;position:relative;background:linear-gradient(transparent 48%,#7998b5 48% 52%,transparent 52%)}
 #answers.line button{min-width:0;flex:1;padding:0;font-size:clamp(12px,3.6vw,23px);border-radius:8px;margin:1px}
 #answers.memory{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -279,8 +281,8 @@ body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!i
 <label>ÜLESANDEID<select name="lengthChoice"><option>3</option><option>4</option><option selected>5</option></select></label>
 <label>ARVUD KUNI<select name="cap"><option>10</option><option selected>20</option><option>50</option><option>100</option><option>1000</option></select></label>
 <label>RASKUSASTE<select name="difficulty"><option value="1">LIHTNE</option><option value="2">KESKMINE</option><option value="3">RASKE</option></select></label>
-<label>TÄPPE NÄEB<select name="seconds"><option value="0.5">0,5 S</option><option value="1">1 S</option><option value="2" selected>2 S</option><option value="4">4 S</option></select></label>
-<label>TÄPPE KUNI<select name="dots"><option>5</option><option selected>10</option><option>20</option></select></label>
+<label>TÄPPIDE NÄITAMISE AEG<select name="seconds"><option value="0.5">0,5 S</option><option value="1">1 S</option><option value="2">2 S</option><option value="4">4 S</option><option value="6">6 S</option><option value="8" selected>8 S</option></select></label>
+<label>SUURIM TÄPPIDE ARV<select name="dots"><option>5</option><option selected>10</option><option>20</option></select></label>
 <label>LUBA VIHJEID<input type="checkbox" name="help" checked></label>
 <button type="button" id="cancelPrefs">TAGASI</button><button class="primary">SALVESTA</button>
 </form></dialog>
@@ -765,7 +767,7 @@ const lobby=$("lobby"),play=$("play"),task=$("task"),answers=$("answers"),result
   title=$("instruction"),variant=$("variant"),tip=$("tip"),again=$("again"),advice=$("advice"),
   form=$("preferences"),settings=$("settings"),audio=document.createElement("audio")
 play.append(audio)
-const names=["LOENDAMINE","ENNUSTAMINE","LIITMINE","LAHUTAMINE","PUUDUV ARV","VÕRDLEMINE","LEIA PAARILINE","MITU ON?","JÄRJESTA","ARVUKIIR","EHITA ARV","KUULA JA LEIA","MÄLUMÄNG","LEIA REEGEL","ÕPETAJA SEADED"]
+const names=["LOENDAMINE","ENNUSTAMINE","LIITMINE","LAHUTAMINE","ARVUJADA LÜNK","VÕRDLUSMÄRK","PUUDUV LIIDETAV","MITU TÄPPI NÄGID?","JÄRJESTA","ARVUKIIR","EHITA ARV","KUULA JA LEIA","MÄLUMÄNG","LEIA REEGEL","ÕPETAJA SEADED"]
 const icons=["🔢","❓","➕","➖","🧩","⚖️","🤝","👀","🪜","📏","🧱","🔊","🃏","🔍","⚙️"]
 const colors=["#d4f1e4","#dfeaff","#ffebbc","#ffdeda","#eae1ff"]
 const modes={
@@ -925,12 +927,12 @@ function report(ok,text){
   result.textContent=text
 }
 function wrong(){report(false,"✗ VALE. PROOVI UUESTI!")}
-function correct(){
+function correct(message="✓ ÕIGE!"){
   if(locked)return
   locked=true
   score++
   stars()
-  report(true,"✓ ÕIGE!")
+  report(true,message)
   task.inert=answers.inert=true
   if(game===11)audio.pause()
   tip.hidden=advice.hidden=true
@@ -997,7 +999,7 @@ function sequence(mode){
   const row=list(length,i=>double?base*2**i:base+i*gap)
   if(mode===1)row.reverse()
   const holes=rule?[length-1]:mode===5?[1,3]:[rand(3)]
-  title.textContent=rule?"MIS ARV TULEB JÄRGMISEKS?":"MIS ARV ON PUUDU?"
+  title.textContent=rule?"MIS ARV TULEB JÄRGMISEKS?":"LEIA PUUDUV ARV ARVUJADAS."
   advice.textContent=double?"LIIDA ARV ISEENDALE.":(mode===1?"LAHUTA ":"LIIDA ")+gap
   function next(){
     task.replaceChildren()
@@ -1017,37 +1019,44 @@ function sequence(mode){
   next()
 }
 function compare(){
-  const max=Math.min(cap,[10,20,100][level-1])
+  const max=Math.min(cap,[10,100,1000][level-1])
   const a=target(max),b=rand(4)===1?a:rand(max)
-  title.textContent="VALI ÕIGE MÄRK"
-  task.textContent=a+" ? "+b
+  const sign=a===b?"=":a<b?"<":">"
+  title.textContent="VALI VÕRDLUSMÄRK."
+  task.replaceChildren()
+  const left=document.createElement("span"),slot=document.createElement("span"),right=document.createElement("span")
+  left.textContent=a;right.textContent=b;slot.className="answer-slot";slot.textContent="□"
+  slot.setAttribute("aria-label","VÕRDLUSMÄRGI KOHT")
+  task.append(left,slot,right)
   advice.className="row"
-  if(max<=20){dots(advice,a);advice.append(" ? ");dots(advice,b)}
-  else advice.textContent="VÕRDLE ESMALT KÜMNELISI."
-  choose(a===b?"=":a<b?"<":">",["<","=",">"])
+  if(max<=20){dots(advice,a);advice.append(" □ ");dots(advice,b)}
+  else advice.textContent=max<=100?"VÕRDLE KÜMNELISI JA ÜHELISI.":"VÕRDLE ALUSTADES SUURIMAST JÄRGUST."
+  choose(sign,["<","=",">"],()=>{slot.textContent=sign;correct("✓ ÕIGE. "+a+(sign==="<"?" ON VÄIKSEM KUI ":sign==="="?" ON VÕRDNE ARVUGA ":" ON SUUREM KUI ")+b+".")})
 }
 function pair(total){
   const a=target(total-1),x=total-a
-  title.textContent="LEIA PUUDUV ARV"
-  task.textContent=a+" + ? = "+total
-  if(total<=20)dots(task,a,total)
-  advice.textContent=total<=20?"LOE TÜHJAD KOHAD.":"LEIA ESMALT JÄRGMINE TÄISKÜMME."
-  choose(x,optionsFor(x,total,0))
+  title.textContent="LEIA PUUDUV LIIDETAV."
+  task.replaceChildren()
+  const start=document.createElement("span"),slot=document.createElement("span")
+  start.textContent=a+" + ";slot.className="answer-slot";slot.textContent="□";slot.setAttribute("aria-label","PUUDUVA LIIDETAVA KOHT")
+  task.append(start,slot,document.createTextNode(" = "+total))
+  advice.textContent=total<=20?"LIIDETAV + LIIDETAV = SUMMA.":"LAHUTA TEADAOLEV LIIDETAV SUMMAST."
+  choose(x,optionsFor(x,total,0),()=>{slot.textContent=x;correct("✓ ÕIGE. "+a+" + "+x+" = "+total+". SUMMA ON "+total+".")})
 }
 function flash(){
   const max=+form.elements.dots.value,x=target(max)
   tip.hidden=true
   function reveal(){
     report(false,"")
-    title.textContent="JÄTA TÄPID MEELDE!"
+    title.textContent="VAATA TÄPPE. JÄTA ARV MEELDE."
     task.replaceChildren()
     answers.replaceChildren()
     dots(task,x)
     timeout=setTimeout(()=>{
       task.replaceChildren()
-      title.textContent="MITU TÄPPI OLI?"
+      title.textContent="MITU TÄPPI NÄGID?"
       choose(x,optionsFor(x,max))
-      if(help)button(task,"NÄITA UUESTI",reveal)
+      if(help)button(task,"NÄITA TÄPPE UUESTI",reveal)
     },+form.elements.seconds.value*1000)
   }
   reveal()
@@ -1102,37 +1111,33 @@ function numberLine(mode){
   })
 }
 function build(){
-  const x=target(cap)
-  title.textContent="EHITA ARV "+x
-  const digits=String(x).split("").map(Number)
-  const made=digits.map(()=>0)
-  advice.textContent=digits.map((v,i)=>v*10**(digits.length-i-1)).filter(Boolean).join(" + ")
-  made.forEach((v,i)=>{
-    const place=digits.length-i-1
-    const name=["ÜHELISED","KÜMNELISED","SAJALISED","TUHANDELISED"][place]
-    const group=document.createElement("div")
+  const x=target(cap),digits=String(x).padStart(4,"0").split("").map(Number)
+  const places=["TUHANDELINE","SAJALINE","KÜMNELINE","ÜHELINE"]
+  const placeLabels=["TUHANDELISED","SAJALISED","KÜMNELISED","ÜHELISED"]
+  const plural=["TUHANDELIST","SAJALIST","KÜMNELIST","ÜHELIST"]
+  title.textContent="MOODUSTA ARV JÄRKUDE KAUPA."
+  advice.hidden=false;tip.hidden=true
+  advice.textContent="MOODUSTA ARV: "+digits.map((d,i)=>d+" "+(d===1?places[i]:plural[i])).join(", ")+". "
+  const inputs=[]
+  digits.forEach((digit,i)=>{
+    const group=document.createElement("label")
     group.className="place"
-    group.style.color=["var(--green)","var(--blue)","#b92b39","#7642b6"][place]
-    const label=document.createElement("small")
-    label.textContent=name
-    group.append(label)
-    const plus=button(group,"+",()=>changeDigit(1))
-    const value=document.createElement("b")
-    group.append(value)
-    const minus=button(group,"−",()=>changeDigit(-1))
-    plus.setAttribute("aria-label","LISA • "+name)
-    minus.setAttribute("aria-label","VÕTA ÄRA • "+name)
-    function changeDigit(delta){
-      made[i]+=delta
-      value.textContent=made[i]
-      minus.disabled=made[i]===0
-      plus.disabled=made[i]===(place===3?1:9)
-      report(false,"")
-    }
-    changeDigit(0)
-    task.append(group)
+    group.style.color=["#7642b6","#b92b39","var(--blue)","var(--green)"][i]
+    const caption=document.createElement("small")
+    caption.textContent=placeLabels[i]
+    const input=document.createElement("input")
+    input.type="number";input.inputMode="numeric";input.min="0";input.max=i===0?"1":"9";input.value="0"
+    input.setAttribute("aria-label",places[i]+" JÄRGU NUMBER")
+    input.addEventListener("input",()=>{input.value=input.value.slice(-1);report(false,"")})
+    group.append(caption,input);task.append(group);inputs.push(input)
   })
-  button(answers,"KONTROLLI",()=>Number(made.join(""))===x?correct():wrong()).className="primary"
+  button(answers,"KONTROLLI",()=>{
+    const values=inputs.map(input=>Math.max(0,Math.min(+input.max,Number(input.value)||0)))
+    if(values.some((v,i)=>String(v)!==inputs[i].value))inputs.forEach((input,i)=>input.value=values[i])
+    if(Number(values.join(""))!==x)return wrong()
+    const expanded=digits.map((d,i)=>d*10**(3-i)).filter(Boolean).join(" + ")
+    correct("✓ ÕIGE. "+expanded+" = "+x+".")
+  }).className="primary"
 }
 function listen(){
   const max=Math.min(100,cap),x=target(max)
