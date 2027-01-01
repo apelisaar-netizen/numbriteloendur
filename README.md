@@ -30,7 +30,8 @@ Liitmisel ja lahutamisel on täpid viiekaupa rühmades. Pikemates ridades eralda
 | Nupp | Mida see teeb? |
 | --- | --- |
 | **+1 / −1** | Liigub ühe arvu võrra edasi või tagasi. |
-| **Alusta / Paus** | Käivitab või peatab loendamise fikseeritud kiirusega. |
+| **Alusta / Paus** | Käivitab või peatab loendamise valitud kiirusega. |
+| **KIIRUS** | Vali enne alustamist või loendamise ajal, kui kaua iga arv püsib ekraanil. 🐢 5 s · 🚶 2 s · 🐇 1 s (vaikimisi) · 🚗 0,5 s · ✈️ 0,2 s. |
 | **↺** | Viib loenduri tagasi arvule 1. |
 | **Suur arv** | Puuduta arvu ja kirjuta soovitud arv valitud vahemikus. |
 

@@ -173,6 +173,18 @@ body.finished #stage{grid-template-columns:1fr;justify-items:center}
 .finished #visual > :not(#exerciseActions){display:none}
 .finished #challenge{grid-row:1;grid-template-columns:1fr;width:min(100%,440px);gap:12px;padding:18px}
 .finished #feedback{font-size:clamp(22px,5vw,32px)}
+#speeds{display:flex;justify-content:center;gap:6px}
+#speeds button{min-width:44px;padding:0 6px;font-size:22px}
+#speeds [aria-pressed=true]{background:#d6f4e7;box-shadow:inset 0 0 0 3px var(--green)}
+@media(max-width:940px){#speeds{width:100%}}
+@media(max-height:510px){footer .row{width:auto}footer{max-width:none}}
+@media(max-width:635px) and (min-height:511px) and (max-height:700px){
+ body:not(.challenge-mode){--gap:4px}
+ body:not(.challenge-mode) #numberArea{font-size:10dvh}
+ body:not(.challenge-mode) article{padding:4px 2px}
+ body:not(.challenge-mode) #word{font-size:12px}
+}
+@media(max-height:350px){body:not(.challenge-mode){--gap:3px}}
 </style>
 <header>
 <div class="logo"><svg width="35" height="32" viewBox="0 0 36 32" aria-hidden="true"><path fill="#087856" d="M1 12 35 1 21 31 15 18Z"/><path fill="#a2dfc1" d="M15 18 35 1 11 22 9 29Z"/></svg>NUMBRILEND</div>
@@ -203,6 +215,13 @@ body.finished #stage{grid-template-columns:1fr;justify-items:center}
 </section>
 </main>
 <footer>
+<div id="speeds" role="group" aria-label="LOENDAMISE KIIRUS">
+<button value="5" aria-label="KILPKONN · 5 S" title="KILPKONN · 5 S" aria-pressed="false">🐢</button>
+<button value="2" aria-label="JALUTAJA · 2 S" title="JALUTAJA · 2 S" aria-pressed="false">🚶</button>
+<button value="1" aria-label="JÄNES · 1 S" title="JÄNES · 1 S" aria-pressed="true">🐇</button>
+<button value="0.5" aria-label="AUTO · 0,5 S" title="AUTO · 0,5 S" aria-pressed="false">🚗</button>
+<button value="0.2" aria-label="LENNUK · 0,2 S" title="LENNUK · 0,2 S" aria-pressed="false">✈️</button>
+</div>
 <div class="row"><label for="rangeChoice">VAHEMIK</label><select id="rangeChoice" aria-label="ÕPPEVAHEMIK"><option value="auto">AUTO</option><option value="9">1–9</option><option value="99">1–99</option><option value="999">1–999</option><option value="1000">1–1 000</option></select></div>
 <button id=reset aria-label="Alusta ühest">↺</button><button id=minus>−1</button><button id=go>▶︎ Alusta</button><button id=plus>+1</button>
 </footer>
@@ -239,7 +258,13 @@ const rangeChoice=document.getElementById("rangeChoice")
 const maximum=()=>challengeOn||rangeChoice.value==="auto"?1000:Number(rangeChoice.value)
 rangeChoice.onchange=()=>manual(Math.min(n,maximum()))
 const steps=5
-const speed=()=>1
+const tempos=document.querySelectorAll("#speeds button")
+let rate=1
+const speed=()=>rate
+for(const button of tempos)button.onclick=()=>{
+  rate=1/Number(button.value)
+  for(const option of tempos)option.setAttribute("aria-pressed",option===button)
+}
 const cards='ühelised kümnelised sajalised tuhandelised'.split(' ').map((name,j)=>{
 let a=document.createElement('article'),c=['#087856','#2262ac','#bc3940','#7744ae'][j]
 a.style.cssText='--c:'+c+';--t:'+c+'18'

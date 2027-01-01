@@ -154,6 +154,21 @@ class Numbrilend(unittest.TestCase):
         self.page.clock.run_for(1500)
         expect(self.find("#num")).to_have_text("2")
 
+    def test_kiirus(self):
+        self.page.clock.install()
+        buttons = self.find("#speeds button")
+        expect(buttons.nth(2)).to_have_attribute("aria-pressed", "true")
+        buttons.first.click()
+        self.find("#go").click()
+        self.page.clock.run_for(4200)
+        expect(self.find("#num")).to_have_text("1")
+        self.page.clock.run_for(900)
+        expect(self.find("#num")).to_have_text("2")
+        buttons.last.click()
+        self.page.clock.run_for(1050)
+        self.assertIn(self.find("#num").inner_text(), ("7", "8"))
+        expect(self.find("#speeds [aria-pressed=true]")).to_have_count(1)
+
     def test_ekraanid(self):
         sizes = [(320, 568), (360, 640), (390, 844), (412, 915),
                  (568, 320), (667, 375), (844, 390), (768, 1024),
