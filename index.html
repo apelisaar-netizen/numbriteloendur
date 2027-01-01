@@ -236,18 +236,12 @@ body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!i
 .place input{width:100%;min-width:0;box-sizing:border-box;text-align:center;font-size:clamp(22px,6vw,42px);font-weight:800;border:2px solid #9db5ca;border-radius:9px;padding:3px;background:#fff;color:inherit}
 #answers.line{flex-wrap:nowrap;gap:0;position:relative;background:linear-gradient(transparent 48%,#7998b5 48% 52%,transparent 52%)}
 #answers.line button{min-width:0;flex:1;padding:0;font-size:clamp(12px,3.6vw,23px);border-radius:8px;margin:1px}
-#answers.memory{display:grid;grid-template-columns:repeat(3,1fr)}
-#answers.memory button{font-size:clamp(11px,3vw,22px);padding:2px;overflow-wrap:anywhere;--ball:min(3vw,2.7dvh);display:grid;place-content:center}
-#answers.memory button.open{background:#fff0c4}
-#answers.memory button:disabled{opacity:1}
 @media(max-height:480px){
  #play,#quest{gap:4px} #quest{padding:4px}
  #playTop button,#variant,#tools button{min-height:36px}
  #task button,#answers button{min-height:36px;font-size:18px}
- #answers.memory{grid-template-columns:repeat(4,1fr)}
  #play{font-size:13px}
 }
-#answers.memory:has(button:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}
 #play button.matched{background:var(--green)}
 #task .place button{color:inherit}
 #task .cluster i.blank{background:#e3e8ec}
@@ -767,15 +761,14 @@ const lobby=$("lobby"),play=$("play"),task=$("task"),answers=$("answers"),result
   title=$("instruction"),variant=$("variant"),tip=$("tip"),again=$("again"),advice=$("advice"),
   form=$("preferences"),settings=$("settings"),audio=document.createElement("audio")
 play.append(audio)
-const names=["LOENDAMINE","ENNUSTAMINE","LIITMINE","LAHUTAMINE","ARVUJADA LÜNK","VÕRDLUSMÄRK","PUUDUV ARV LIITMISTEHTES","MITU TÄPPI NÄGID?","JÄRJESTA","ARVUKIIR","EHITA ARV","KUULA JA LEIA","MÄLUMÄNG","LEIA REEGEL","ÕPETAJA SEADED"]
-const icons=["🔢","❓","➕","➖","🧩","⚖️","🤝","👀","🪜","📏","🧱","🔊","🃏","🔍","⚙️"]
+const names=["LOENDAMINE","ENNUSTAMINE","LIITMINE","LAHUTAMINE","ARVUJADA LÜNK","VÕRDLUSMÄRK","PUUDUV ARV LIITMISTEHTES","MITU TÄPPI NÄGID?","JÄRJESTA","ARVUKIIR","EHITA ARV","KUULA JA LEIA","LEIA REEGEL","ÕPETAJA SEADED"]
+const icons=["🔢","❓","➕","➖","🧩","⚖️","🤝","👀","🪜","📏","🧱","🔊","🔍","⚙️"]
 const colors=["#d4f1e4","#dfeaff","#ffebbc","#ffdeda","#eae1ff"]
 const modes={
   4:["EDASI","TAGASI","KAHEKAUPA","VIIEKAUPA","KÜMNEKAUPA","KAKS LÜNKA"],
   6:["KUNI 5","KUNI 10","KUNI 20","KUNI 100","KUNI 1000"],
   8:["KASVAV","KAHANEV"],9:["ARVUD","JAOTISED","LIIDA","LAHUTA"],
-  12:["TÄPID","ARVSÕNAD","LIITMINE","LAHUTAMINE","SUMMA 10"],
-  13:["EDASI","TAGASI","KAHEKORDISTA"]
+  12:["EDASI","TAGASI","KAHEKORDISTA"]
 }
 let game,score,locked,timeout,cap,level,help,previous
 const key="numbrilend-v1"
@@ -846,7 +839,7 @@ function home(){
 $("back").onclick=$("leave").onclick=home
 names.forEach((name,i)=>{
   const tile=button($("tiles"),name,()=>{
-    if(i===14){
+    if(i===13){
       for(const s of form.querySelectorAll("select"))s.dataset.current=s.value
       settings.showModal()
       return
@@ -870,7 +863,7 @@ names.forEach((name,i)=>{
     const options=modes[i]||[]
     variant.hidden=!options.length
     options.forEach(label=>variant.add(new Option(label)))
-    if(options.length)variant.selectedIndex=({4:[0,2,5],6:[1,2,3],8:[0,0,1],9:[0,1,2],12:[0,1,2],13:[0,1,2]})[i][level-1]
+    if(options.length)variant.selectedIndex=({4:[0,2,5],6:[1,2,3],8:[0,0,1],9:[0,1,2],12:[0,1,2]})[i][level-1]
     if(i===6)variant.selectedIndex=cap===10?1:cap>=100?3:2
     restart()
     $("leave").focus()
@@ -979,7 +972,7 @@ function question(){
   advice.className=""
   const mode=variant.selectedIndex
   switch(game){
-    case 4:case 13:sequence(mode);break
+    case 4:case 12:sequence(mode);break
     case 5:compare();break
     case 6:pair([5,10,20,100,1000][mode]);break
     case 7:flash();break
@@ -987,11 +980,10 @@ function question(){
     case 9:numberLine(mode);break
     case 10:build();break
     case 11:listen();break
-    case 12:memory(mode);break
   }
 }
 function sequence(mode){
-  const rule=game===13,double=rule&&mode===2
+  const rule=game===12,double=rule&&mode===2
   const gap=rule?rand(Math.min(2+level*3,Math.floor(cap/4)),2):[1,1,2,5,10,1][mode]
   const length=double&&cap<16?4:5
   const max=double?cap:Math.max(cap,4*gap)
@@ -1162,48 +1154,6 @@ function listen(){
   button(task,"🔊 KUULA UUESTI",sound)
   choose(x,optionsFor(x,max))
   sound()
-}
-function memory(mode){
-  const count=level+1
-  const max=mode===4?4:mode===0?10:Math.min(cap,20)
-  const values=distinct(max,count)
-  title.textContent=["LEIA ARV JA TÄPID","LEIA ARV JA SÕNA","LEIA SUMMA","LEIA VAHE","LEIA SUMMA 10"][mode]
-  tip.hidden=true
-  answers.className="memory"
-  let first=null,found=0
-  for(const item of shuffle(values.flatMap(x=>[{x},{x,other:true}]))){
-    const {x,other}=item
-    const part=rand(x,0)
-    const extra=rand(Math.min(9,cap-x),0)
-    const b=button(answers,"?",flip)
-    function flip(){
-      if(locked||b.disabled)return
-      b.classList.add("open")
-      b.disabled=true
-      b.textContent=other?["",spell(x),part+" + "+(x-part),(x+extra)+" − "+extra,10-x][mode]:x
-      if(other&&mode===0)dots(b,x)
-      report(false,"")
-      if(!first){first={x,b};return}
-      if(first.x===x){
-        for(const card of [first.b,b])card.className="matched"
-        first=null
-        report(true,"✓ PAAR LEITUD!")
-        if(++found===count)correct()
-      }else{
-        wrong()
-        locked=true
-        timeout=setTimeout(()=>{
-          for(const card of [first.b,b]){
-            card.disabled=false
-            card.textContent="?"
-            card.className=""
-          }
-          first=null
-          locked=false
-        },1050)
-      }
-    }
-  }
 }
 })()
 

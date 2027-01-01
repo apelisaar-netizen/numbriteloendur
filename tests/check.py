@@ -212,10 +212,12 @@ class Numbrilend(unittest.TestCase):
 
     def test_uued_mangud(self):
         self.find("#back").click()
-        expect(self.find("#tiles button")).to_have_count(15)
+        expect(self.find("#tiles button")).to_have_count(14)
+        expect(self.find("#tiles")).not_to_contain_text("MÄLUMÄNG")
+        expect(self.find("#game12")).to_contain_text("LEIA REEGEL")
         self.page.set_viewport_size(dict(width=320, height=568))
         self.page.evaluate("Math.random = () => 0")
-        for game in range(4, 14):
+        for game in range(4, 13):
             self.find(f"#game{game}").click()
             expect(self.find("#play")).to_be_visible()
             if game == 7:
@@ -224,12 +226,7 @@ class Numbrilend(unittest.TestCase):
                 expect(self.find("#task i")).to_have_count(0)
             if game == 11:
                 self.page.wait_for_function("document.querySelector('audio').currentTime > 0")
-            if game == 12:
-                # The fixed shuffle produces two different pairs in alternating order by card type.
-                cards = self.find("#answers button")
-                for i in [0, 3, 1, 2]:
-                    cards.nth(i).click()
-            elif game == 10:
+            if game == 10:
                 self.find("#answers button").click()
                 expect(self.find("#result")).to_contain_text("VALE")
                 self.page.get_by_label("ÜHELINE JÄRGU NUMBER").fill("1")
@@ -238,7 +235,7 @@ class Numbrilend(unittest.TestCase):
                 for i in (2, 3, 4):
                     self.find("#answers").get_by_text(str(i), exact=True).click()
             else:
-                value = {4: 1, 5: "=", 6: 1, 7: 1, 9: 1, 11: 1, 13: 8}[game]
+                value = {4: 1, 5: "=", 6: 1, 7: 1, 9: 1, 11: 1, 12: 8}[game]
                 self.find("#answers").get_by_text(str(value), exact=True).click()
             expect(self.find("#earned")).to_have_text("★☆☆☆☆")
             self.find("#leave").click()
@@ -246,7 +243,7 @@ class Numbrilend(unittest.TestCase):
 
     def test_seaded(self):
         self.find("#back").click()
-        self.find("#game14").click()
+        self.find("#game13").click()
         self.find("[name=lengthChoice]").select_option("3")
         self.find("[name=cap]").select_option("50")
         self.find("[name=help]").uncheck()

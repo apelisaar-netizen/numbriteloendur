@@ -10,11 +10,11 @@ Loenduri kaartide all näeb arvu järkude summana, näiteks **100 + 20 + 5 = 125
 
 ## Avaleht ja õpetaja seaded
 
-Avalehel on 14 mängu. Puuduta mängukaarti, et alustada. Majake 🏠 viib tagasi avalehele ja lõpetab poolelioleva mängu. Mõnes mängus saab ülemisest valikust muuta mänguviisi. Uus valik alustab uut vooru.
+Avalehel on 13 mängu. Puuduta mängukaarti, et alustada. Majake 🏠 viib tagasi avalehele ja lõpetab poolelioleva mängu. Mõnes mängus saab ülemisest valikust muuta mänguviisi. Uus valik alustab uut vooru.
 
 Vali **ÕPETAJA SEADED**. Määra 3, 4 või 5 ülesannet, soovitud arvupiir ja raskusaste. Vali, kas laps saab kasutada vihjeid. Mängus **MITU TÄPPI NÄGID?** saab eraldi määrata suurima täppide arvu (5, 10 või 20) ning kuvamisaja (0,5–8 sekundit). Vajuta **SALVESTA**. Seaded jäävad samasse brauserisse, kui see lubab kohalikku salvestamist. Laste nimesid ja tulemusi ei salvestata.
 
-Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinnita sobiv vahemik. Liitmine, lahutamine ja arvukiir ulatuvad kuni sajani. Mängus **KUULA JA LEIA** kasutatakse alati arve 1–100, sõltumata õpetaja üldisest arvupiirist. Võrdlemise suurim arv sõltub raskusastmest: 10, 100 või 1000. Raskusaste muudab näiteks järjestatavate arvude ja mälukaartide hulka ning pakutavat mänguviisi. Puuduva liidetava summa ja loendussamm valitakse mängus eraldi. Viie- ja kümnekaupa loendamine vajab vähemalt 20 või 40 piires arvurida.
+Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinnita sobiv vahemik. Liitmine, lahutamine ja arvukiir ulatuvad kuni sajani. Mängus **KUULA JA LEIA** kasutatakse alati arve 1–100, sõltumata õpetaja üldisest arvupiirist. Võrdlemise suurim arv sõltub raskusastmest: 10, 100 või 1000. Raskusaste muudab näiteks järjestatavate arvude hulka ning pakutavat mänguviisi. Puuduva liidetava summa ja loendussamm valitakse mängus eraldi. Viie- ja kümnekaupa loendamine vajab vähemalt 20 või 40 piires arvurida.
 
 ## Kümme uut mängu
 
@@ -28,7 +28,6 @@ Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinn
 | ARVUKIIR | Leia õige koht arvudega või osaliselt peidetud jaotistega arvukiirel. Tehte korral alusta raamiga arvust. |
 | EHITA ARV | Moodusta arv järkude kaupa. Sisesta tuhandeliste, sajaliste, kümneliste ja üheliste kohale vastavad numbrid. Kontrolli vastust nupuga **KONTROLLI**. Arvu sihtnumber ei ilmu ette. |
 | KUULA JA LEIA | Kuula eestikeelset arvsõna ja vali neljast arvust õige. Heli saad korrata. Arvude 1–100 heliklipid on loodud [TartuNLP kõnesünteesi](https://neurokone.ee/) Mari häälega ning asuvad samas HTML-failis. |
-| MÄLUMÄNG | Ava kaks kaarti korraga. Leia arvule vastav täpihulk, arvsõna, liitmis- või lahutamistehe või paariline kümneni. Üks lahendatud mängulaud annab ühe tähe. |
 | LEIA REEGEL | Leia järgmine arv. Reegel võib olla sama arvu liitmine, lahutamine või eelmise arvu kahekordistamine. |
 
 Näiteks vali alustuseks kolm ülesannet ja lihtne tase. Ava **PUUDUV ARV LIITMISTEHTES**, vali **KUNI 10** ning palu lapsel selgitada, millised kaks liidetavat annavad summaks 10.
