@@ -266,14 +266,14 @@ class Numbrilend(unittest.TestCase):
         self.find("#preferences .primary").click()
         self.find("#game12").click()
         for round_number in range(3):
+            first = self.find("#step-one-result")
+            expect(first).to_be_enabled()
             story = self.find("#task .word-story").inner_text()
             start, added, given = map(int, re.findall(r"\d+", story))
             after = start + added
             remaining = after - given
-            first = self.find("#step-one-result")
             second = self.find("#step-two-result")
             final = self.find("#final-answer")
-            expect(first).to_be_enabled()
             if round_number == 0:
                 first.fill(str(after - 1))
                 second.fill(str(remaining))
