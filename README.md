@@ -10,7 +10,7 @@ Loenduri kaartide all näeb arvu järkude summana, näiteks **100 + 20 + 5 = 125
 
 ## Avaleht ja õpetaja seaded
 
-Avalehel on 13 mängu. Puuduta mängukaarti, et alustada. Majake 🏠 viib tagasi avalehele ja lõpetab poolelioleva mängu. Mõnes mängus saab ülemisest valikust muuta mänguviisi. Uus valik alustab uut vooru.
+Avalehel on 14 mängu. Puuduta mängukaarti, et alustada. Majake 🏠 viib tagasi avalehele ja lõpetab poolelioleva mängu. Mõnes mängus saab ülemisest valikust muuta mänguviisi. Uus valik alustab uut vooru.
 
 Vali **ÕPETAJA SEADED**. Määra 3, 4 või 5 ülesannet, soovitud arvupiir ja raskusaste. Vali, kas laps saab kasutada vihjeid. Mängus **MITU TÄPPI NÄGID?** saab eraldi määrata suurima täppide arvu (5, 10 või 20) ning kuvamisaja (0,5–8 sekundit). Vajuta **SALVESTA**. Seaded jäävad samasse brauserisse, kui see lubab kohalikku salvestamist. Laste nimesid ja tulemusi ei salvestata.
 
@@ -28,9 +28,10 @@ Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinn
 | ARVUKIIR | Leia õige koht arvudega või osaliselt peidetud jaotistega arvukiirel. Tehte korral alusta raamiga arvust. |
 | EHITA ARV | Moodusta arv järkude kaupa. Sisesta tuhandeliste, sajaliste, kümneliste ja üheliste kohale vastavad numbrid. Kontrolli vastust nupuga **KONTROLLI**. Arvu sihtnumber ei ilmu ette. |
 | KUULA JA LEIA | Kuula eestikeelset arvsõna ja vali neljast arvust õige. Heli saad korrata. Arvude 1–100 heliklipid on loodud [TartuNLP kõnesünteesi](https://neurokone.ee/) Mari häälega ning asuvad samas HTML-failis. |
+| TEKSTÜLESANNE | Lahenda kahetehteline lugu. Leia kõigepealt arv pärast juurde saamist. Seejärel leia, mitu eset jäi alles. Esimene vastus jääb ekraanile vahevastusena. |
 | LEIA REEGEL | Leia järgmine arv. Reegel võib olla sama arvu liitmine, lahutamine või eelmise arvu kahekordistamine. |
 
-Näiteks vali alustuseks kolm ülesannet ja lihtne tase. Ava **PUUDUV ARV LIITMISTEHTES**, vali **KUNI 10** ning palu lapsel selgitada, millised kaks liidetavat annavad summaks 10.
+Näiteks ava **TEKSTÜLESANNE**. Laps leiab kõigepealt vahevastuse ja seejärel lõppvastuse.
 
 ## Matemaatilised mõisted
 
@@ -51,11 +52,13 @@ Liitmisel ja lahutamisel on täpid viiekaupa rühmades. Pikemates ridades eralda
 
 Ülamenüüst saab harjutust vahetada. **LOENDAMINE** taastab pooleli jäänud arvu. **NÄITA VIHJET** aitab järgmise arvu leidmisel või soovitab, millisest arvust edasi loendada. Iga õige vastus annab tähe.
 
+Vooru lõpus näitab iga mäng esimesel katsel õigesti lahendatud ülesannete arvu, näiteks **3 / 5**. Vale vastuse korral saab sama ülesannet uuesti proovida. Kahe tehtega tekstülesanne läheb esimesel katsel õigesti lahendatuks siis, kui mõlemad vastused olid õiged ilma korduskatseta.
+
 ### Vastamine harjutustes
 
 1. Sisesta vastus ekraaninuppude või klaviatuuriga. **⌫** kustutab viimase numbri.
 2. Vajuta **Kontrolli** või sisestusklahvi. Vale vastuse korral näed punast teadet ja saad sama ülesannet uuesti proovida. Õige vastuse korral näed rohelist kinnitust ja liigud edasi.
-3. Pärast viimast õiget vastust näed lahendust veel umbes sekundi. Seejärel ilmuvad tähed ja kiitus, mis igas voorus vahetub. Vali **Uus ülesanne** või naase nupuga **Lõpeta** loenduri juurde.
+3. Pärast viimast ülesannet näed, mitu ülesannet läks õigesti esimesel katsel. Seejärel näed vahelduvat kiitust. Vali **Uus mäng** või naase avalehele.
 
 ## Juhtnupud
 
