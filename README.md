@@ -31,7 +31,7 @@ Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinn
 | MÄLUMÄNG | Ava kaks kaarti korraga. Leia arvule vastav täpihulk, arvsõna, liitmis- või lahutamistehe või paariline kümneni. Üks lahendatud mängulaud annab ühe tähe. |
 | LEIA REEGEL | Leia järgmine arv. Reegel võib olla sama arvu liitmine, lahutamine või eelmise arvu kahekordistamine. |
 
-Näiteks vali alustuseks kolm ülesannet ja lihtne tase. Ava **LEIA PAARILINE**, vali **KUNI 10** ning palu lapsel enne vastuse valimist loendada heledad kohad.
+Näiteks vali alustuseks kolm ülesannet ja lihtne tase. Ava **PUUDUV LIIDETAV**, vali **KUNI 10** ning palu lapsel selgitada, millised kaks liidetavat annavad summaks 10.
 
 ## Matemaatilised mõisted
 
