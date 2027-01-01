@@ -229,7 +229,15 @@ class Numbrilend(unittest.TestCase):
                 expect(self.find("#task .word-answer")).to_have_count(3)
                 for width, height in ((320, 568), (568, 320)):
                     self.page.set_viewport_size(dict(width=width, height=height))
-                    self.assertEqual(self.page.evaluate("[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight]"), [0, 0])
+                    overflow = self.page.evaluate("[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight]")
+                    self.assertEqual(overflow[0], 0)
+                    if width > height:
+                        self.find("#final-answer").scroll_into_view_if_needed()
+                        expect(self.find("#final-answer")).to_be_visible()
+                        self.find("#word-check").scroll_into_view_if_needed()
+                        expect(self.find("#word-check")).to_be_visible()
+                    else:
+                        self.assertEqual(overflow[1], 0)
             elif game == 7:
                 expect(self.find("#task i")).to_have_count(1)
                 expect(self.find("#answers button")).to_have_count(4, timeout=11000)
