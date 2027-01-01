@@ -272,13 +272,19 @@ class Numbrilend(unittest.TestCase):
         self.page.evaluate("Math.random=()=>0")
         self.find("#game12").click()
         scenarios = (
-            ("MANDARIIN", "IDAL JÄI ", " MANDARIIN."),
-            ("SÕBRAGA", "IDA JUURDE JÄI ", " SÕBER."),
-            ("PIPARKOOK", "IDAL JÄI ", " PIPARKOOK."),
-            ("AUTO", "PARKLASSE JÄI ", " AUTO."),
+            ("MANDARIIN", "IDAL JÄI ", " MANDARIIN.", " MANDARIINI."),
+            ("KLEEPSU", "KATILE JÄI ", " KLEEPS.", " KLEEPSU."),
+            ("LAST", "KLASSI JÄI ", " LAPS.", " LAST."),
+            ("PIPARKOOK", "PAGARILE JÄI ", " PIPARKOOK.", " PIPARKOOKI."),
+            ("AUTO", "PARKLASSE JÄI ", " AUTO.", " AUTOT."),
+            ("KLOTSI", "MIALE JÄI ", " KLOTS.", " KLOTSI."),
+            ("RAAMATUT", "MARTENILE JÄI ", " RAAMAT.", " RAAMATUT."),
+            ("KOMMI", "SANDRALE JÄI ", " KOMM.", " KOMMI."),
         )
-        for index, (word, prefix, suffix) in enumerate(scenarios):
-            if index:
+        for index, (word, prefix, singular, plural) in enumerate(scenarios):
+            if index == 5:
+                self.find("#again").click()
+            elif index:
                 expect(self.find("#result")).to_have_text("")
             story = self.find("#task .word-story")
             expect(story).to_contain_text(word)
@@ -294,7 +300,7 @@ class Numbrilend(unittest.TestCase):
             self.find("#word-check").click()
             expect(self.find("#result")).to_contain_text(f"1. TEHE: {start} + {added} = {after}.")
             expect(self.find("#result")).to_contain_text(f"2. TEHE: {after} − {given} = {remaining}.")
-            expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: {prefix}{remaining}{suffix}")
+            expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: {prefix}{remaining}{singular if remaining == 1 else plural}")
 
     def test_tekstulesanne_kirjutamine(self):
         self.find("#back").click()
@@ -328,18 +334,13 @@ class Numbrilend(unittest.TestCase):
             self.find("#word-check").click()
             expect(self.find("#result")).to_contain_text(f"1. TEHE: {start} + {added} = {after}.")
             expect(self.find("#result")).to_contain_text(f"2. TEHE: {after} − {given} = {remaining}.")
-            if "MANDARIIN" in story:
-                prefix, singular, plural = "IDAL JÄI ", " MANDARIIN.", " MANDARIINI."
-            elif "SÕBRAGA" in story:
-                prefix, singular, plural = "IDA JUURDE JÄI ", " SÕBER.", " SÕPRA."
-            elif "PIPARKOOK" in story:
-                prefix, singular, plural = "IDAL JÄI ", " PIPARKOOK.", " PIPARKOOKI."
-            else:
-                prefix, singular, plural = "PARKLASSE JÄI ", " AUTO.", " AUTOT."
-            expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: {prefix}{remaining}{singular if remaining == 1 else plural}")
+            expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: {remaining}")
+
             expect(self.find("#earned")).to_have_text("★" * (round_number + 1) + "☆" * (2 - round_number))
         expect(self.find("#result")).to_contain_text("ESIMESEL KATSEL LAHENDASID ÕIGESTI 2 ÜLESANNET.")
         expect(self.find("#result")).to_contain_text("ÜLESANDEID KOKKU: 3.")
+        expect(self.find("#result")).not_to_contain_text("1. TEHE:")
+        expect(self.find("#result")).not_to_contain_text("LÕPPVASTUS:")
         self.page.set_viewport_size(dict(width=568, height=320))
         self.assertEqual(self.page.evaluate("[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight]"), [0, 0])
     def test_seaded(self):

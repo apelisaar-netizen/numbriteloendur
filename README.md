@@ -28,7 +28,7 @@ Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinn
 | ARVUKIIR | Leia õige koht arvudega või osaliselt peidetud jaotistega arvukiirel. Tehte korral alusta raamiga arvust. |
 | EHITA ARV | Moodusta arv järkude kaupa. Sisesta tuhandeliste, sajaliste, kümneliste ja üheliste kohale vastavad numbrid. Kontrolli vastust nupuga **KONTROLLI**. Arvu sihtnumber ei ilmu ette. |
 | KUULA JA LEIA | Kuula eestikeelset arvsõna ja vali neljast arvust õige. Heli saad korrata. Arvude 1–100 heliklipid on loodud [TartuNLP kõnesünteesi](https://neurokone.ee/) Mari häälega ning asuvad samas HTML-failis. |
-| TEKSTÜLESANNE | Lahenda kahetehteline lugu mandariinidest, sõpradest, piparkookidest või autodest. Sisesta esimese tehte tulemus, teise tehte tulemus ja lõppvastus. Esimese tehte tulemus ilmub teises tehtes. |
+| TEKSTÜLESANNE | Lahenda kahetehteline lugu eri tegelastest ja olukordadest: näiteks mandariinidest, kleepsudest, klassist, piparkookidest, autodest, klotsidest, raamatutest või kommidest. Sisesta mõlema tehte tulemus ja lõppvastus. Esimese tehte tulemus ilmub teises tehtes. Vooru kokkuvõte näitab õigete vastuste arvu, mitte viimase ülesande lahendust. |
 
 | LEIA REEGEL | Leia järgmine arv. Reegel võib olla sama arvu liitmine, lahutamine või eelmise arvu kahekordistamine. |
 
