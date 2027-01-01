@@ -238,7 +238,7 @@ class Numbrilend(unittest.TestCase):
             elif game == 10:
                 self.find("#answers button").click()
                 expect(self.find("#result")).to_contain_text("VALE")
-                self.page.get_by_label("ÜHELISE JÄRGU NUMBER").fill("1")
+                self.page.get_by_label("ÜHELINE JÄRGU NUMBER").fill("1")
                 self.find("#answers button").click()
             elif game == 8:
                 for value in (2, 3, 4):
@@ -273,6 +273,7 @@ class Numbrilend(unittest.TestCase):
             first = self.find("#step-one-result")
             second = self.find("#step-two-result")
             final = self.find("#final-answer")
+            expect(first).to_be_enabled()
             if round_number == 0:
                 first.fill(str(after - 1))
                 second.fill(str(remaining))
@@ -401,7 +402,8 @@ class Numbrilend(unittest.TestCase):
         expect(self.find("#newChallenge")).to_be_visible()
         for selector in ("#challengeTitle", "#groups", "#board", "#num", "#guessForm"):
             expect(self.find(selector)).to_be_hidden()
-        self.assertTrue(self.find("#feedback").inner_text().endswith("!"))
+        self.assertIn("ESIMESEL KATSEL LAHENDASID ÕIGESTI", self.find("#feedback").inner_text())
+        self.assertIn("ÜLESANDEID KOKKU:", self.find("#feedback").inner_text())
         expect(self.find("#stars")).to_have_text("★★★★★")
 
     def test_ennustus(self):
