@@ -169,6 +169,10 @@ footer label{font-size:13px}
   #board:has(article:nth-child(2):not([hidden])) article{font-size:2.7cqw;padding-inline:0}
   #board:has(article:first-child:not([hidden])) article{font-size:2.18cqw}
 }
+body.finished #stage{grid-template-columns:1fr;justify-items:center}
+.finished #visual > :not(#exerciseActions){display:none}
+.finished #challenge{grid-row:1;grid-template-columns:1fr;width:min(100%,440px);gap:12px;padding:18px}
+.finished #feedback{font-size:clamp(22px,5vw,32px)}
 </style>
 <header>
 <div class="logo"><svg width="35" height="32" viewBox="0 0 36 32" aria-hidden="true"><path fill="#087856" d="M1 12 35 1 21 31 15 18Z"/><path fill="#a2dfc1" d="M15 18 35 1 11 22 9 29Z"/></svg>NUMBRILEND</div>
@@ -410,6 +414,7 @@ const exerciseActions=document.getElementById("exerciseActions")
 let savedCount=1,advanceTimer
 
 function selectMode(active){
+  document.body.classList.remove("finished")
   for(const button of [countMode,challengeToggle,additionButton,subtractButton]){
     button.setAttribute("aria-pressed",button===active)
   }
@@ -453,12 +458,18 @@ function updateChallenge(){
   guessForm.hidden=complete
   guess.disabled=complete
   checkButton.disabled=complete||!/^\d{1,4}$/.test(guess.value)||!guess.validity.valid
-  newChallenge.hidden=!complete
+  newChallenge.hidden=true
   clue.hidden=complete
-  if(complete){
-    challengeTitle.textContent="TUBLI!"
-    challengeText.textContent="KÕIK VIIS VASTUST ON ÕIGED!"
-  }
+}
+
+const praise=["HÄSTI TEHTUD!", "SA SAID HAKKAMA!", "SUUREPÄRANE!", "VÄGA HEA TÖÖ!", "SA OLED OSAV!", "TUBLI!"]
+let praiseIndex=Math.floor(Math.random()*praise.length)
+function finishRound(){
+  document.body.classList.add("finished")
+  feedback.textContent=praise[praiseIndex]
+  praiseIndex=(praiseIndex+1)%praise.length
+  newChallenge.hidden=false
+  newChallenge.focus()
 }
 
 const predictionRange=document.getElementById("predictionRange")
@@ -535,11 +546,11 @@ checkButton.onclick=()=>{
   updateChallenge()
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
     stars.animate([{transform:"scale(1.12)"},{transform:"none"}],350)
-  if(stepsDone===steps){newChallenge.focus();return}
   guess.disabled=true
   keypad.inert=true
   clue.disabled=true
   advanceTimer=setTimeout(()=>{
+    if(stepsDone===steps){finishRound();return}
     unlock()
     feedback.textContent=""
     showQuestion()

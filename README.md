@@ -23,7 +23,7 @@ Liitmisel ja lahutamisel on täpid viiekaupa rühmades. Pikemates ridades eralda
 
 1. Sisesta vastus ekraaninuppude või klaviatuuriga. **⌫** kustutab viimase numbri.
 2. Vajuta **Kontrolli** või sisestusklahvi. Vale vastuse korral näed punast teadet ja saad sama ülesannet uuesti proovida. Õige vastuse korral näed rohelist kinnitust ja liigud edasi.
-3. Pärast viit õiget vastust vali **Uus ülesanne** või naase nupuga **Lõpeta** loenduri juurde.
+3. Pärast viiendat õiget vastust näed lahendust veel umbes sekundi. Seejärel ilmuvad viis tähte ja kiitus, mis igas voorus vahetub. Vali **Uus ülesanne** või naase nupuga **Lõpeta** loenduri juurde.
 
 ## Juhtnupud
 

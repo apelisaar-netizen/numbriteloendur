@@ -228,6 +228,13 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#num")).to_have_text("1 000" if limit==1000 else str(limit))
             self.find("#finishExercise").click()
 
+    def check_round_end(self):
+        expect(self.find("#newChallenge")).to_be_visible()
+        for selector in ("#challengeTitle", "#groups", "#board", "#num", "#guessForm"):
+            expect(self.find(selector)).to_be_hidden()
+        self.assertTrue(self.find("#feedback").inner_text().endswith("!"))
+        expect(self.find("#stars")).to_have_text("★★★★★")
+
     def test_ennustus(self):
         self.start_prediction()
         expect(self.find("#plus")).to_be_hidden()
@@ -258,6 +265,7 @@ class Numbrilend(unittest.TestCase):
             expect(check).to_be_disabled()
         self.assertTrue(any(x % 10 == 9 for x in seen))
         expect(self.find("#challengeProgress")).to_have_text("VIIS SAMMU TEHTUD.")
+        self.check_round_end()
         self.find("#newChallenge").click()
         expect(guess).to_be_editable()
         self.find("#finishExercise").click()
@@ -311,6 +319,7 @@ class Numbrilend(unittest.TestCase):
             guess.press("Enter")
             expect(self.find("#feedback")).to_have_text(f"✓ Õige! {a} − {b} = {a-b}")
         expect(self.find("#stars")).to_have_text("★★★★★")
+        self.check_round_end()
         self.find("#newChallenge").click()
         expect(self.find("#challengeTitle")).to_contain_text("−")
         self.find("#finishExercise").click()
@@ -352,7 +361,7 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#groups i")).to_have_count(a + b)
             expect(self.find("#stars")).to_have_text("★" * (step+1) + "☆" * (4-step))
             expect(self.find("#feedback")).to_have_text(f"✓ Õige! {a} + {b} = {a+b}")
-        expect(self.find("#newChallenge")).to_be_visible()
+        self.check_round_end()
         self.find("#finishExercise").click()
         expect(self.find("#challenge")).to_be_hidden()
         expect(self.find("#challengeToggle")).to_be_visible()
