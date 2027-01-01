@@ -639,7 +639,7 @@ function showQuestion(){
 }
 clue.onclick=()=>{
   const show=!challengeText.textContent
-  challengeText.textContent=!show?"":operation==="−"?"LOENDA ROHELISED TÄPID.":operation?"ALUSTA ARVUST "+n+". LOENDA "+offset+" JUURDE.":n+" + 1 = ?"
+  challengeText.textContent=!show?"":operation==="−"?"VÄHENDATAV: "+n+". VÄHENDAJA: "+Math.abs(offset)+". LEIA VAHE.":operation?"LIIDETAV: "+n+". LIIDETAV: "+offset+". LEIA SUMMA.":n+" + 1 = ?"
   clue.textContent=show?"PEIDA VIHJET":"NÄITA VIHJET"
 }
 
@@ -655,7 +655,7 @@ checkButton.onclick=()=>{
     guess.focus()
     return
   }
-  feedback.textContent="✓ Õige! "+(operation?expression()+" = ":"")+answer
+  feedback.textContent="✓ Õige! "+(operation?expression()+" = "+answer+". "+(operation==="+"?"SUMMA":"VAHE")+" ON "+answer+".":"")+(!operation?answer:"")
   stepsDone++
   guess.value=""
   challengeText.textContent=""
