@@ -2,7 +2,7 @@
 
 **[Ava Numbrilend veebis](https://apelisaar-netizen.github.io/numbriteloendur/)**
 
-Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja värviliste täppidena. Vaikimisi on valitud **AUTO**. Arvudel 1–9 näeb ainult ühelisi, alates 10 lisanduvad kümnelised, alates 100 sajalised ja arvu 1000 juures tuhandelised. Kaartide arv muutub ka tagasi loendades ja arvu kirjutades. Õpetaja saab valida arvupiiri 10, 20, 50, 100 või 1000. Ekraanile jäävad valitud vahemiku jaoks vajalikud järgukaardid. Kui uus piir on kuvatud arvust väiksem, liigub loendur uue piirini.
+Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja kohaväärtuse mudelina. Ühelised on üksikud täpid, kümnelised on kümnest helmest koosnevad pulgad, sajalised on sajast täpist koosnevad plaadid ja tuhandelised on kümne sajaplaadi virnad. Iga kaart näitab ka vastava järgu arvutust, näiteks 6 × 10 = 60. Vaikimisi on valitud **AUTO**. Arvudel 1–9 näeb ainult ühelisi, alates 10 lisanduvad kümnelised, alates 100 sajalised ja arvu 1000 juures tuhandelised. Kaartide arv muutub ka tagasi loendades ja arvu kirjutades. Õpetaja saab valida arvupiiri 10, 20, 50, 100 või 1000. Ekraanile jäävad valitud vahemiku jaoks vajalikud järgukaardid. Kui uus piir on kuvatud arvust väiksem, liigub loendur uue piirini.
 
 Puuduta loenduril suurt arvu ja kirjuta uus arv. Automaatne loendamine peatub. Kinnita sisestus klahviga Enter või puuduta mujale. Esc taastab algse arvu.
 
@@ -38,7 +38,7 @@ Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinn
 | ARVUKIIR | Leia õige koht arvudega või osaliselt peidetud jaotistega arvukiirel. Tehte korral alusta raamiga arvust. |
 | EHITA ARV | Moodusta arv järkude kaupa. Sisesta tuhandeliste, sajaliste, kümneliste ja üheliste kohale vastavad numbrid. Kontrolli vastust nupuga **KONTROLLI**. Arvu sihtnumber ei ilmu ette. |
 | KUULA JA LEIA | Kuula eestikeelset arvsõna ja vali neljast arvust õige. Heli saad korrata. Arvude 1–100 heliklipid on loodud [TartuNLP kõnesünteesi](https://neurokone.ee/) Mari häälega ning asuvad samas HTML-failis. |
-| TEKSTÜLESANNE | Lahenda kahetehteline lugu eri tegelastest ja olukordadest: näiteks mandariinidest, kleepsudest, klassist, piparkookidest, autodest, klotsidest, raamatutest või kommidest. Sisesta mõlema tehte tulemus ja lõppvastus. Esimese tehte tulemus ilmub teises tehtes. Vooru kokkuvõte näitab õigete vastuste arvu, mitte viimase ülesande lahendust. |
+| TEKSTÜLESANNE | Lahenda kahetehteline lugu eri tegelastest ja olukordadest: näiteks mandariinidest, mänguväljakust, kleepsudest, piparkookidest, parklast, klotsidest, raamatukogu laost, kooli laost või õuntest. Sisesta mõlema tehte tulemus ja lõppvastus. Esimese tehte tulemus ilmub teises tehtes. Vooru kokkuvõte näitab õigete vastuste arvu, mitte viimase ülesande lahendust. |
 
 | LEIA REEGEL | Leia järgmine arv. Reegel võib olla sama arvu liitmine, lahutamine või eelmise arvu kahekordistamine. |
 

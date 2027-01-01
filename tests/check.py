@@ -120,6 +120,18 @@ class Numbrilend(unittest.TestCase):
         self.find("#plus").click()
         expect(hint).to_have_text("100 + 20 + 6 = 126")
 
+    def test_arvujargud_pallimudelina(self):
+        self.choose(753)
+        expect(self.find("#board .place-2 .place-value")).to_have_text("7 × 100 = 700")
+        expect(self.find("#board .place-2 .hundred-dot")).to_have_count(700)
+        expect(self.find("#board .place-1 .place-value")).to_have_text("5 × 10 = 50")
+        expect(self.find("#board .place-1 .ten-bead")).to_have_count(50)
+        expect(self.find("#board .place-0 .place-value")).to_have_text("3 × 1 = 3")
+        expect(self.find("#board .place-0 .dots > i.on")).to_have_count(3)
+        self.choose(1000)
+        expect(self.find("#board .place-3 .place-value")).to_have_text("1 × 1 000 = 1 000")
+        expect(self.find("#board .place-3 .hundred-layer")).to_have_count(10)
+
     def test_automaatsed_jargud(self):
         names = ["tuhandelised", "sajalised", "kümnelised", "ühelised"]
         visible = self.find("#board article:visible")
@@ -326,25 +338,34 @@ class Numbrilend(unittest.TestCase):
         self.page.evaluate("Math.random=()=>0")
         self.find("#game12").click()
         scenarios = (
-            ("MANDARIIN", "IDAL JÄI ", " MANDARIIN.", " MANDARIINI."),
-            ("KLEEPSU", "KATILE JÄI ", " KLEEPS.", " KLEEPSU."),
-            ("LAST", "KLASSI JÄI ", " LAPS.", " LAST."),
-            ("PIPARKOOK", "PAGARILE JÄI ", " PIPARKOOK.", " PIPARKOOKI."),
-            ("AUTO", "PARKLASSE JÄI ", " AUTO.", " AUTOT."),
-            ("KLOTSI", "MIALE JÄI ", " KLOTS.", " KLOTSI."),
-            ("RAAMATUT", "MARTENILE JÄI ", " RAAMAT.", " RAAMATUT."),
-            ("KOMMI", "SANDRALE JÄI ", " KOMM.", " KOMMI."),
+            ("MANDARIIN", "MITU MANDARIINI JÄI IDALE?", "IDALE JÄI ", " MANDARIIN.", " MANDARIINI.", 20),
+            ("MÄNGUVÄLJAK", "MITU LAST JÄI MÄNGUVÄLJAKULE?", "MÄNGUVÄLJAKULE JÄI ", " LAPS.", " LAST.", 12),
+            ("ALBUMISSE", "MITU KLEEPSU JÄI KATI ALBUMISSE?", "KATI ALBUMISSE JÄI ", " KLEEPS.", " KLEEPSU.", 100),
+            ("VAAGN", "MITU PIPARKOOKI JÄI VAAGNALE?", "VAAGNALE JÄI ", " PIPARKOOK.", " PIPARKOOKI.", 50),
+            ("PARKIMISALAL", "MITU AUTOT JÄI PARKIMISALALE?", "PARKIMISALALE JÄI ", " AUTO.", " AUTOT.", 50),
+            ("PÕRANDAL", "MITU KLOTSI JÄI PÕRANDALE?", "PÕRANDALE JÄI ", " KLOTS.", " KLOTSI.", 50),
+            ("RAAMATUKOGU LAOS", "MITU RAAMATUT JÄI RAAMATUKOGU LATTU?", "RAAMATUKOGU LATTU JÄI ", " RAAMAT.", " RAAMATUT.", 1000),
+            ("KOOLI LAOS", "MITU PLIIATSIT JÄI KOOLI LATTU?", "KOOLI LATTU JÄI ", " PLIIATS.", " PLIIATSIT.", 1000),
+            ("ÕUNAKASTIS", "MITU ÕUNA JÄI KASTI?", "KASTI JÄI ", " ÕUN.", " ÕUNA.", 100),
         )
-        for index, (word, prefix, singular, plural) in enumerate(scenarios):
+        for index, (context, question, prefix, singular, plural, limit) in enumerate(scenarios):
             if index == 5:
+                summary = self.find("#result")
+                expect(summary).to_contain_text("ÜLESANDEID KOKKU: 5.")
+                expect(summary).not_to_contain_text("1. TEHE:")
+                expect(summary).not_to_contain_text("LÕPPVASTUS:")
+                self.page.evaluate("Math.random=()=>0.5")
                 self.find("#again").click()
             elif index:
                 expect(self.find("#result")).to_have_text("")
             story = self.find("#task .word-story")
-            expect(story).to_contain_text(word)
+            expect(story).to_contain_text(context)
+            expect(story).to_contain_text(question)
+            self.assertTrue(story.inner_text().endswith("?"))
             start, added, given = map(int, re.findall(r"\d+", story.inner_text()))
             after = start + added
             remaining = after - given
+            self.assertLessEqual(after, limit)
             first = self.find("#step-one-result")
             second = self.find("#step-two-result")
             final = self.find("#final-answer")
@@ -390,22 +411,10 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#result")).to_contain_text(f"2. TEHE: {after} − {given} = {remaining}.")
             if "MANDARIIN" in story:
                 prefix, singular, plural = "IDAL JÄI ", " MANDARIIN.", " MANDARIINI."
-            elif "KLEEPSU" in story:
-                prefix, singular, plural = "KATILE JÄI ", " KLEEPS.", " KLEEPSU."
-            elif "LAST" in story:
-                prefix, singular, plural = "KLASSI JÄI ", " LAPS.", " LAST."
-            elif "PIPARKOOK" in story:
-                prefix, singular, plural = "PAGARILE JÄI ", " PIPARKOOK.", " PIPARKOOKI."
-            elif "AUTO" in story:
-                prefix, singular, plural = "PARKLASSE JÄI ", " AUTO.", " AUTOT."
-            elif "KLOTSI" in story:
-                prefix, singular, plural = "MIALE JÄI ", " KLOTS.", " KLOTSI."
-            elif "RAAMATUT" in story:
-                prefix, singular, plural = "MARTENILE JÄI ", " RAAMAT.", " RAAMATUT."
-            elif "KOMMI" in story:
-                prefix, singular, plural = "SANDRALE JÄI ", " KOMM.", " KOMMI."
+            elif "MÄNGUVÄLJAK" in story:
+                prefix, singular, plural = "MÄNGUVÄLJAKULE JÄI ", " LAPS.", " LAST."
             else:
-                prefix, singular, plural = "IDAL JÄI ", " MANDARIIN.", " MANDARIINI."
+                prefix, singular, plural = "KATI ALBUMISSE JÄI ", " KLEEPS.", " KLEEPSU."
             expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: {prefix}{remaining}{singular if remaining == 1 else plural}")
 
             expect(self.find("#earned")).to_have_text("★" * (round_number + 1) + "☆" * (2 - round_number))
