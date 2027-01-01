@@ -2,7 +2,7 @@
 
 **[Ava Numbrilend veebis](https://apelisaar-netizen.github.io/numbriteloendur/)**
 
-Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja värviliste täppidena. Vaikimisi on valitud **AUTO**. Arvudel 1–9 näeb ainult ühelisi, alates 10 lisanduvad kümnelised, alates 100 sajalised ja arvu 1000 juures tuhandelised. Kaartide arv muutub ka tagasi loendades ja arvu kirjutades. Õpetaja saab valida vahemiku 1–9, 1–99, 1–999 või 1–1000. Ekraanile jäävad valitud vahemiku jaoks vajalikud järgukaardid. Kui uus piir on kuvatud arvust väiksem, liigub loendur uue piirini.
+Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja värviliste täppidena. Vaikimisi on valitud **AUTO**. Arvudel 1–9 näeb ainult ühelisi, alates 10 lisanduvad kümnelised, alates 100 sajalised ja arvu 1000 juures tuhandelised. Kaartide arv muutub ka tagasi loendades ja arvu kirjutades. Õpetaja saab valida arvupiiri 10, 20, 50, 100 või 1000. Ekraanile jäävad valitud vahemiku jaoks vajalikud järgukaardid. Kui uus piir on kuvatud arvust väiksem, liigub loendur uue piirini.
 
 Puuduta loenduril suurt arvu ja kirjuta uus arv. Automaatne loendamine peatub. Kinnita sisestus klahviga Enter või puuduta mujale. Esc taastab algse arvu.
 
@@ -12,26 +12,34 @@ Loenduri kaartide all näeb arvu järkude summana, näiteks **100 + 20 + 5 = 125
 
 Avalehel on 14 mängu. Puuduta mängukaarti, et alustada. Majake 🏠 viib tagasi avalehele ja lõpetab poolelioleva mängu. Mõnes mängus saab ülemisest valikust muuta mänguviisi. Uus valik alustab uut vooru.
 
-Vali **ÕPETAJA SEADED**. Määra 3, 4 või 5 ülesannet, soovitud arvupiir ja raskusaste. Vali, kas laps saab kasutada vihjeid. Mängus **MITU ON?** saab eraldi määrata suurima täppide arvu (5, 10 või 20) ning kuvamisaja (0,5–4 sekundit). Vajuta **SALVESTA**. Seaded jäävad samasse brauserisse, kui see lubab kohalikku salvestamist. Laste nimesid ja tulemusi ei salvestata.
+Vali **ÕPETAJA SEADED**. Määra 3, 4 või 5 ülesannet, soovitud arvupiir ja raskusaste. Vali, kas laps saab kasutada vihjeid. Mängus **MITU TÄPPI NÄGID?** saab eraldi määrata suurima täppide arvu (5, 10 või 20) ning kuvamisaja (0,5–8 sekundit). Vajuta **SALVESTA**. Seaded jäävad samasse brauserisse, kui see lubab kohalikku salvestamist. Laste nimesid ja tulemusi ei salvestata.
 
-Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinnita sobiv vahemik. Liitmine, lahutamine, arvukiir, võrdlemine ning kuulamine ulatuvad kuni sajani. Raskusaste muudab näiteks järjestatavate arvude ja mälukaartide hulka ning pakutavat mänguviisi. Paarilise sihtarv ja loendussamm valitakse mängus eraldi. Viie- ja kümnekaupa loendamine vajab vähemalt 20 või 40 piires arvurida.
+Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinnita sobiv vahemik. Liitmine, lahutamine, arvukiir ja kuulamine ulatuvad kuni sajani. Võrdlemise suurim arv sõltub raskusastmest: 10, 100 või 1000. Raskusaste muudab näiteks järjestatavate arvude ja mälukaartide hulka ning pakutavat mänguviisi. Puuduva liidetava summa ja loendussamm valitakse mängus eraldi. Viie- ja kümnekaupa loendamine vajab vähemalt 20 või 40 piires arvurida.
 
 ## Kümme uut mängu
 
 | Mäng | Kuidas mängida |
 | --- | --- |
-| PUUDUV ARV | Täida arvureas küsimärgiga koht. Vali edasi- või tagasiloendamine, samm 2, 5 või 10 või kaks lünka. |
-| VÕRDLEMINE | Vali märk <, = või >. Väikeste arvude võrdlemisel saad abiks võtta täpid. |
-| LEIA PAARILINE | Täienda arv 5, 10, 20 või 100-ni. Heledad kohad aitavad leida puuduva osa. |
-| MITU ON? | Jäta meelde, mitu täppi nägid. Pärast täppide kadumist vali arv. Kui vihjed on lubatud, saad täppe uuesti vaadata. |
+| ARVUJADA LÜNK | Leia arvujadast puuduv arv. Vali edasi- või tagasiloendamine, samm 2, 5 või 10 või kaks lünka. See ülesanne harjutab arvujada jätkamist. |
+| VÕRDLUSMÄRK | Vali arvude vahele võrdlusmärk <, = või >. Õige märk ilmub ruutu. Väikeste arvude võrdlemisel saad abiks võtta täpid. |
+| PUUDUV LIIDETAV | Leia liitmisvõrduses puuduv liidetav, näiteks 4 + □ = 10. Täpid ja tühjad kohad aitavad leida puuduva liidetava. |
+| MITU TÄPPI NÄGID? | Vaata täppe valitud aja jooksul. Jäta täppide arv meelde ja vali pärast nende kadumist vastus. Õpetaja saab valida 0,5–8 sekundit. Kui vihjed on lubatud, saab täppe uuesti vaadata. |
 | JÄRJESTA | Puuduta arve kasvavas või kahanevas järjekorras. |
 | ARVUKIIR | Leia õige koht arvudega või osaliselt peidetud jaotistega arvukiirel. Tehte korral alusta raamiga arvust. |
-| EHITA ARV | Muuda iga järgu numbrit plussi ja miinusega. Kui arv on valmis, vajuta **KONTROLLI**. |
+| EHITA ARV | Moodusta arv järkude kaupa. Sisesta tuhandeliste, sajaliste, kümneliste ja üheliste kohale vastavad numbrid. Kontrolli vastust nupuga **KONTROLLI**. Arvu sihtnumber ei ilmu ette. |
 | KUULA JA LEIA | Kuula eestikeelset arvsõna ja vali neljast arvust õige. Heli saad korrata. Arvude 1–100 heliklipid on loodud eSpeak NG sünteeskõnega ning asuvad samas HTML-failis. |
 | MÄLUMÄNG | Ava kaks kaarti korraga. Leia arvule vastav täpihulk, arvsõna, liitmis- või lahutamistehe või paariline kümneni. Üks lahendatud mängulaud annab ühe tähe. |
 | LEIA REEGEL | Leia järgmine arv. Reegel võib olla sama arvu liitmine, lahutamine või eelmise arvu kahekordistamine. |
 
 Näiteks vali alustuseks kolm ülesannet ja lihtne tase. Ava **LEIA PAARILINE**, vali **KUNI 10** ning palu lapsel enne vastuse valimist loendada heledad kohad.
+
+## Matemaatilised mõisted
+
+- **LIIDETAV + LIIDETAV = SUMMA.** Mängus **PUUDUV LIIDETAV** otsib laps liitmisvõrdusest puuduva liidetava, näiteks **4 + □ = 10**.
+- **VÄHENDATAV − VÄHENDAJA = VAHE.** Näiteks tehtes **7 − 3 = 4** on 7 vähendatav, 3 vähendaja ja 4 vahe.
+- **VÕRDLUSMÄRK** on **<**, **=** või **>**. Näiteks **4 < 7** tähendab, et 4 on väiksem kui 7.
+- **ARVUJADA LÜNK** tähendab, et arvujadas puudub üks või mitu arvu. See ei tähenda liitmisvõrdusest puuduva liidetava otsimist.
+- Mängus **EHITA ARV** moodustab laps numbri kohaväärtuste abil. Näiteks **2 sajalist, 4 kümnelist ja 7 ühelist** annavad arvu **247**.
 
 ## Ennustamine, liitmine ja lahutamine
 
