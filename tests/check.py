@@ -287,6 +287,21 @@ class Numbrilend(unittest.TestCase):
         self.find("#finishExercise").click()
         expect(self.find("#num")).to_have_text("1")
 
+    def test_viiesed_ryhmad(self):
+        self.page.set_viewport_size(dict(width=320, height=568))
+        self.page.evaluate("Math.random = () => 0.99")
+        self.find("#additionStart").click()
+        self.find("#limits div button").last.click()
+        self.find("#limits button[type=submit]").click()
+        self.find("#clue").click()
+        dots = self.find("#groups .pile").first.locator("i")
+        expect(dots).to_have_count(99)
+        expect(dots.nth(4)).to_have_css("outline-style", "none")
+        x = [dots.nth(i).bounding_box()["x"] for i in (3, 4, 5, 10, 15)]
+        self.assertGreater(x[2] - x[1], x[1] - x[0])
+        self.assertEqual(x[2], x[4])
+        self.assertLess(x[3], x[0])
+
     def test_liitmine(self):
         self.find("#additionStart").click()
         self.find("#limits button[type=submit]").click()

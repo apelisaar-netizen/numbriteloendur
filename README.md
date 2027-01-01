@@ -15,6 +15,8 @@ Loenduri kaartide all näeb arvu järkude summana, näiteks **100 + 20 + 5 = 125
 
 - Vali **LAHUTAMINE**, määra suurim arv (2–100) ja vajuta **ALUSTA**. Tehtes **7 − 3** on seitsmest täpist kolm maha tõmmatud. Loe kokku rohelised täpid. Kui kõik täpid on maha tõmmatud, on vastus **0**.
 
+Liitmisel ja lahutamisel on täpid viiekaupa rühmades. Pikemates ridades eraldab kahte viiest rühma laiem vahe.
+
 Ülamenüüst saab harjutust vahetada. **LOENDAMINE** taastab pooleli jäänud arvu. **NÄITA VIHJET** aitab järgmise arvu leidmisel või soovitab, millisest arvust edasi loendada. Iga õige vastus annab tähe.
 
 ### Vastamine harjutustes

@@ -54,7 +54,10 @@ footer button{font-size:23px;min-width:50px}
 #groups.dense{--size:min(1.7vw,2.4dvh,20px)}
 .pile{display:grid;grid-template-columns:repeat(var(--cols),var(--size));gap:calc(var(--size)*.2);justify-content:center;padding:10px;background:white;border-radius:16px}
 .pile i{background:var(--dot)}
-#groups.guided i:nth-child(5n){outline:2px solid #192943;outline-offset:1px}
+/* Viie täpi järel algab uus rida või jääb kümnese rea keskele vahe. */
+#groups:not(.dense) .pile{row-gap:calc(var(--size)*.55)}
+.pile.paired{grid-template-columns:repeat(5,var(--size)) calc(var(--size)*.55) repeat(var(--rest),var(--size))}
+.pile.paired i:nth-child(10n+6){grid-column:7}
 dialog{border:none;border-radius:24px;color:inherit;width:min(410px,95vw);padding:16px}
 dialog::backdrop{background:#172a4866}
 dialog input{width:100%;background:#eef1f4;margin:12px auto;accent-color:var(--green)}
@@ -403,7 +406,12 @@ function selectMode(active){
 function pile(count,color){
   const block=document.createElement("div")
   block.className="pile"
-  block.style.setProperty("--cols",Math.min(count,n+Math.max(0,offset)>20?10:5))
+  const cols=Math.min(count,groups.classList.contains("dense")?10:5)
+  block.style.setProperty("--cols",cols)
+  if(cols>5){
+    block.classList.add("paired")
+    block.style.setProperty("--rest",cols-5)
+  }
   block.style.setProperty("--dot",color)
   block.setAttribute("aria-label",count+" TÄPPI")
   for(let k=0;k<count;k++)block.append(document.createElement("i"))
@@ -439,7 +447,6 @@ function updateChallenge(){
 
 function showQuestion(){
   challengeText.textContent=""
-  groups.classList.remove("guided")
   challengeTitle.classList.toggle("sum",operation)
   clue.textContent="NÄITA VIHJET"
   if(operation){
@@ -462,7 +469,6 @@ function showQuestion(){
 }
 clue.onclick=()=>{
   const show=!challengeText.textContent
-  groups.classList.toggle("guided",show&&operation==="+")
   challengeText.textContent=!show?"":operation==="−"?"LOENDA ROHELISED TÄPID.":operation?"ALUSTA ARVUST "+n+". LOENDA "+offset+" JUURDE.":n+" + 1 = ?"
   clue.textContent=show?"PEIDA VIHJET":"NÄITA VIHJET"
 }
