@@ -265,7 +265,7 @@ class Numbrilend(unittest.TestCase):
             self.page.evaluate(f"Math.random=()=>{(kind + 0.1) / 4}")
             self.find("#game12").click()
             expect(self.find("#task .word-story")).to_contain_text(word)
-            self.assertEqual(len(re.findall(r"\\d+", self.find("#task .word-story").inner_text())), 3)
+            self.assertEqual(len(re.findall(r"\d+", self.find("#task .word-story").inner_text())), 3)
             self.find("#leave").click()
 
     def test_tekstulesanne_kirjutamine(self):
