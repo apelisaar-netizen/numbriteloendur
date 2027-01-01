@@ -11,7 +11,7 @@ Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**
 3. Kirjuta järgmine arv.
 4. Vajuta **+1** ja kontrolli vastust.
 
-Laps sisestab ennustuse ja vajutab siis ainult üht nuppu. Ülesandes on viis sammu. Arvud jäävad 50 piiresse. Tekst on trükitähtedega.
+Laps sisestab vastuse ekraani numbrinuppude või arvuti klaviatuuriga ja vajutab **+1**. Nupp **⌫** kustutab viimase numbri. Ekraani pööramisel kohandub paigutus automaatselt. Ülesandes on viis sammu. Arvud jäävad 50 piiresse. Tekst on trükitähtedega.
 
 ## Juhtnupud
 
