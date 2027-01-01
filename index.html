@@ -923,7 +923,6 @@ function stars(){
 function restart(){
   score=0
   firstTryScore=0
-  wordSolution=""
   questionHadMistake=false
   previous=null
   question()
@@ -938,14 +937,12 @@ function report(ok,text){
   result.textContent=text
 }
 function wrong(message="✗ VALE. PROOVI UUESTI!"){questionHadMistake=true;report(false,message)}
-let wordSolution=""
 function correct(message="✓ ÕIGE!"){
   if(locked)return
   locked=true
   score++
   if(!questionHadMistake)firstTryScore++
   stars()
-  if(game===12)wordSolution=message
   report(true,message)
   task.inert=answers.inert=true
   if(game===11)audio.pause()
@@ -959,7 +956,7 @@ function correct(message="✓ ÕIGE!"){
     title.textContent=praise[praiseIndex]
     praiseIndex=(praiseIndex+1)%praise.length
     const summary=firstTrySummary(firstTryScore,steps)
-    report(true,game===12?summary+"\n\n"+wordSolution:summary)
+    report(true,summary)
     again.hidden=false
     again.focus()
   },game===12?3000:950)
@@ -1182,30 +1179,31 @@ function listen(){
 }
 let wordStoryIndex=0
 function wordProblem(){
-  const storyKind=wordStoryIndex++%4
   const start=rand(cap-2,1)
   const added=rand(Math.min(10,cap-start),1)
   const after=start+added
   const given=rand(after,1)
   const left=after-given
+  const count=(n,one,many)=>n===1?"1 "+one:n+" "+many
+  const object=(n,one,many)=>n===1?"1 "+one:n+" "+many
+  const stories=[
+    {text:()=> "IDAL OLI "+count(start,"MANDARIIN","MANDARIINI")+"."+" TA SAI JUURDE "+object(added,"MANDARIINI","MANDARIINI")+"."+" SIIS SÕI ÄRA "+object(given,"MANDARIINI","MANDARIINI")+"."+" MITU MANDARIINI JÄI?",prefix:"IDAL JÄI ",one:"MANDARIIN",many:"MANDARIINI"},
+    {text:()=> "KATI KOGUS "+count(start,"KLEEPSU","KLEEPSU")+"."+" SÕBER ANDIS TALLE JUURDE "+object(added,"KLEEPSU","KLEEPSU")+"."+" KATI ANDIS ÄRA "+object(given,"KLEEPSU","KLEEPSU")+"."+" MITU KLEEPSU JÄI KATILE?",prefix:"KATILE JÄI ",one:"KLEEPS",many:"KLEEPSU"},
+    {text:()=> "KLASSIS OLI "+count(start,"LAPS","LAST")+"."+" KLASSI TULI JUURDE "+count(added,"LAPS","LAST")+"."+" ÕPETAJA SAATIS KOJU "+object(given,"LAPSE","LAST")+"."+" MITU LAST JÄI KLASSI?",prefix:"KLASSI JÄI ",one:"LAPS",many:"LAST"},
+    {text:()=> "PAGARIL OLI "+count(start,"PIPARKOOK","PIPARKOOKI")+"."+" TA KÜPSETAS JUURDE "+object(added,"PIPARKOOKI","PIPARKOOKI")+"."+" TA MÜÜS ÄRA "+object(given,"PIPARKOOGI","PIPARKOOKI")+"."+" MITU PIPARKOOKI JÄI PAGARILE?",prefix:"PAGARILE JÄI ",one:"PIPARKOOK",many:"PIPARKOOKI"},
+    {text:()=> "PARKLAS OLI "+count(start,"AUTO","AUTOT")+"."+" PARKLASSE SÕITIS JUURDE "+count(added,"AUTO","AUTOT")+"."+" PARKLAST SÕITIS ÄRA "+count(given,"AUTO","AUTOT")+"."+" MITU AUTOT JÄI PARKLASSE?",prefix:"PARKLASSE JÄI ",one:"AUTO",many:"AUTOT"},
+    {text:()=> "MIAL OLI "+count(start,"KLOTS","KLOTSI")+"."+" ISA TÕI MIALE JUURDE "+object(added,"KLOTSI","KLOTSI")+"."+" MIA PANI ÄRA "+object(given,"KLOTSI","KLOTSI")+"."+" MITU KLOTSI JÄI MIALE?",prefix:"MIALE JÄI ",one:"KLOTS",many:"KLOTSI"},
+    {text:()=> "MARTENIL OLI "+count(start,"RAAMAT","RAAMATUT")+"."+" TA LAENUTAS JUURDE "+object(added,"RAAMATU","RAAMATUT")+"."+" TA VIIS TAGASI "+object(given,"RAAMATU","RAAMATUT")+"."+" MITU RAAMATUT JÄI MARTENILE?",prefix:"MARTENILE JÄI ",one:"RAAMAT",many:"RAAMATUT"},
+    {text:()=> "SANDRAL OLI "+count(start,"KOMM","KOMMI")+"."+" TA SAI JUURDE "+object(added,"KOMMI","KOMMI")+"."+" SIIS SÕI ÄRA "+object(given,"KOMMI","KOMMI")+"."+" MITU KOMMI JÄI SANDRALE?",prefix:"SANDRALE JÄI ",one:"KOMM",many:"KOMMI"}
+  ]
+  const scenario=stories[wordStoryIndex++%stories.length]
+  const finalPrefix=scenario.prefix
+  const finalSuffix=" "+(left===1?scenario.one:scenario.many)+"."
   const card=document.createElement("div")
   card.className="word-card"
   const story=document.createElement("p")
   story.className="word-story"
-  const stories=[
-    "IDAL OLI "+start+(start===1?" MANDARIIN.":" MANDARIINI.")+" TA SAI "+added+" MANDARIINI JUURDE. SIIS SÕI "+given+" MANDARIINI ÄRA. MITU MANDARIINI JÄI?",
-    "IDA MÄNGIS KOOS "+start+" SÕBRAGA. NENDEGA LIITUS "+added+(added===1?" SÕBER.":" SÕPRA.")+" SIIS LAHKUS "+given+(given===1?" SÕBER.":" SÕPRA.")+" MITU SÕPRA JÄI IDA JUURDE?",
-    "IDAL OLI "+start+(start===1?" PIPARKOOK.":" PIPARKOOKI.")+" TA SAI "+added+(added===1?" PIPARKOOGI JUURDE.":" PIPARKOOKI JUURDE.")+" SIIS SÕI "+given+(given===1?" PIPARKOOGI ÄRA.":" PIPARKOOKI ÄRA.")+" MITU PIPARKOOKI JÄI?",
-    "PARKLAS OLI "+start+(start===1?" AUTO.":" AUTOT.")+" SINNA SÕITIS "+added+(added===1?" AUTO JUURDE.":" AUTOT JUURDE.")+" SIIS SÕITIS "+given+(given===1?" AUTO ÄRA.":" AUTOT ÄRA.")+" MITU AUTOT JÄI PARKLASSE?"
-  ]
-  story.textContent=stories[storyKind]
-  const endings=[
-    ["IDAL JÄI ",left===1?" MANDARIIN.":" MANDARIINI."],
-    ["IDA JUURDE JÄI ",left===1?" SÕBER.":" SÕPRA."],
-    ["IDAL JÄI ",left===1?" PIPARKOOK.":" PIPARKOOKI."],
-    ["PARKLASSE JÄI ",left===1?" AUTO.":" AUTOT."]
-  ]
-  const [finalPrefix,finalSuffix]=endings[storyKind]
+  story.textContent=scenario.text()
   const makeAnswer=(id,label)=>{
     const input=document.createElement("input")
     input.type="number";input.inputMode="numeric";input.min="0";input.max=String(cap);input.step="1";input.className="word-answer";input.id=id
@@ -1240,7 +1238,7 @@ function wordProblem(){
     if(Number(firstAnswer.value)!==after)return wrong("KONTROLLI ESIMEST TEHET.")
     if(Number(secondAnswer.value)!==left)return wrong("KONTROLLI TEIST TEHET.")
     if(Number(finalAnswer.value)!==left)return wrong("KONTROLLI LÕPPVASTUST.")
-    correct("✓ 1. TEHE: "+start+" + "+added+" = "+after+".\n2. TEHE: "+after+" − "+given+" = "+left+".\nLÕPPVASTUS: "+finalPrefix+left+finalSuffix)
+    correct("✓ 1. TEHE: "+start+" + "+added+" = "+after+".\\n2. TEHE: "+after+" − "+given+" = "+left+".\\nLÕPPVASTUS: "+finalPrefix+left+finalSuffix)
   })
   check.className="primary";check.id="word-check"
   for(const input of [firstAnswer,secondAnswer,finalAnswer])input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();check.click()}})
