@@ -1180,6 +1180,7 @@ function listen(){
   sound()
 }
 function wordProblem(){
+  const storyKind=rand(3)
   const start=rand(cap-2,1)
   const added=rand(Math.min(10,cap-start),1)
   const after=start+added
@@ -1189,7 +1190,13 @@ function wordProblem(){
   card.className="word-card"
   const story=document.createElement("p")
   story.className="word-story"
-  story.textContent="IDAL OLI "+start+(start===1?" PALL.":" PALLI.")+" TA SAI "+added+" PALLI JUURDE. SIIS ANDIS TA "+given+" PALLI ÄRA. MITU PALLI JÄI?"
+  const stories=[
+    "IDAL OLI "+start+(start===1?" MANDARIIN.":" MANDARIINI.")+" TA SAI "+added+" MANDARIINI JUURDE. SIIS SÕI "+given+" MANDARIINI ÄRA. MITU MANDARIINI JÄI?",
+    "IDA MÄNGIS KOOS "+start+" SÕBRAGA. NENDEGA LIITUS "+added+(added===1?" SÕBER.":" SÕPRA.")+" SIIS LAHKUS "+given+(given===1?" SÕBER.":" SÕPRA.")+" MITU SÕPRA JÄI IDA JUURDE?",
+    "IDAL OLI "+start+(start===1?" PIPARKOOK.":" PIPARKOOKI.")+" TA SAI "+added+" PIPARKOOKI JUURDE. SIIS SÕI "+given+" PIPARKOOKI ÄRA. MITU PIPARKOOKI JÄI?",
+    "PARKLAS OLI "+start+(start===1?" AUTO.":" AUTOT.")+" SINNA SÕITIS "+added+(added===1?" AUTO JUURDE.":" AUTOT JUURDE.")+" SIIS SÕITIS "+given+(given===1?" AUTO ÄRA.":" AUTOT ÄRA.")+" MITU AUTOT JÄI PARKLASSE?"
+  ]
+  story.textContent=stories[storyKind]
   const makeAnswer=(id,label)=>{
     const input=document.createElement("input")
     input.type="number";input.inputMode="numeric";input.min="0";input.max=String(cap);input.step="1";input.className="word-answer";input.id=id
