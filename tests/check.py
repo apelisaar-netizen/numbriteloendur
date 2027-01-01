@@ -259,6 +259,15 @@ class Numbrilend(unittest.TestCase):
                 expect(self.find("#earned")).to_have_text("★☆☆☆☆")
             self.find("#leave").click()
             expect(self.find("#lobby")).to_be_visible()
+    def test_tekstulesannete_teemad(self):
+        self.find("#back").click()
+        for kind, word in enumerate(("MANDARIIN", "SÕBRAGA", "PIPARKOOK", "AUTO")):
+            self.page.evaluate(f"Math.random=()=>{(kind + 0.1) / 4}")
+            self.find("#game12").click()
+            expect(self.find("#task .word-story")).to_contain_text(word)
+            self.assertEqual(len(re.findall(r"\\d+", self.find("#task .word-story").inner_text())), 3)
+            self.find("#leave").click()
+
     def test_tekstulesanne_kirjutamine(self):
         self.find("#back").click()
         self.find("#game14").click()
