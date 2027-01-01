@@ -149,6 +149,9 @@ output{color:var(--green);font-size:25px}
 #numberArea:focus-within{min-width:2.8em}
 #directNumber[aria-invalid=true]{outline:3px solid #bc3940}
 .challenge-mode #directNumber{display:none}
+footer label{font-size:13px}
+@media(max-width:760px){footer .row{gap:5px}footer label{font-size:11px}}
+@media(max-height:510px){footer label{display:none}}
 </style>
 <header>
 <div class="logo"><svg width="35" height="32" viewBox="0 0 36 32" aria-hidden="true"><path fill="#087856" d="M1 12 35 1 21 31 15 18Z"/><path fill="#a2dfc1" d="M15 18 35 1 11 22 9 29Z"/></svg>NUMBRILEND</div>
@@ -178,7 +181,7 @@ output{color:var(--green);font-size:25px}
 </section>
 </main>
 <footer>
-<div class="row"><select id="rangeChoice" aria-label="Loendamise vahemik"><option value="9">1–9</option><option value="99">1–99</option><option value="999">1–999</option><option selected value="1000">1–1 000</option></select><button id=jump>VALI ARV</button></div>
+<div class="row"><label for="rangeChoice">VAHEMIK</label><select id="rangeChoice" aria-label="ÕPPEVAHEMIK"><option value="auto">AUTO</option><option value="9">1–9</option><option value="99">1–99</option><option value="999">1–999</option><option value="1000">1–1 000</option></select><button id=jump>VALI ARV</button></div>
 <button id=reset aria-label="Alusta ühest">↺</button><button id=minus>−1</button><button id=go>▶︎ Alusta</button><button id=plus>+1</button>
 </footer>
 <dialog id="limits" aria-label="LIITMINE">
@@ -204,7 +207,7 @@ return (d===10?units[q]+'kümmend':d===100?(q===1?'':units[q])+'sada':(q===1?'':
 const fmt=n=>String(n).replace(/(\d)(?=\d{3}$)/,'$1 ')
 let n=1,running=false,last,credit,frame,timer,challengeOn=false,stepsDone=0,addition=false,addend=1
 const rangeChoice=document.getElementById("rangeChoice")
-const maximum=()=>challengeOn?1000:Number(rangeChoice.value)
+const maximum=()=>challengeOn||rangeChoice.value==="auto"?1000:Number(rangeChoice.value)
 rangeChoice.onchange=()=>manual(Math.min(n,maximum()))
 const steps=5
 const speed=()=>1
@@ -261,7 +264,8 @@ for(const ch of fmt(n)){
   digit.style.color=cards[place--].style.getPropertyValue("--c")
   num.append(digit)
 }
-cards.forEach((card,j)=>card.hidden=10**j>(challengeOn?50:maximum()))
+const visibleLimit=challengeOn?50:rangeChoice.value==="auto"?n:maximum()
+cards.forEach((card,j)=>card.hidden=10**j>visibleLimit)
 word.textContent=spell(n)
 minus.disabled=n===1
 plus.disabled=n===maximum()

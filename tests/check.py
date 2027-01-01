@@ -67,6 +67,27 @@ class Numbrilend(unittest.TestCase):
         self.find("#plus").click()
         expect(hint).to_have_text("100 + 20 + 6 = 126")
 
+    def test_automaatsed_jargud(self):
+        names = ["tuhandelised", "sajalised", "kümnelised", "ühelised"]
+        visible = self.find("#board article:visible")
+        expect(self.find("#rangeChoice")).to_have_value("auto")
+        def verify(count):
+            expect(visible).to_have_count(count)
+            self.assertEqual(visible.evaluate_all("(els) => els.map(el => el.firstChild.data)"),
+                             names[-count:])
+        verify(1)
+        for count, last in enumerate((9, 99, 999), 1):
+            self.choose(last)
+            verify(count)
+            self.find("#plus").click()
+            verify(count + 1)
+            self.find("#minus").click()
+            verify(count)
+        self.find("#directNumber").fill("1000")
+        verify(4)
+        self.find("#directNumber").fill("5")
+        verify(1)
+
     def test_vahemikud_ja_vihje(self):
         for count, maximum in enumerate((9, 99, 999, 1000), 1):
             self.find("#rangeChoice").select_option(str(maximum))
@@ -159,6 +180,7 @@ class Numbrilend(unittest.TestCase):
                         expect(self.find("#board")).to_be_in_viewport(ratio=1)
                     expect(self.find("#plus" if mode == "loendur" else "#checkAnswer")).to_be_in_viewport(ratio=1)
 
+        self.find("#rangeChoice").select_option("1000")
         self.choose(777)
         check_fit("loendur")
         self.find("#challengeToggle").click()

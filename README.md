@@ -2,7 +2,7 @@
 
 **[Ava Numbrilend veebis](https://apelisaar-netizen.github.io/numbriteloendur/)**
 
-Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja värviliste täppidena. Õpetaja saab valida vahemiku 1–9, 1–99, 1–999 või 1–1000. Ekraanile jäävad valitud vahemiku jaoks vajalikud järgukaardid. Kui uus piir on kuvatud arvust väiksem, liigub loendur uue piirini.
+Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja värviliste täppidena. Vaikimisi on valitud **AUTO**. Arvudel 1–9 näeb ainult ühelisi, alates 10 lisanduvad kümnelised, alates 100 sajalised ja arvu 1000 juures tuhandelised. Kaartide arv muutub ka tagasi loendades ja arvu kirjutades. Õpetaja saab valida vahemiku 1–9, 1–99, 1–999 või 1–1000. Ekraanile jäävad valitud vahemiku jaoks vajalikud järgukaardid. Kui uus piir on kuvatud arvust väiksem, liigub loendur uue piirini.
 
 Puuduta loenduril suurt arvu ja kirjuta uus arv. Automaatne loendamine peatub. Kinnita sisestus klahviga Enter või puuduta mujale. Esc taastab algse arvu.
 
