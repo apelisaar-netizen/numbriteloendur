@@ -26,7 +26,7 @@ Loendur peatub arvul **1000**. Nupp **Uuesti** alustab uut loendamist ühest.
 
 ## Kujundus
 
-Taust kasutab roosasid ja lillasid toone. Võimlemise ikoon ja rõngakujulised kaunistused toetavad mängulist ilmet. Arvukaardid asuvad keskel.
+Taustal on tumedajuukseline tütarlaps spagaadis. Roosad toonid ja võimlemisrõngad annavad lehele mängulise ilme. Arvukaardid jäävad keskele.
 
 ## Kuidas kasutada internetita?
 
@@ -36,4 +36,4 @@ Taust kasutab roosasid ja lillasid toone. Võimlemise ikoon ja rõngakujulised k
 
 Rakendus töötab pärast allalaadimist ka internetita. Kasutamiseks pole vaja kontot ega lisaprogramme.
 
-GitHubi muudatused ei uuenda automaatselt ChatGPT Sitesi versiooni. Seda tuleb eraldi uuendada.
+GitHubi muudatused ei uuenda automaatselt avaldatud veebilehte. Seda tuleb eraldi uuendada.
