@@ -22,7 +22,7 @@ Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinn
 | --- | --- |
 | ARVUJADA LÜNK | Leia arvujadast puuduv arv. Vali edasi- või tagasiloendamine, samm 2, 5 või 10 või kaks lünka. See ülesanne harjutab arvujada jätkamist. |
 | VÕRDLUSMÄRK | Vali arvude vahele võrdlusmärk <, = või >. Õige märk ilmub ruutu. Väikeste arvude võrdlemisel saad abiks võtta täpid. |
-| PUUDUV ARV LIITMISVÕRDUSES | Täida liitmisvõrdus. Kord puudub üks liidetav, kord summa. Vali sihtsumma 5, 10, 20, 100 või 1000. |
+| PUUDUV ARV LIITMISTEHTES | Täida liitmisvõrdus. Kord puudub üks liidetav, kord summa. Vali sihtsumma 5, 10, 20, 100 või 1000. |
 | MITU TÄPPI NÄGID? | Vaata täppe valitud aja jooksul. Jäta täppide arv meelde ja vali pärast nende kadumist vastus. Õpetaja saab valida 0,5–8 sekundit. Kui vihjed on lubatud, saab täppe uuesti vaadata. |
 | JÄRJESTA | Puuduta arve kasvavas või kahanevas järjekorras. |
 | ARVUKIIR | Leia õige koht arvudega või osaliselt peidetud jaotistega arvukiirel. Tehte korral alusta raamiga arvust. |
@@ -31,11 +31,11 @@ Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinn
 | MÄLUMÄNG | Ava kaks kaarti korraga. Leia arvule vastav täpihulk, arvsõna, liitmis- või lahutamistehe või paariline kümneni. Üks lahendatud mängulaud annab ühe tähe. |
 | LEIA REEGEL | Leia järgmine arv. Reegel võib olla sama arvu liitmine, lahutamine või eelmise arvu kahekordistamine. |
 
-Näiteks vali alustuseks kolm ülesannet ja lihtne tase. Ava **PUUDUV ARV LIITMISVÕRDUSES**, vali **KUNI 10** ning palu lapsel selgitada, millised kaks liidetavat annavad summaks 10.
+Näiteks vali alustuseks kolm ülesannet ja lihtne tase. Ava **PUUDUV ARV LIITMISTEHTES**, vali **KUNI 10** ning palu lapsel selgitada, millised kaks liidetavat annavad summaks 10.
 
 ## Matemaatilised mõisted
 
-- **LIIDETAV + LIIDETAV = SUMMA.** Mängus **PUUDUV ARV LIITMISVÕRDUSES** otsib laps kord puuduva liidetava (**4 + □ = 10**), kord puuduva summa (**4 + 3 = □**).
+- **LIIDETAV + LIIDETAV = SUMMA.** Mängus **PUUDUV ARV LIITMISTEHTES** otsib laps kord puuduva liidetava (**4 + □ = 10**), kord puuduva summa (**4 + 3 = □**).
 - **VÄHENDATAV − VÄHENDAJA = VAHE.** Näiteks tehtes **7 − 3 = 4** on 7 vähendatav, 3 vähendaja ja 4 vahe.
 - **VÕRDLUSMÄRK** on **<**, **=** või **>**. Näiteks **4 < 7** tähendab, et 4 on väiksem kui 7.
 - **ARVUJADA LÜNK** tähendab, et arvujadas puudub üks või mitu arvu. See ei tähenda liitmisvõrdusest puuduva liidetava otsimist.
