@@ -262,7 +262,7 @@ class Numbrilend(unittest.TestCase):
     def test_tekstulesannete_teemad(self):
         self.find("#back").click()
         for kind, word in enumerate(("MANDARIIN", "SÕBRAGA", "PIPARKOOK", "AUTO")):
-            self.page.evaluate(f"let calls=0;Math.random=()=>calls++===0?{(kind + 0.1) / 4}:0")
+            self.page.evaluate(f"window.calls=0;Math.random=()=>window.calls++===0?{(kind + 0.1) / 4}:0")
             self.find("#game12").click()
             expect(self.find("#task .word-story")).to_contain_text(word)
             self.assertEqual(len(re.findall(r"\d+", self.find("#task .word-story").inner_text())), 3)
