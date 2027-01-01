@@ -266,8 +266,9 @@ class Numbrilend(unittest.TestCase):
         self.find("#preferences .primary").click()
         self.find("#game12").click()
         for round_number in range(3):
+            if round_number:
+                expect(self.find("#result")).to_have_text("")
             first = self.find("#step-one-result")
-            expect(first).to_be_enabled()
             story = self.find("#task .word-story").inner_text()
             start, added, given = map(int, re.findall(r"\d+", story))
             after = start + added
@@ -284,6 +285,9 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#carried-value")).to_have_text(str(after))
             second.fill(str(remaining))
             final.fill(str(remaining))
+            expect(first).to_have_value(str(after))
+            expect(second).to_have_value(str(remaining))
+            expect(final).to_have_value(str(remaining))
             self.find("#word-check").click()
             expect(self.find("#result")).to_contain_text(f"1. TEHE: {start} + {added} = {after}.")
             expect(self.find("#result")).to_contain_text(f"2. TEHE: {after} − {given} = {remaining}.")
