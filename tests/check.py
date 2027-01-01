@@ -272,10 +272,10 @@ class Numbrilend(unittest.TestCase):
         self.page.evaluate("Math.random=()=>0")
         self.find("#game12").click()
         scenarios = (
-            ("MANDARIIN", "IDAL JÄI ", "MANDARIIN."),
-            ("SÕBRAGA", "IDA JUURDE JÄI ", "SÕBER."),
-            ("PIPARKOOK", "IDAL JÄI ", "PIPARKOOK."),
-            ("AUTO", "PARKLASSE JÄI ", "AUTO."),
+            ("MANDARIIN", "IDAL JÄI ", " MANDARIIN."),
+            ("SÕBRAGA", "IDA JUURDE JÄI ", " SÕBER."),
+            ("PIPARKOOK", "IDAL JÄI ", " PIPARKOOK."),
+            ("AUTO", "PARKLASSE JÄI ", " AUTO."),
         )
         for index, (word, prefix, suffix) in enumerate(scenarios):
             if index:
@@ -329,13 +329,13 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#result")).to_contain_text(f"1. TEHE: {start} + {added} = {after}.")
             expect(self.find("#result")).to_contain_text(f"2. TEHE: {after} − {given} = {remaining}.")
             if "MANDARIIN" in story:
-                prefix, singular, plural = "IDAL JÄI ", "MANDARIIN.", "MANDARIINI."
+                prefix, singular, plural = "IDAL JÄI ", " MANDARIIN.", "MANDARIINI."
             elif "SÕBRAGA" in story:
-                prefix, singular, plural = "IDA JUURDE JÄI ", "SÕBER.", "SÕPRA."
+                prefix, singular, plural = "IDA JUURDE JÄI ", " SÕBER.", " SÕPRA."
             elif "PIPARKOOK" in story:
-                prefix, singular, plural = "IDAL JÄI ", "PIPARKOOK.", "PIPARKOOKI."
+                prefix, singular, plural = "IDAL JÄI ", " PIPARKOOK.", " PIPARKOOKI."
             else:
-                prefix, singular, plural = "PARKLASSE JÄI ", "AUTO.", "AUTOT."
+                prefix, singular, plural = "PARKLASSE JÄI ", " AUTO.", " AUTOT."
             expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: {prefix}{remaining}{singular if remaining == 1 else plural}")
             expect(self.find("#earned")).to_have_text("★" * (round_number + 1) + "☆" * (2 - round_number))
         expect(self.find("#result")).to_contain_text("ESIMESEL KATSEL LAHENDASID ÕIGESTI 2 ÜLESANNET.")
