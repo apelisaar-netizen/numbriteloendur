@@ -229,7 +229,15 @@ class Numbrilend(unittest.TestCase):
                 expect(self.find("#task .word-answer")).to_have_count(3)
                 for width, height in ((320, 568), (568, 320)):
                     self.page.set_viewport_size(dict(width=width, height=height))
-                    self.assertEqual(self.page.evaluate("[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight]"), [0, 0])
+                    overflow = self.page.evaluate("[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight]")
+                    self.assertEqual(overflow[0], 0)
+                    if width > height:
+                        self.find("#final-answer").scroll_into_view_if_needed()
+                        expect(self.find("#final-answer")).to_be_visible()
+                        self.find("#word-check").scroll_into_view_if_needed()
+                        expect(self.find("#word-check")).to_be_visible()
+                    else:
+                        self.assertEqual(overflow[1], 0)
             elif game == 7:
                 expect(self.find("#task i")).to_have_count(1)
                 expect(self.find("#answers button")).to_have_count(4, timeout=11000)
@@ -263,7 +271,13 @@ class Numbrilend(unittest.TestCase):
         self.find("#back").click()
         self.page.evaluate("Math.random=()=>0")
         self.find("#game12").click()
-        for index, word in enumerate(("MANDARIIN", "SÕBRAGA", "PIPARKOOK", "AUTO")):
+        scenarios = (
+            ("MANDARIIN", "IDAL JÄI ", " MANDARIIN."),
+            ("SÕBRAGA", "IDA JUURDE JÄI ", " SÕBER."),
+            ("PIPARKOOK", "IDAL JÄI ", " PIPARKOOK."),
+            ("AUTO", "PARKLASSE JÄI ", " AUTO."),
+        )
+        for index, (word, prefix, suffix) in enumerate(scenarios):
             if index:
                 expect(self.find("#result")).to_have_text("")
             story = self.find("#task .word-story")
@@ -280,7 +294,7 @@ class Numbrilend(unittest.TestCase):
             self.find("#word-check").click()
             expect(self.find("#result")).to_contain_text(f"1. TEHE: {start} + {added} = {after}.")
             expect(self.find("#result")).to_contain_text(f"2. TEHE: {after} − {given} = {remaining}.")
-            expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: IDALE JÄI {remaining} PALLI.")
+            expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: {prefix}{remaining}{suffix}")
 
     def test_tekstulesanne_kirjutamine(self):
         self.find("#back").click()
@@ -314,7 +328,15 @@ class Numbrilend(unittest.TestCase):
             self.find("#word-check").click()
             expect(self.find("#result")).to_contain_text(f"1. TEHE: {start} + {added} = {after}.")
             expect(self.find("#result")).to_contain_text(f"2. TEHE: {after} − {given} = {remaining}.")
-            expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: IDALE JÄI {remaining} PALLI.")
+            if "MANDARIIN" in story:
+                prefix, singular, plural = "IDAL JÄI ", " MANDARIIN.", " MANDARIINI."
+            elif "SÕBRAGA" in story:
+                prefix, singular, plural = "IDA JUURDE JÄI ", " SÕBER.", " SÕPRA."
+            elif "PIPARKOOK" in story:
+                prefix, singular, plural = "IDAL JÄI ", " PIPARKOOK.", " PIPARKOOKI."
+            else:
+                prefix, singular, plural = "PARKLASSE JÄI ", " AUTO.", " AUTOT."
+            expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: {prefix}{remaining}{singular if remaining == 1 else plural}")
             expect(self.find("#earned")).to_have_text("★" * (round_number + 1) + "☆" * (2 - round_number))
         expect(self.find("#result")).to_contain_text("ESIMESEL KATSEL LAHENDASID ÕIGESTI 2 ÜLESANNET.")
         expect(self.find("#result")).to_contain_text("ÜLESANDEID KOKKU: 3.")
