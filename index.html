@@ -1198,6 +1198,13 @@ function wordProblem(){
     "PARKLAS OLI "+start+(start===1?" AUTO.":" AUTOT.")+" SINNA SÕITIS "+added+(added===1?" AUTO JUURDE.":" AUTOT JUURDE.")+" SIIS SÕITIS "+given+(given===1?" AUTO ÄRA.":" AUTOT ÄRA.")+" MITU AUTOT JÄI PARKLASSE?"
   ]
   story.textContent=stories[storyKind]
+  const endings=[
+    ["IDAL JÄI ",left===1?" MANDARIIN.":" MANDARIINI."],
+    ["IDA JUURDE JÄI ",left===1?" SÕBER.":" SÕPRA."],
+    ["IDAL JÄI ",left===1?" PIPARKOOK.":" PIPARKOOKI."],
+    ["PARKLASSE JÄI ",left===1?" AUTO.":" AUTOT."]
+  ]
+  const [finalPrefix,finalSuffix]=endings[storyKind]
   const makeAnswer=(id,label)=>{
     const input=document.createElement("input")
     input.type="number";input.inputMode="numeric";input.min="0";input.max=String(cap);input.step="1";input.className="word-answer";input.id=id
@@ -1217,7 +1224,7 @@ function wordProblem(){
   secondRow.append(document.createTextNode("2. TEHE: "),carried,document.createTextNode(" − "+given+" = "),secondAnswer)
   const finalRow=document.createElement("p")
   finalRow.className="word-equation"
-  finalRow.append(document.createTextNode("LÕPPVASTUS: IDALE JÄI "),finalAnswer,document.createTextNode(" PALLI."))
+  finalRow.append(document.createTextNode("LÕPPVASTUS: "+finalPrefix),finalAnswer,document.createTextNode(finalSuffix))
   card.append(story,firstRow,secondRow,finalRow)
   task.classList.add("word-problem")
   task.replaceChildren(card)
@@ -1232,7 +1239,7 @@ function wordProblem(){
     if(Number(firstAnswer.value)!==after)return wrong("KONTROLLI ESIMEST TEHET.")
     if(Number(secondAnswer.value)!==left)return wrong("KONTROLLI TEIST TEHET.")
     if(Number(finalAnswer.value)!==left)return wrong("KONTROLLI LÕPPVASTUST.")
-    correct("✓ 1. TEHE: "+start+" + "+added+" = "+after+".\n2. TEHE: "+after+" − "+given+" = "+left+".\nLÕPPVASTUS: IDALE JÄI "+left+" PALLI.")
+    correct("✓ 1. TEHE: "+start+" + "+added+" = "+after+".\n2. TEHE: "+after+" − "+given+" = "+left+".\nLÕPPVASTUS: "+finalPrefix+left+finalSuffix")
   })
   check.className="primary";check.id="word-check"
   for(const input of [firstAnswer,secondAnswer,finalAnswer])input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();check.click()}})
