@@ -588,7 +588,7 @@ const praise=["HÄSTI TEHTUD!", "SA SAID HAKKAMA!", "SUUREPÄRANE!", "VÄGA HEA 
 let praiseIndex=Math.floor(Math.random()*praise.length)
 function finishRound(){
   document.body.classList.add("finished")
-  feedback.textContent=praise[praiseIndex]+" ESIMESEL KORRAL ÕIGE: "+firstTryClassic+" / "+steps+".
+  feedback.textContent=praise[praiseIndex]+" ESIMESEL KORRAL ÕIGE: "+firstTryClassic+" / "+steps+".";
   praiseIndex=(praiseIndex+1)%praise.length
   newChallenge.hidden=false
   newChallenge.focus()
