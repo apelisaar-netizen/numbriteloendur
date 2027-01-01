@@ -8,6 +8,16 @@ Puuduta loenduril suurt arvu ja kirjuta uus arv. Automaatne loendamine peatub. K
 
 Loenduri kaartide all näeb arvu järkude summana, näiteks **100 + 20 + 5 = 125**. Liidetavate värvid vastavad kaartidele. Nulliga järgud jäävad välja. Kui ainult üks järk on nullist erinev, näeb laps vaid selle väärtust.
 
+## Järgutabel
+
+Vali **LOENDAMINE → JÄRGUTABEL**. Režiimis **AUTO** on tabelis kõik neli järku. Kui valid väiksema arvupiiri, jäävad alles selle jaoks vajalikud veerud. Nupp **TÄPID** viib tagasi tavalisse loendurisse.
+
+- Kirjuta suure arvu asemele **99**. Vajuta üheliste veerus **+**. Kümme ühelist moodustavad ühe kümnelise ja kümme kümnelist ühe sajalise. Vajuta samas veerus **−**, et vaadata, kuidas sajalisest saab taas 99. Vahetused toimuvad ka automaatsel loendamisel. Loendur ootab animatsiooni lõpuni. Kui seadmes on valitud vähendatud liikumine, muutub arv kohe.
+- Iga veeru **+** ja **−** lisavad või lahutavad ühe vastava järgu ühiku. Arv jääb vahemikku ühest valitud ülempiirini.
+- Lohista ketas kõrvalveergu paremale või vali veerus ketaste kohal olev nullist erinev number (klaviatuuril Enter või tühik). Näed korraks, mitu väiksemat ühikut ühest suuremast saab. Arv jääb samaks.
+- Vali **PEIDA ARV** ja palu lapsel ketaste järgi arv öelda. Vajuta **NÄITA ARVU**, et vastust kontrollida.
+- **KUULA** kasutab arvude 1–100 puhul rakenduse heliklippe. Suuremate arvude kuulamiseks on vaja brauseris eestikeelset kõnesünteesi.
+
 ## Avaleht ja õpetaja seaded
 
 Avalehel on 14 mängu. Puuduta mängukaarti, et alustada. Majake 🏠 viib tagasi avalehele ja lõpetab poolelioleva mängu. Mõnes mängus saab ülemisest valikust muuta mänguviisi. Uus valik alustab uut vooru.
