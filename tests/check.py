@@ -52,6 +52,19 @@ class Numbrilend(unittest.TestCase):
         self.find("#challengeToggle").click()
         check_text()
 
+    def test_jarkude_summa(self):
+        hint = self.find("#hint")
+        for value, expected in [(7, "7"), (14, "10 + 4 = 14"),
+                                (103, "100 + 3 = 103"), (1000, "1 000"),
+                                (125, "100 + 20 + 5 = 125")]:
+            self.choose(value)
+            expect(hint).to_have_text(expected)
+        colors = "(els) => els.map(el => getComputedStyle(el).color)"
+        self.assertEqual(self.find("#hint span").evaluate_all(colors),
+                         self.find("#board article").evaluate_all(colors)[1:])
+        self.find("#plus").click()
+        expect(hint).to_have_text("100 + 20 + 6 = 126")
+
     def test_loendamine(self):
         expect(self.find("#minus")).to_be_disabled()
         self.choose(9)

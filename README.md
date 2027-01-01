@@ -4,6 +4,8 @@
 
 Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja värviliste täppidena. Neli kümneliste kaarti on ekraani keskel.
 
+Loenduri kaartide all näeb arvu järkude summana, näiteks **100 + 20 + 5 = 125**. Liidetavate värvid vastavad kaartidele. Nulliga järgud jäävad välja. Kui ainult üks järk on nullist erinev, näeb laps vaid selle väärtust.
+
 ## Ennustusmäng
 
 1. Vajuta **Ennustusmäng** ja leia ekraanil näidatud arvule järgnev arv (1–50).

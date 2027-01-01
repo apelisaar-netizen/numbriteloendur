@@ -40,7 +40,7 @@ main{margin:0 auto;gap:clamp(6px,1dvh,14px)}
 article{padding:1dvh 0;font-size:clamp(12px,1.9vw,18px)}
 b{font-size:min(8vw,6dvh,60px);line-height:1.1}
 div.dots{width:min(84%,17dvh);margin:0.5dvh auto 0}
-#hint{margin:0 auto;padding:5px 10px}
+#hint{margin:0 auto;padding:5px 14px;background:white;font-size:clamp(18px,4dvh,32px);font-weight:900}
 footer{padding:1dvh 4px}
 section button,#go{height:clamp(44px,7dvh,60px)}
 .challenge-mode :is(#hint,footer){display:none}
@@ -85,7 +85,7 @@ body.challenge-mode #checkAnswer{min-width:64px;height:clamp(44px,6dvh,60px);fon
  main{grid-template-columns:repeat(4,1fr)}
  article{font-size:12px}
  #num,b{font-size:7dvh}
- #hint{font-size:13px}
+ #hint{font-size:18px}
  body.challenge-mode{display:grid;grid-template-columns:1fr 1.1fr;align-content:safe center;justify-items:center}
  .challenge-mode #challenge{grid-area:1/2/4/3;align-self:center;font-size:13px}
  .challenge-mode main{grid-template-columns:repeat(2,1fr)}
@@ -152,9 +152,24 @@ word.textContent=spell(n)
 minus.disabled=n===1
 plus.disabled=n===1000
 cards.forEach((a,j)=>fill(a,Math.floor(n/10**j)%10))
-let j=0
-while(n%10**(j+1)===0)j++
-hint.textContent=(n===1000?'Tubli! ':'')+['10 ühelist = 1 kümneline','10 kümnelist = 1 sajaline','10 sajalist = 1 tuhandeline'][Math.max(0,j-1)]
+drawSum()
+}
+function drawSum(){
+  hint.style.visibility="visible"
+  hint.replaceChildren()
+  let terms=0
+  for(let j=cards.length-1;j>=0;j--){
+    const place=10**j
+    const digit=Math.floor(n/place)%10
+    if(!digit)continue
+    if(terms)hint.append(" + ")
+    const term=document.createElement("span")
+    term.style.color=cards[j].style.getPropertyValue("--c")
+    term.textContent=fmt(digit*place)
+    hint.append(term)
+    terms++
+  }
+  if(terms>1)hint.append(" = "+fmt(n))
 }
 function stop(){
 running=false;cancelAnimationFrame(frame);go.textContent=n===1000?'↺ Uuesti':'▶ Alusta'
@@ -169,7 +184,7 @@ let j=0
 function exchange(){
 if(n%10**(j+1)===0){
 fill(cards[j],10)
-hint.textContent='10 × '+fmt(10**j)+' = '+fmt(10**(j+1))
+hint.style.visibility="hidden"
 timer=setTimeout(()=>{fill(cards[j++],0);exchange()},running?Math.min(300,600/speed()/5):400)
 }else{
 draw()
