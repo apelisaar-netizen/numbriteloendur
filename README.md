@@ -28,10 +28,10 @@ Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinn
 | ARVUKIIR | Leia õige koht arvudega või osaliselt peidetud jaotistega arvukiirel. Tehte korral alusta raamiga arvust. |
 | EHITA ARV | Moodusta arv järkude kaupa. Sisesta tuhandeliste, sajaliste, kümneliste ja üheliste kohale vastavad numbrid. Kontrolli vastust nupuga **KONTROLLI**. Arvu sihtnumber ei ilmu ette. |
 | KUULA JA LEIA | Kuula eestikeelset arvsõna ja vali neljast arvust õige. Heli saad korrata. Arvude 1–100 heliklipid on loodud eSpeak NG sünteeskõnega ning asuvad samas HTML-failis. |
-| MÄLUMÄNG | Ava kaks kaarti korraga. Leia arvule vastav täpihulk, arvsõna, liitmis- või lahutamistehe või paariline kümneni. Üks lahendatud mängulaud annab ühe tähe. |
+| TEKSTÜLESANNE | Lahenda kahetehteline lugu. Leia kõigepealt arv pärast juurde saamist. Seejärel leia, mitu eset jäi alles. Mõlemad vastused kuuluvad sama ülesande juurde. |
 | LEIA REEGEL | Leia järgmine arv. Reegel võib olla sama arvu liitmine, lahutamine või eelmise arvu kahekordistamine. |
 
-Näiteks vali alustuseks kolm ülesannet ja lihtne tase. Ava **PUUDUV ARV LIITMISTEHTES**, vali **KUNI 10** ning palu lapsel selgitada, millised kaks liidetavat annavad summaks 10.
+Näiteks ava **TEKSTÜLESANNE**. Laps leiab kõigepealt vahevastuse ja seejärel lõppvastuse.
 
 ## Matemaatilised mõisted
 
@@ -52,11 +52,13 @@ Liitmisel ja lahutamisel on täpid viiekaupa rühmades. Pikemates ridades eralda
 
 Ülamenüüst saab harjutust vahetada. **LOENDAMINE** taastab pooleli jäänud arvu. **NÄITA VIHJET** aitab järgmise arvu leidmisel või soovitab, millisest arvust edasi loendada. Iga õige vastus annab tähe.
 
+Vooru lõpus näitab iga mäng esimesel katsel õigesti lahendatud ülesannete arvu, näiteks **3 / 5**. Kahe tehtega tekstülesanne läheb esimesel katsel õigesti lahendatuks siis, kui mõlemad vastused olid õiged ilma korduskatseta.
+
 ### Vastamine harjutustes
 
 1. Sisesta vastus ekraaninuppude või klaviatuuriga. **⌫** kustutab viimase numbri.
 2. Vajuta **Kontrolli** või sisestusklahvi. Vale vastuse korral näed punast teadet ja saad sama ülesannet uuesti proovida. Õige vastuse korral näed rohelist kinnitust ja liigud edasi.
-3. Pärast viimast õiget vastust näed lahendust veel umbes sekundi. Seejärel ilmuvad tähed ja kiitus, mis igas voorus vahetub. Vali **Uus ülesanne** või naase nupuga **Lõpeta** loenduri juurde.
+3. Pärast viimast ülesannet näed, mitu ülesannet läks õigesti esimesel katsel. Vale vastuse korral saab sama ülesannet uuesti proovida. Vali **Uus mäng** või naase avalehele.
 
 ## Juhtnupud
 
