@@ -152,6 +152,12 @@ output{color:var(--green);font-size:25px}
 footer label{font-size:13px}
 @media(max-width:760px){footer .row{gap:5px}footer label{font-size:11px}}
 @media(max-height:510px){footer label{display:none}}
+#groups .removed{background:linear-gradient(135deg,#d9e8ff 41%,var(--blue) 42% 58%,#d9e8ff 59%);box-shadow:inset 0 0 0 1px var(--blue)}
+#groups.solved .removed{opacity:0}
+@media(prefers-reduced-motion:no-preference){#groups.solved .removed{transition:opacity .4s}}
+@media(max-width:1050px){nav button{padding:0 6px;font-size:13px}nav span{display:none}}
+@media(max-width:760px){nav button{font-size:clamp(10px,2.7vw,13px);padding:0 1px}}
+@media(max-width:359px){nav{gap:1px}nav button{font-size:9px}}
 </style>
 <header>
 <div class="logo"><svg width="35" height="32" viewBox="0 0 36 32" aria-hidden="true"><path fill="#087856" d="M1 12 35 1 21 31 15 18Z"/><path fill="#a2dfc1" d="M15 18 35 1 11 22 9 29Z"/></svg>NUMBRILEND</div>
@@ -159,6 +165,7 @@ footer label{font-size:13px}
 <button id="countMode" aria-pressed="true"><span aria-hidden="true">123</span>LOENDAMINE</button>
 <button id="challengeToggle" aria-pressed="false"><span aria-hidden="true">?</span>ENNUSTAMINE</button>
 <button id="additionStart" aria-pressed="false"><span aria-hidden="true">+</span>LIITMINE</button>
+<button id="subtractStart" aria-pressed="false"><span aria-hidden="true">−</span>LAHUTAMINE</button>
 </nav>
 </header>
 <main id="stage">
@@ -186,7 +193,7 @@ footer label{font-size:13px}
 </footer>
 <dialog id="limits" aria-label="LIITMINE">
   <form id="limitForm">
-    <label for="limit">SUURIM SUMMA <output for="limit" id="limitValue">10</output></label>
+    <label for="limit"><span id="limitLabel">SUURIM SUMMA</span> <output for="limit" id="limitValue">10</output></label>
     <input id="limit" type="range" min="2" max="100" value="10">
     <div><button type="button">5</button><button type="button">10</button>
       <button type="button">20</button><button type="button">50</button><button type="button">100</button></div>
@@ -205,7 +212,7 @@ let d=n<100?10:n<1000?100:1000,q=Math.floor(n/d)
 return (d===10?units[q]+'kümmend':d===100?(q===1?'':units[q])+'sada':(q===1?'':spell(q)+' ')+'tuhat')+(n%d?' '+spell(n%d):'')
 }
 const fmt=n=>String(n).replace(/(\d)(?=\d{3}$)/,'$1 ')
-let n=1,running=false,last,credit,frame,timer,challengeOn=false,stepsDone=0,addition=false,addend=1
+let n=1,running=false,last,credit,frame,timer,challengeOn=false,stepsDone=0,operation=null,offset=1
 const rangeChoice=document.getElementById("rangeChoice")
 const maximum=()=>challengeOn||rangeChoice.value==="auto"?1000:Number(rangeChoice.value)
 rangeChoice.onchange=()=>manual(Math.min(n,maximum()))
@@ -341,7 +348,10 @@ checkButton.textContent="KONTROLLI"
 checkButton.setAttribute("aria-label","KONTROLLI")
 const additionButton=document.getElementById("additionStart")
 
-let sumLimit=10
+const subtractButton=document.getElementById("subtractStart")
+const bounds={"+":10,"−":10}
+let pendingMode
+const expression=()=>n+" "+operation+" "+Math.abs(offset)
 const limitDialog=document.getElementById("limits")
 const slider=document.getElementById("limit")
 const presets=limitDialog.querySelectorAll("div button")
@@ -357,13 +367,20 @@ for(const button of presets)button.onclick=()=>{
 document.getElementById("cancelLimit").onclick=()=>limitDialog.close()
 document.getElementById("limitForm").onsubmit=e=>{
   e.preventDefault()
-  sumLimit=slider.valueAsNumber
+  bounds[pendingMode]=slider.valueAsNumber
   limitDialog.close()
-  startChallenge(true)
+  startChallenge(pendingMode)
 }
-function nextSum(){
+function nextProblem(){
+  const sumLimit=bounds[operation]
+  if(operation==="−"){
+    const first=1+Math.floor(Math.random()*sumLimit)
+    offset=-(1+Math.floor(Math.random()*first))
+    manual(first)
+    return
+  }
   const first=1+Math.floor(Math.random()*(sumLimit-1))
-  addend=1+Math.floor(Math.random()*(sumLimit-first))
+  offset=1+Math.floor(Math.random()*(sumLimit-first))
   manual(first)
 }
 const groups=document.getElementById("groups")
@@ -374,19 +391,19 @@ const exerciseActions=document.getElementById("exerciseActions")
 let savedCount=1,advanceTimer
 
 function selectMode(active){
-  for(const button of [countMode,challengeToggle,additionButton]){
+  for(const button of [countMode,challengeToggle,additionButton,subtractButton]){
     button.setAttribute("aria-pressed",button===active)
   }
   document.body.classList.toggle("challenge-mode",challengeOn)
-  document.body.classList.toggle("adding",challengeOn&&addition)
-  groups.hidden=!challengeOn||!addition
+  document.body.classList.toggle("adding",challengeOn&&operation)
+  groups.hidden=!challengeOn||!operation
   challenge.hidden=exerciseActions.hidden=challengeTitle.hidden=!challengeOn
 }
 
 function pile(count,color){
   const block=document.createElement("div")
   block.className="pile"
-  block.style.setProperty("--cols",Math.min(count,n+addend>20?10:5))
+  block.style.setProperty("--cols",Math.min(count,n+Math.max(0,offset)>20?10:5))
   block.style.setProperty("--dot",color)
   block.setAttribute("aria-label",count+" TÄPPI")
   for(let k=0;k<count;k++)block.append(document.createElement("i"))
@@ -395,7 +412,7 @@ function pile(count,color){
 
 function combine(){
   const before=Array.from(groups.querySelectorAll("i"),dot=>dot.getBoundingClientRect())
-  const total=pile(n+addend,"var(--green)")
+  const total=pile(n+offset,"var(--green)")
   groups.replaceChildren(total)
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return
   Array.from(total.children).forEach((dot,k)=>{
@@ -423,13 +440,21 @@ function updateChallenge(){
 function showQuestion(){
   challengeText.textContent=""
   groups.classList.remove("guided")
-  challengeTitle.classList.toggle("sum",addition)
+  challengeTitle.classList.toggle("sum",operation)
   clue.textContent="NÄITA VIHJET"
-  if(addition){
-    nextSum()
-    groups.classList.toggle("dense",n+addend>20)
-    groups.replaceChildren(pile(n,"var(--green)"),"+",pile(addend,"var(--blue)"))
-    challengeTitle.innerHTML='<span style="color:var(--green)">'+n+'</span> + <span style="color:var(--blue)">'+addend+'</span> = ?'
+  if(operation){
+    nextProblem()
+    groups.classList.remove("solved")
+    groups.classList.toggle("dense",n+Math.max(0,offset)>20)
+    const first=pile(n,"var(--green)")
+    if(operation==="−"){
+      for(const dot of Array.from(first.children).slice(offset))dot.classList.add("removed")
+      first.setAttribute("aria-label",n+" TÄPPI, NEIST "+Math.abs(offset)+" MAHA TÕMMATUD")
+      groups.replaceChildren(first)
+    }else{
+      groups.replaceChildren(first,"+",pile(offset,"var(--blue)"))
+    }
+    challengeTitle.innerHTML='<span style="color:var(--green)">'+n+'</span> '+operation+' <span style="color:var(--blue)">'+Math.abs(offset)+'</span> = ?'
   }else{
     challengeTitle.textContent="Mis arv tuleb järgmiseks?"
   }
@@ -437,14 +462,14 @@ function showQuestion(){
 }
 clue.onclick=()=>{
   const show=!challengeText.textContent
-  groups.classList.toggle("guided",show&&addition)
-  challengeText.textContent=!show?"":addition?"ALUSTA ARVUST "+n+". LOENDA "+addend+" JUURDE.":n+" + 1 = ?"
+  groups.classList.toggle("guided",show&&operation==="+")
+  challengeText.textContent=!show?"":operation==="−"?"LOENDA ROHELISED TÄPID.":operation?"ALUSTA ARVUST "+n+". LOENDA "+offset+" JUURDE.":n+" + 1 = ?"
   clue.textContent=show?"PEIDA VIHJET":"NÄITA VIHJET"
 }
 
 checkButton.onclick=()=>{
   if(!challengeOn||checkButton.disabled)return
-  const answer=n+addend
+  const answer=n+offset
   const correct=Number(guess.value)===answer
   feedback.dataset.result=correct?"right":"wrong"
   if(!correct){
@@ -454,19 +479,20 @@ checkButton.onclick=()=>{
     guess.focus()
     return
   }
-  feedback.textContent="✓ Õige! "+(addition?n+" + "+addend+" = ":"")+answer
+  feedback.textContent="✓ Õige! "+(operation?expression()+" = ":"")+answer
   stepsDone++
   guess.value=""
   challengeText.textContent=""
-  if(addition){
-    combine()
-    challengeTitle.textContent=n+" + "+addend+" = "+answer
+  if(operation){
+    if(operation==="−")groups.classList.add("solved")
+    else combine()
+    challengeTitle.textContent=expression()+" = "+answer
   }else manual(answer)
   updateChallenge()
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
     stars.animate([{transform:"scale(1.12)"},{transform:"none"}],350)
   if(stepsDone===steps){newChallenge.focus();return}
-  if(addition){
+  if(operation){
     guess.disabled=true
     keypad.inert=true
     clue.disabled=true
@@ -509,25 +535,25 @@ for(const key of "123456789⌫0"){
 }
 keypad.append(checkButton)
 guess.oninput=editAnswer
-function startChallenge(useAddition){
+function startChallenge(mode){
   unlock()
   stop()
   if(!challengeOn)savedCount=n
   challengeOn=true
-  addition=useAddition
-  selectMode(addition?additionButton:challengeToggle)
-  guess.max=addition?100:99
+  operation=mode
+  selectMode(operation==="−"?subtractButton:operation?additionButton:challengeToggle)
+  guess.max=operation?100:99
   stepsDone=0
   guess.value=""
   feedback.textContent=""
-  if(!addition){
-    addend=1
+  if(!operation){
+    offset=1
     manual(1+Math.floor(Math.random()*45))
   }
   showQuestion()
   guess.focus()
 }
-challengeToggle.onclick=()=>{if(!challengeOn||addition)startChallenge(false)}
+challengeToggle.onclick=()=>{if(!challengeOn||operation)startChallenge(null)}
 countMode.onclick=document.getElementById("finishExercise").onclick=()=>{
   if(!challengeOn)return
   unlock()
@@ -537,14 +563,19 @@ countMode.onclick=document.getElementById("finishExercise").onclick=()=>{
   manual(savedCount)
   countMode.focus()
 }
-additionButton.onclick=()=>{
-  if(challengeOn&&addition)return
+function openLimits(mode){
+  if(challengeOn&&operation===mode)return
   stop()
-  slider.value=sumLimit
+  pendingMode=mode
+  slider.value=bounds[mode]
+  limitDialog.setAttribute("aria-label",mode==="−"?"LAHUTAMINE":"LIITMINE")
+  document.getElementById("limitLabel").textContent=mode==="−"?"SUURIM ARV":"SUURIM SUMMA"
   showLimit()
   limitDialog.showModal()
 }
-newChallenge.onclick=()=>startChallenge(addition)
+additionButton.onclick=()=>openLimits("+")
+subtractButton.onclick=()=>openLimits("−")
+newChallenge.onclick=()=>startChallenge(operation)
 document.onvisibilitychange=()=>{if(document.hidden)stop()}
 draw()
 </script></html>

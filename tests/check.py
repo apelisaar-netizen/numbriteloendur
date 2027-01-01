@@ -170,7 +170,7 @@ class Numbrilend(unittest.TestCase):
                         () => [document.documentElement.scrollWidth - innerWidth,
                                document.documentElement.scrollHeight - innerHeight]
                     """), [0, 0])
-                    if mode == "liitmine":
+                    if mode in ("liitmine", "lahutamine"):
                         expect(self.find("#groups")).to_be_in_viewport(ratio=1)
                     else:
                         number = self.find("#num").bounding_box()
@@ -199,6 +199,12 @@ class Numbrilend(unittest.TestCase):
         self.find("#guess").fill("99")
         self.find("#checkAnswer").click()
         check_fit("liitmine")
+        self.find("#subtractStart").click()
+        self.find("#limits div button").last.click()
+        self.page.evaluate("Math.random = () => 0.99999")
+        self.find("#limits button[type=submit]").click()
+        self.find("#clue").click()
+        check_fit("lahutamine")
 
     def test_ennustus(self):
         self.find("#challengeToggle").click()
@@ -252,6 +258,34 @@ class Numbrilend(unittest.TestCase):
             self.find("#checkAnswer").click()
             expect(self.find("#feedback")).to_contain_text(f"Õige! {maximum-1} + 1 = {maximum}")
             self.find("#finishExercise").click()
+
+    def test_lahutamine(self):
+        self.find("#subtractStart").click()
+        self.page.evaluate("Math.random = () => 0.99999")
+        self.find("#limits button[type=submit]").click()
+        guess = self.find("#guess")
+        for step in range(5):
+            expect(guess).to_be_editable()
+            title = self.find("#challengeTitle").text_content()
+            a, b = map(int, title.split(" =")[0].split(" − "))
+            self.assertTrue(1 <= b <= a <= 10)
+            if step == 0:
+                self.assertEqual(a - b, 0)
+                self.page.evaluate("Math.random = () => 0.6")
+            expect(self.find("#groups i")).to_have_count(a)
+            expect(self.find("#groups .removed")).to_have_count(b)
+            guess.fill("99")
+            guess.press("Enter")
+            expect(self.find("#feedback")).to_contain_text("vale")
+            expect(self.find("#challengeTitle")).to_have_text(title)
+            guess.fill(str(a - b))
+            guess.press("Enter")
+            expect(self.find("#feedback")).to_have_text(f"✓ Õige! {a} − {b} = {a-b}")
+        expect(self.find("#stars")).to_have_text("★★★★★")
+        self.find("#newChallenge").click()
+        expect(self.find("#challengeTitle")).to_contain_text("−")
+        self.find("#finishExercise").click()
+        expect(self.find("#num")).to_have_text("1")
 
     def test_liitmine(self):
         self.find("#additionStart").click()

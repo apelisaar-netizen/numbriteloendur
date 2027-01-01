@@ -13,9 +13,11 @@ Loenduri kaartide all näeb arvu järkude summana, näiteks **100 + 20 + 5 = 125
 - Vajuta **ENNUSTAMINE** ja leia ekraanil näidatud arvule järgnev arv (1–50).
 - Vali avalehel **LIITMINE**. Määra suurim summa liuguriga (2–100) või kiirvalikuga (5, 10, 20, 50 või 100). Vajuta **ALUSTA**. Vaikimisi on piir 10. Uue piiri valimiseks vajuta **LÕPETA** ja seejärel **LIITMINE**. Näiteks kui näed **4 + 3 = ?**, näed nelja rohelist ja kolme sinist täppi. Õige vastuse korral ühinevad need seitsmeks täpiks.
 
+- Vali **LAHUTAMINE**, määra suurim arv (2–100) ja vajuta **ALUSTA**. Tehtes **7 − 3** on seitsmest täpist kolm maha tõmmatud. Loe kokku rohelised täpid. Kui kõik täpid on maha tõmmatud, on vastus **0**.
+
 Ülamenüüst saab harjutust vahetada. **LOENDAMINE** taastab pooleli jäänud arvu. **NÄITA VIHJET** aitab järgmise arvu leidmisel või soovitab, millisest arvust edasi loendada. Iga õige vastus annab tähe.
 
-### Vastamine mõlemas harjutuses
+### Vastamine harjutustes
 
 1. Sisesta vastus ekraaninuppude või klaviatuuriga. **⌫** kustutab viimase numbri.
 2. Vajuta **Kontrolli** või sisestusklahvi. Vale vastuse korral näed punast teadet ja saad sama ülesannet uuesti proovida. Õige vastuse korral näed rohelist kinnitust ja liigud edasi.
