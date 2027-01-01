@@ -45,12 +45,13 @@ class Numbrilend(unittest.TestCase):
         check_text()
         self.find("#challengeToggle").click()
         check_text()
-        self.find("#modeSwitch").click()
+        self.find("#finishExercise").click()
+        self.find("#additionStart").click()
         self.find("#limits button[type=submit]").click()
         self.find("#guess").fill("0")
         self.find("#checkAnswer").click()
         check_text()
-        self.find("#challengeToggle").click()
+        self.find("#finishExercise").click()
         check_text()
 
     def test_jarkude_summa(self):
@@ -124,7 +125,8 @@ class Numbrilend(unittest.TestCase):
         self.find("#checkAnswer").click()
         expect(self.find("#feedback")).to_contain_text("1 on vale")
         check_fit("tagasiside")
-        self.find("#modeSwitch").click()
+        self.find("#finishExercise").click()
+        self.find("#additionStart").click()
         self.find("#limits button[type=submit]").click()
         self.find("#guess").fill("99")
         self.find("#checkAnswer").click()
@@ -155,19 +157,21 @@ class Numbrilend(unittest.TestCase):
         expect(self.find("#challengeProgress")).to_have_text("VIIS SAMMU TEHTUD.")
         self.find("#newChallenge").click()
         expect(guess).to_be_editable()
-        self.find("#challengeToggle").click()
+        self.find("#finishExercise").click()
         expect(self.find("#plus")).to_be_visible()
         expect(self.find("#go")).to_be_enabled()
 
     def test_summa_piir(self):
         self.page.set_viewport_size(dict(width=320, height=568))
-        self.find("#challengeToggle").click()
-        self.find("#modeSwitch").click()
+        expect(self.find("#challengeToggle")).to_be_visible()
+        self.find("#additionStart").click()
+        expect(self.find("#challenge")).to_be_hidden()
         self.find("#cancelLimit").click()
-        expect(self.find("#challengeTitle")).to_contain_text("järgmiseks")
+        expect(self.find("#challenge")).to_be_hidden()
+        expect(self.find("#challengeToggle")).to_be_visible()
         self.page.evaluate("Math.random = () => 0.99999")
         for maximum in (2, 37, 100):
-            self.find("#modeSwitch").click()
+            self.find("#additionStart").click()
             if maximum == 100:
                 self.find("#limits div button").last.click()
             else:
@@ -179,11 +183,10 @@ class Numbrilend(unittest.TestCase):
                 self.find("#keys").get_by_text(digit, exact=True).click()
             self.find("#checkAnswer").click()
             expect(self.find("#feedback")).to_contain_text(f"Õige! {maximum-1} + 1 = {maximum}")
-            self.find("#modeSwitch").click()
+            self.find("#finishExercise").click()
 
     def test_liitmine(self):
-        self.find("#challengeToggle").click()
-        self.find("#modeSwitch").click()
+        self.find("#additionStart").click()
         self.find("#limits button[type=submit]").click()
         guess = self.find("#guess")
         for step in range(5):
@@ -199,8 +202,9 @@ class Numbrilend(unittest.TestCase):
             guess.press("Enter")
             expect(self.find("#feedback")).to_have_text(f"✓ Õige! {a} + {b} = {a+b}")
         expect(self.find("#newChallenge")).to_be_visible()
-        self.find("#modeSwitch").click()
-        expect(self.find("#challengeTitle")).to_contain_text("järgmiseks")
+        self.find("#finishExercise").click()
+        expect(self.find("#challenge")).to_be_hidden()
+        expect(self.find("#challengeToggle")).to_be_visible()
 
 
 if __name__ == "__main__":

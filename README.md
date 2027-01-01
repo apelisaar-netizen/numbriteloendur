@@ -6,13 +6,16 @@ Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**
 
 Loenduri kaartide all näeb arvu järkude summana, näiteks **100 + 20 + 5 = 125**. Liidetavate värvid vastavad kaartidele. Nulliga järgud jäävad välja. Kui ainult üks järk on nullist erinev, näeb laps vaid selle väärtust.
 
-## Ennustusmäng
+## Kaks eraldi harjutust avalehel
 
-1. Vajuta **Ennustusmäng** ja leia ekraanil näidatud arvule järgnev arv (1–50).
-2. Vali **LIITMINE**. Määra suurim summa liuguriga (2–100) või kiirvalikuga (5, 10, 20, 50 või 100). Vajuta **ALUSTA**. Vaikimisi on piir 10. Uue piiri valimiseks vajuta **JÄRGMINE ARV** ja seejärel **LIITMINE**. Näiteks kui näed **4 + 3 = ?**, näitavad täpid esimest liidetavat ehk nelja. Režiimi vahetamine alustab uut viiest ülesandest koosnevat vooru.
-3. Sisesta vastus ekraaninuppude või klaviatuuriga. **⌫** kustutab viimase numbri.
-4. Vajuta **Kontrolli** või sisestusklahvi. Vale vastuse korral näed punast teadet ja saad sama ülesannet uuesti proovida. Õige vastuse korral näed rohelist kinnitust ja liigud edasi.
-5. Pärast viit õiget vastust vali **Uus ülesanne** või naase nupuga **Lõpeta** loenduri juurde.
+- Vajuta **ENNUSTUSMÄNG** ja leia ekraanil näidatud arvule järgnev arv (1–50).
+- Vali avalehel **LIITMINE**. Määra suurim summa liuguriga (2–100) või kiirvalikuga (5, 10, 20, 50 või 100). Vajuta **ALUSTA**. Vaikimisi on piir 10. Uue piiri valimiseks vajuta **LÕPETA** ja seejärel **LIITMINE**. Näiteks kui näed **4 + 3 = ?**, näitavad täpid esimest liidetavat ehk nelja.
+
+### Vastamine mõlemas harjutuses
+
+1. Sisesta vastus ekraaninuppude või klaviatuuriga. **⌫** kustutab viimase numbri.
+2. Vajuta **Kontrolli** või sisestusklahvi. Vale vastuse korral näed punast teadet ja saad sama ülesannet uuesti proovida. Õige vastuse korral näed rohelist kinnitust ja liigud edasi.
+3. Pärast viit õiget vastust vali **Uus ülesanne** või naase nupuga **Lõpeta** loenduri juurde.
 
 ## Juhtnupud
 
