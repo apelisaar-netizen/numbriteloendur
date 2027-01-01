@@ -1,6 +1,6 @@
 # 🎈 Numbrilend
 
-**[Ava Numbrilend veebis](https://numbrilend.vivaciousacorn1.chatgpt.site/)**
+**[Ava Numbrilend veebis](https://apelisaar-netizen.github.io/numbriteloendur/)**
 
 Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja värviliste täppidena. Kaardid näitavad ühelisi, kümnelisi, sajalisi ja tuhandelisi.
 
