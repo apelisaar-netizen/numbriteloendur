@@ -1071,7 +1071,7 @@ const lobby=$("lobby"),play=$("play"),task=$("task"),answers=$("answers"),result
   title=$("instruction"),variant=$("variant"),tip=$("tip"),again=$("again"),advice=$("advice"),
   form=$("preferences"),settings=$("settings"),audio=document.createElement("audio")
 play.append(audio)
-const names=["LOENDAMINE","ENNUSTAMINE","LIITMINE","LAHUTAMINE","ARVUJADA LÜNK","VÕRDLUSMÄRK","PUUDUV ARV LIITMISTEHTES","MITU TÄPPI NÄGID?","JÄRJESTA","ARVUKIIR","EHITA ARV","KUULA JA LEIA","TEKSTÜLESANNE","LEIA REEGEL","ÕPETAJA SEADED"]
+const names=["LOENDAMINE","ENNUSTAMINE","LIITMINE","LAHUTAMINE","ARVUJADA LÜNK","VÕRDLE ARVE","PUUDUV ARV LIITMISTEHTES","MITU TÄPPI NÄGID?","JÄRJESTA","ARVUKIIR","EHITA ARV","KUULA JA LEIA","TEKSTÜLESANNE","LEIA REEGEL","ÕPETAJA SEADED"]
 const icons=["🔢","❓","➕","➖","🧩","⚖️","🤝","👀","🪜","📏","🧱","🔊","📖","🔍","⚙️"]
 const colors=["#d4f1e4","#dfeaff","#ffebbc","#ffdeda","#eae1ff"]
 const modes={
@@ -1361,7 +1361,7 @@ function compare(){
   const max=Math.min(cap,[10,100,1000][level-1])
   const a=target(max),b=rand(4)===1?a:rand(max)
   const sign=a===b?"=":a<b?"<":">"
-  title.textContent="VALI VÕRDLUSMÄRK."
+  title.textContent="VALI ÕIGE MÄRK: <, = VÕI >."
   task.replaceChildren()
   const left=document.createElement("span"),slot=document.createElement("span"),right=document.createElement("span")
   left.textContent=a;right.textContent=b;slot.className="answer-slot";slot.textContent="□"

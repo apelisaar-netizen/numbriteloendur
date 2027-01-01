@@ -31,7 +31,7 @@ Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinn
 | Mäng | Kuidas mängida |
 | --- | --- |
 | ARVUJADA LÜNK | Leia arvujadast puuduv arv. Vali edasi- või tagasiloendamine, samm 2, 5 või 10 või kaks lünka. See ülesanne harjutab arvujada jätkamist. |
-| VÕRDLUSMÄRK | Vali arvude vahele võrdlusmärk <, = või >. Õige märk ilmub ruutu. Väikeste arvude võrdlemisel saad abiks võtta täpid. |
+| VÕRDLE ARVE | Võrdle arve. Vali õige märk: <, = või >. Õige märk ilmub ruutu. Väikeste arvude võrdlemisel saad abiks võtta täpid. |
 | PUUDUV ARV LIITMISTEHTES | Täida liitmistehe. Kord puudub üks liidetav, kord summa. Vali sihtsumma 5, 10, 20, 100 või 1000. |
 | MITU TÄPPI NÄGID? | Vaata täppe valitud aja jooksul. Jäta täppide arv meelde ja vali pärast nende kadumist vastus. Õpetaja saab valida 0,5–8 sekundit. Kui vihjed on lubatud, saab täppe uuesti vaadata. |
 | JÄRJESTA | Puuduta arve kasvavas või kahanevas järjekorras. |
