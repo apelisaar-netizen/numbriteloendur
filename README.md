@@ -14,7 +14,7 @@ Avalehel on 14 mängu. Puuduta mängukaarti, et alustada. Majake 🏠 viib tagas
 
 Vali **ÕPETAJA SEADED**. Määra 3, 4 või 5 ülesannet, soovitud arvupiir ja raskusaste. Vali, kas laps saab kasutada vihjeid. Mängus **MITU TÄPPI NÄGID?** saab eraldi määrata suurima täppide arvu (5, 10 või 20) ning kuvamisaja (0,5–8 sekundit). Vajuta **SALVESTA**. Seaded jäävad samasse brauserisse, kui see lubab kohalikku salvestamist. Laste nimesid ja tulemusi ei salvestata.
 
-Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinnita sobiv vahemik. Liitmine, lahutamine, arvukiir ja kuulamine ulatuvad kuni sajani. Võrdlemise suurim arv sõltub raskusastmest: 10, 100 või 1000. Raskusaste muudab näiteks järjestatavate arvude ja mälukaartide hulka ning pakutavat mänguviisi. Puuduva liidetava summa ja loendussamm valitakse mängus eraldi. Viie- ja kümnekaupa loendamine vajab vähemalt 20 või 40 piires arvurida.
+Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinnita sobiv vahemik. Liitmine, lahutamine ja arvukiir ulatuvad kuni sajani. Mängus **KUULA JA LEIA** kasutatakse alati arve 1–100, sõltumata õpetaja üldisest arvupiirist. Võrdlemise suurim arv sõltub raskusastmest: 10, 100 või 1000. Raskusaste muudab näiteks järjestatavate arvude ja mälukaartide hulka ning pakutavat mänguviisi. Puuduva liidetava summa ja loendussamm valitakse mängus eraldi. Viie- ja kümnekaupa loendamine vajab vähemalt 20 või 40 piires arvurida.
 
 ## Kümme uut mängu
 

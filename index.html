@@ -1140,7 +1140,7 @@ function build(){
   }).className="primary"
 }
 function listen(){
-  const max=Math.min(100,cap),x=target(max)
+  const max=clips.length,x=target(max)
   title.textContent="KUULA JA VALI ARV"
   advice.textContent=spell(x)
   audio.src="data:audio/mpeg;base64,"+clips[x-1]

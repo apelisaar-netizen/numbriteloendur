@@ -155,6 +155,17 @@ class Numbrilend(unittest.TestCase):
         self.page.clock.run_for(1500)
         expect(self.find("#num")).to_have_text("2")
 
+    def test_kuulamine_sajani(self):
+        self.find("#back").click()
+        self.page.evaluate("Math.random = () => 0.99999")
+        self.find("#game11").click()
+        self.page.wait_for_function("document.querySelector('audio').currentTime > 0")
+        self.assertTrue(self.page.evaluate("document.querySelector('audio').src.endsWith(clips[99])"))
+        choices = self.find("#answers button")
+        self.assertEqual(sorted(map(int, choices.all_text_contents())), [97, 98, 99, 100])
+        self.find("#answers").get_by_text("100", exact=True).click()
+        expect(self.find("#earned")).to_have_text("★☆☆☆☆")
+
     def test_arvude_heli(self):
         # Kõik sada arvsõna peavad töötama ka ilma võrguühenduseta.
         self.assertEqual(self.page.evaluate("new Set(clips).size"), 100)
