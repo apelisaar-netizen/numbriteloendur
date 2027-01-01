@@ -14,7 +14,7 @@ Avalehel on 14 mängu. Puuduta mängukaarti, et alustada. Majake 🏠 viib tagas
 
 Vali **ÕPETAJA SEADED**. Määra 3, 4 või 5 ülesannet, soovitud arvupiir ja raskusaste. Vali, kas laps saab kasutada vihjeid. Mängus **MITU TÄPPI NÄGID?** saab eraldi määrata suurima täppide arvu (5, 10 või 20) ning kuvamisaja (0,5–8 sekundit). Vajuta **SALVESTA**. Seaded jäävad samasse brauserisse, kui see lubab kohalikku salvestamist. Laste nimesid ja tulemusi ei salvestata.
 
-Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinnita sobiv vahemik. Liitmine, lahutamine ja arvukiir ulatuvad kuni sajani. Mängus **KUULA JA LEIA** kasutatakse alati arve 1–100, sõltumata õpetaja üldisest arvupiirist. Võrdlemise suurim arv sõltub raskusastmest: 10, 100 või 1000. Raskusaste muudab näiteks järjestatavate arvude hulka ning pakutavat mänguviisi. Puuduva liidetava summa ja loendussamm valitakse mängus eraldi. Viie- ja kümnekaupa loendamine vajab vähemalt 20 või 40 piires arvurida.
+Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinnita sobiv vahemik. Liitmine, lahutamine ja arvukiir ulatuvad kuni sajani. Mängus **KUULA JA LEIA** kasutatakse alati arve 1–100, sõltumata õpetaja üldisest arvupiirist. Võrdlemise suurim arv sõltub raskusastmest: 10, 100 või 1000. Raskusaste muudab näiteks järjestatavate arvude hulka ning pakutavat mänguviisi. Liitmistehte sihtsumma ja arvujada loendussamm valitakse mängus eraldi. Viie- ja kümnekaupa loendamine vajab vähemalt 20 või 40 piires arvurida.
 
 ## Kümme uut mängu
 
@@ -28,10 +28,11 @@ Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinn
 | ARVUKIIR | Leia õige koht arvudega või osaliselt peidetud jaotistega arvukiirel. Tehte korral alusta raamiga arvust. |
 | EHITA ARV | Moodusta arv järkude kaupa. Sisesta tuhandeliste, sajaliste, kümneliste ja üheliste kohale vastavad numbrid. Kontrolli vastust nupuga **KONTROLLI**. Arvu sihtnumber ei ilmu ette. |
 | KUULA JA LEIA | Kuula eestikeelset arvsõna ja vali neljast arvust õige. Heli saad korrata. Arvude 1–100 heliklipid on loodud [TartuNLP kõnesünteesi](https://neurokone.ee/) Mari häälega ning asuvad samas HTML-failis. |
-| TEKSTÜLESANNE | Lahenda kahetehteline lugu. Leia kõigepealt arv pärast juurde saamist. Seejärel leia, mitu eset jäi alles. Esimene vastus jääb ekraanile vahevastusena. |
+| TEKSTÜLESANNE | Lahenda kahetehteline lugu. Sisesta esimese tehte vastus. See ilmub teise tehte esimeseks arvuks. Sisesta teise tehte vastus ja lõppvastus. |
+
 | LEIA REEGEL | Leia järgmine arv. Reegel võib olla sama arvu liitmine, lahutamine või eelmise arvu kahekordistamine. |
 
-Näiteks ava **TEKSTÜLESANNE**. Laps leiab kõigepealt vahevastuse ja seejärel lõppvastuse.
+Näiteks ava **TEKSTÜLESANNE**. Laps kirjutab esimese tehte vastuse, kasutab seda teises tehtes ja sisestab lõppvastuse.
 
 ## Matemaatilised mõisted
 
@@ -50,9 +51,9 @@ Näiteks ava **TEKSTÜLESANNE**. Laps leiab kõigepealt vahevastuse ja seejärel
 
 Liitmisel ja lahutamisel on täpid viiekaupa rühmades. Pikemates ridades eraldab kahte viiest rühma laiem vahe.
 
-Ülamenüüst saab harjutust vahetada. **LOENDAMINE** taastab pooleli jäänud arvu. **NÄITA VIHJET** aitab järgmise arvu leidmisel või soovitab, millisest arvust edasi loendada. Iga õige vastus annab tähe.
+Ülamenüüst saab harjutust vahetada. **LOENDAMINE** taastab pooleli jäänud arvu. **NÄITA VIHJET** aitab järgmise arvu leidmisel või soovitab, millisest arvust edasi loendada. Iga õigesti lahendatud ülesanne annab tärni.
 
-Vooru lõpus näitab iga mäng esimesel katsel õigesti lahendatud ülesannete arvu, näiteks **3 / 5**. Vale vastuse korral saab sama ülesannet uuesti proovida. Kahe tehtega tekstülesanne läheb esimesel katsel õigesti lahendatuks siis, kui mõlemad vastused olid õiged ilma korduskatseta.
+Vooru lõpus näitab mäng, mitu ülesannet lahendas laps õigesti esimesel katsel. Kahe tehtega tekstülesanne arvestatakse esimesel katsel õigesti lahendatuks siis, kui laps sisestas esimese tehte vastuse, teise tehte vastuse ja lõppvastuse kõik õigesti.
 
 ### Vastamine harjutustes
 

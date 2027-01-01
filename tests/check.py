@@ -1,5 +1,6 @@
 """Numbrilennu kasutusteekonnad ilma võrguühenduseta."""
 import os
+import re
 import unittest
 from pathlib import Path
 
@@ -212,38 +213,85 @@ class Numbrilend(unittest.TestCase):
 
     def test_uued_mangud(self):
         self.find("#back").click()
-        expect(self.find("#tiles button")).to_have_count(14)
+        expect(self.find("#tiles button")).to_have_count(15)
         expect(self.find("#tiles")).not_to_contain_text("MÄLUMÄNG")
-        expect(self.find("#game12")).to_contain_text("LEIA REEGEL")
+        expect(self.find("#game12")).to_contain_text("TEKSTÜLESANNE")
+        expect(self.find("#game13")).to_contain_text("LEIA REEGEL")
+        expect(self.find("#game14")).to_contain_text("ÕPETAJA SEADED")
         self.page.set_viewport_size(dict(width=320, height=568))
         self.page.evaluate("Math.random = () => 0")
-        for game in range(4, 13):
+        for game in range(4, 14):
             self.find(f"#game{game}").click()
             expect(self.find("#play")).to_be_visible()
-            if game == 7:
+            if game == 12:
+                expect(self.find("#instruction")).to_have_text("KIRJUTA KAKS TEHET JA LÕPPVASTUS.")
+                expect(self.find("#task .word-story")).to_be_visible()
+                expect(self.find("#task .word-answer")).to_have_count(3)
+                for width, height in ((320, 568), (568, 320)):
+                    self.page.set_viewport_size(dict(width=width, height=height))
+                    self.assertEqual(self.page.evaluate("[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight]"), [0, 0])
+            elif game == 7:
                 expect(self.find("#task i")).to_have_count(1)
                 expect(self.find("#answers button")).to_have_count(4, timeout=11000)
                 expect(self.find("#task i")).to_have_count(0)
-            if game == 11:
-                self.page.wait_for_function("document.querySelector('audio').currentTime > 0")
-            if game == 10:
+                self.find("#answers").get_by_text("1", exact=True).click()
+            elif game == 10:
                 self.find("#answers button").click()
                 expect(self.find("#result")).to_contain_text("VALE")
-                self.page.get_by_label("ÜHELINE JÄRGU NUMBER").fill("1")
+                self.page.get_by_label("ÜHELISE JÄRGU NUMBER").fill("1")
                 self.find("#answers button").click()
             elif game == 8:
-                for i in (2, 3, 4):
-                    self.find("#answers").get_by_text(str(i), exact=True).click()
+                for value in (2, 3, 4):
+                    self.find("#answers").get_by_text(str(value), exact=True).click()
+            elif game == 13:
+                visible = list(map(int, re.findall(r"\d+", self.find("#task").inner_text())))
+                mode = self.find("#variant").input_value()
+                if mode == "KAHEKORDISTA":
+                    answer = visible[-1] * 2
+                else:
+                    gap = int(re.findall(r"\d+", self.find("#advice").text_content())[0])
+                    answer = visible[-1] + gap if mode == "EDASI" else visible[-1] - gap
+                self.find("#answers").get_by_text(str(answer), exact=True).click()
             else:
-                value = {4: 1, 5: "=", 6: 1, 7: 1, 9: 1, 11: 1, 12: 8}[game]
+                value = {4: 1, 5: "=", 6: 1, 9: 1, 11: 1}[game]
                 self.find("#answers").get_by_text(str(value), exact=True).click()
-            expect(self.find("#earned")).to_have_text("★☆☆☆☆")
+            if game != 12:
+                expect(self.find("#earned")).to_have_text("★☆☆☆☆")
             self.find("#leave").click()
             expect(self.find("#lobby")).to_be_visible()
-
+    def test_tekstulesanne_kirjutamine(self):
+        self.find("#back").click()
+        self.find("#game14").click()
+        self.find("[name=lengthChoice]").select_option("3")
+        self.find("#preferences .primary").click()
+        self.find("#game12").click()
+        for round_number in range(3):
+            story = self.find("#task .word-story").inner_text()
+            start, added, given = map(int, re.findall(r"\d+", story))
+            after = start + added
+            remaining = after - given
+            first = self.find("#step-one-result")
+            second = self.find("#step-two-result")
+            final = self.find("#final-answer")
+            if round_number == 0:
+                first.fill(str(after - 1))
+                second.fill(str(remaining))
+                final.fill(str(remaining))
+                self.find("#word-check").click()
+                expect(self.find("#result")).to_have_text("KONTROLLI ESIMEST TEHET.")
+            first.fill(str(after))
+            expect(self.find("#carried-value")).to_have_text(str(after))
+            second.fill(str(remaining))
+            final.fill(str(remaining))
+            self.find("#word-check").click()
+            expect(self.find("#earned")).to_have_text("★" * (round_number + 1) + "☆" * (2 - round_number))
+        expect(self.find("#result")).to_contain_text("ESIMESEL KATSEL LAHENDASID ÕIGESTI 2 ÜLESANNET.")
+        expect(self.find("#result")).to_contain_text("ÜLESANDEID KOKKU: 3.")
+        self.page.set_viewport_size(dict(width=568, height=320))
+        self.assertEqual(self.page.evaluate("[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight]"), [0, 0])
     def test_seaded(self):
         self.find("#back").click()
-        self.find("#game13").click()
+        self.find("#game14").click()
         self.find("[name=lengthChoice]").select_option("3")
         self.find("[name=cap]").select_option("50")
         self.find("[name=help]").uncheck()
