@@ -336,10 +336,22 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#result")).to_contain_text(f"2. TEHE: {after} − {given} = {remaining}.")
             if "MANDARIIN" in story:
                 prefix, singular, plural = "IDAL JÄI ", " MANDARIIN.", " MANDARIINI."
-            elif "SÕBRAGA" in story:
-                prefix, singular, plural = "IDA JUURDE JÄI ", " SÕBER.", " SÕPRA."
+            elif "KLEEPSU" in story:
+                prefix, singular, plural = "KATILE JÄI ", " KLEEPS.", " KLEEPSU."
+            elif "LAST" in story:
+                prefix, singular, plural = "KLASSI JÄI ", " LAPS.", " LAST."
+            elif "PIPARKOOK" in story:
+                prefix, singular, plural = "PAGARILE JÄI ", " PIPARKOOK.", " PIPARKOOKI."
+            elif "AUTO" in story:
+                prefix, singular, plural = "PARKLASSE JÄI ", " AUTO.", " AUTOT."
+            elif "KLOTSI" in story:
+                prefix, singular, plural = "MIALE JÄI ", " KLOTS.", " KLOTSI."
+            elif "RAAMATUT" in story:
+                prefix, singular, plural = "MARTENILE JÄI ", " RAAMAT.", " RAAMATUT."
+            elif "KOMMI" in story:
+                prefix, singular, plural = "SANDRALE JÄI ", " KOMM.", " KOMMI."
             else:
-                prefix, singular, plural = "IDAL JÄI ", " PIPARKOOK.", " PIPARKOOKI."
+                prefix, singular, plural = "IDAL JÄI ", " MANDARIIN.", " MANDARIINI."
             expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: {prefix}{remaining}{singular if remaining == 1 else plural}")
 
             expect(self.find("#earned")).to_have_text("★" * (round_number + 1) + "☆" * (2 - round_number))
