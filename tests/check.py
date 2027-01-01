@@ -259,6 +259,29 @@ class Numbrilend(unittest.TestCase):
                 expect(self.find("#earned")).to_have_text("★☆☆☆☆")
             self.find("#leave").click()
             expect(self.find("#lobby")).to_be_visible()
+    def test_tekstulesannete_teemad(self):
+        self.find("#back").click()
+        self.page.evaluate("Math.random=()=>0")
+        self.find("#game12").click()
+        for index, word in enumerate(("MANDARIIN", "SÕBRAGA", "PIPARKOOK", "AUTO")):
+            if index:
+                expect(self.find("#result")).to_have_text("")
+            story = self.find("#task .word-story")
+            expect(story).to_contain_text(word)
+            start, added, given = map(int, re.findall(r"\d+", story.inner_text()))
+            after = start + added
+            remaining = after - given
+            first = self.find("#step-one-result")
+            second = self.find("#step-two-result")
+            final = self.find("#final-answer")
+            first.fill(str(after))
+            second.fill(str(remaining))
+            final.fill(str(remaining))
+            self.find("#word-check").click()
+            expect(self.find("#result")).to_contain_text(f"1. TEHE: {start} + {added} = {after}.")
+            expect(self.find("#result")).to_contain_text(f"2. TEHE: {after} − {given} = {remaining}.")
+            expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: IDALE JÄI {remaining} PALLI.")
+
     def test_tekstulesanne_kirjutamine(self):
         self.find("#back").click()
         self.find("#game14").click()

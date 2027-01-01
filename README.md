@@ -22,17 +22,17 @@ Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinn
 | --- | --- |
 | ARVUJADA LÜNK | Leia arvujadast puuduv arv. Vali edasi- või tagasiloendamine, samm 2, 5 või 10 või kaks lünka. See ülesanne harjutab arvujada jätkamist. |
 | VÕRDLUSMÄRK | Vali arvude vahele võrdlusmärk <, = või >. Õige märk ilmub ruutu. Väikeste arvude võrdlemisel saad abiks võtta täpid. |
-| PUUDUV ARV LIITMISTEHTES | Täida liitmisvõrdus. Kord puudub üks liidetav, kord summa. Vali sihtsumma 5, 10, 20, 100 või 1000. |
+| PUUDUV ARV LIITMISTEHTES | Täida liitmistehe. Kord puudub üks liidetav, kord summa. Vali sihtsumma 5, 10, 20, 100 või 1000. |
 | MITU TÄPPI NÄGID? | Vaata täppe valitud aja jooksul. Jäta täppide arv meelde ja vali pärast nende kadumist vastus. Õpetaja saab valida 0,5–8 sekundit. Kui vihjed on lubatud, saab täppe uuesti vaadata. |
 | JÄRJESTA | Puuduta arve kasvavas või kahanevas järjekorras. |
 | ARVUKIIR | Leia õige koht arvudega või osaliselt peidetud jaotistega arvukiirel. Tehte korral alusta raamiga arvust. |
 | EHITA ARV | Moodusta arv järkude kaupa. Sisesta tuhandeliste, sajaliste, kümneliste ja üheliste kohale vastavad numbrid. Kontrolli vastust nupuga **KONTROLLI**. Arvu sihtnumber ei ilmu ette. |
 | KUULA JA LEIA | Kuula eestikeelset arvsõna ja vali neljast arvust õige. Heli saad korrata. Arvude 1–100 heliklipid on loodud [TartuNLP kõnesünteesi](https://neurokone.ee/) Mari häälega ning asuvad samas HTML-failis. |
-| TEKSTÜLESANNE | Lahenda kahetehteline lugu. Sisesta esimese tehte vastus. See ilmub teise tehte esimeseks arvuks. Sisesta teise tehte vastus ja lõppvastus. |
+| TEKSTÜLESANNE | Lahenda kahetehteline lugu mandariinidest, sõpradest, piparkookidest või autodest. Sisesta esimese tehte tulemus, teise tehte tulemus ja lõppvastus. Esimese tehte tulemus ilmub teises tehtes. |
 
 | LEIA REEGEL | Leia järgmine arv. Reegel võib olla sama arvu liitmine, lahutamine või eelmise arvu kahekordistamine. |
 
-Näiteks ava **TEKSTÜLESANNE**. Laps kirjutab esimese tehte vastuse, kasutab seda teises tehtes ja sisestab lõppvastuse.
+Näiteks räägib lugu mandariinidest. Laps kirjutab esimese tehte tulemuse, kasutab seda teises tehtes ja sisestab lõppvastuse. Õige vastuse järel näeb laps mõlemat tehet ja lõppvastust.
 
 ## Matemaatilised mõisted
 
