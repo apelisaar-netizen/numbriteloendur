@@ -69,13 +69,10 @@ class Numbrilend(unittest.TestCase):
                         () => [document.documentElement.scrollWidth - innerWidth,
                                document.documentElement.scrollHeight - innerHeight]
                     """), [0, 0])
-                    dancer = self.find("#dancer")
-                    expect(dancer).to_be_in_viewport(ratio=1)
-                    figure = dancer.bounding_box()
                     number = self.find("#num").bounding_box()
-                    self.assertGreaterEqual(figure["x"], number["x"] + number["width"])
-                    self.assertLessEqual(figure["y"] + figure["height"],
-                                         self.find("#word").bounding_box()["y"])
+                    panel = self.find("aside").bounding_box()
+                    self.assertAlmostEqual(number["x"] + number["width"] / 2,
+                                           panel["x"] + panel["width"] / 2, delta=1)
                     expect(self.find("#board")).to_be_in_viewport(ratio=1)
                     expect(self.find("#plus" if mode == "loendur" else "#checkAnswer")).to_be_in_viewport(ratio=1)
 

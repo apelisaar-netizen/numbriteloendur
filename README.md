@@ -25,7 +25,7 @@ Loendur peatub arvul **1000**. Nupp **Uuesti** alustab uut loendamist ühest.
 
 ## Kujundus
 
-Taustal on tumedajuukseline tütarlaps spagaadis. Roosad toonid ja võimlemisrõngad annavad lehele mängulise ilme. Arvukaardid jäävad keskele.
+Roosad toonid ja võimlemisrõngad annavad lehele mängulise ilme. Arvukaardid jäävad keskele.
 
 ## Kuidas kasutada internetita?
 
