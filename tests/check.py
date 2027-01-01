@@ -100,7 +100,7 @@ class Numbrilend(unittest.TestCase):
         self.find("#additionStart").click()
         self.find("#limits button[type=submit]").click()
         self.find("#clue").click()
-        expect(self.find("#challengeText")).to_contain_text("LOENDA")
+        expect(self.find("#challengeText")).to_contain_text("LEIA SUMMA.")
         self.find("#countMode").click()
         expect(self.find("#num")).to_have_text("9")
         expect(self.find("#board article:visible")).to_have_count(1)
@@ -155,6 +155,32 @@ class Numbrilend(unittest.TestCase):
         self.page.clock.run_for(1500)
         expect(self.find("#num")).to_have_text("2")
 
+    def test_arvude_heli(self):
+        # Kõik sada arvsõna peavad töötama ka ilma võrguühenduseta.
+        self.assertEqual(self.page.evaluate("new Set(clips).size"), 100)
+        lengths = self.page.evaluate("""async () => {
+            const ctx = new AudioContext()
+            const times = []
+            for (const clip of clips) {
+                const bytes = Uint8Array.from(atob(clip), c => c.charCodeAt(0))
+                const audio = await ctx.decodeAudioData(bytes.buffer)
+                times.push(audio.getChannelData(0).some(v => Math.abs(v) > 0.02)
+                    ? audio.duration : 0)
+            }
+            await ctx.close()
+            return times
+        }""")
+        self.assertEqual(len(lengths), 100)
+        for number, seconds in enumerate(lengths, 1):
+            self.assertTrue(0.3 < seconds < 4, (number, seconds))
+
+        self.find("#back").click()
+        self.find("#game11").click()
+        self.page.wait_for_function("document.querySelector('audio').currentTime > 0")
+        self.page.wait_for_function("document.querySelector('audio').ended")
+        self.page.get_by_text("KUULA UUESTI").press("Enter")
+        self.page.wait_for_function("!document.querySelector('audio').paused && document.querySelector('audio').currentTime > 0")
+
     def test_uued_mangud(self):
         self.find("#back").click()
         expect(self.find("#tiles button")).to_have_count(15)
@@ -165,7 +191,7 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#play")).to_be_visible()
             if game == 7:
                 expect(self.find("#task i")).to_have_count(1)
-                expect(self.find("#answers button")).to_have_count(4)
+                expect(self.find("#answers button")).to_have_count(4, timeout=11000)
                 expect(self.find("#task i")).to_have_count(0)
             if game == 11:
                 self.page.wait_for_function("document.querySelector('audio').currentTime > 0")
@@ -177,7 +203,7 @@ class Numbrilend(unittest.TestCase):
             elif game == 10:
                 self.find("#answers button").click()
                 expect(self.find("#result")).to_contain_text("VALE")
-                self.find("#task button").first.click()
+                self.page.get_by_label("ÜHELINE JÄRGU NUMBER").fill("1")
                 self.find("#answers button").click()
             elif game == 8:
                 for i in (2, 3, 4):
@@ -200,7 +226,7 @@ class Numbrilend(unittest.TestCase):
         expect(self.find("#tip")).to_be_hidden()
         for i in range(3):
             expect(self.find("#answers")).not_to_have_attribute("inert", "")
-            a, b = map(int, self.find("#task").inner_text().split(" ? "))
+            a, b = map(int, self.find("#task").inner_text().split("□"))
             self.find("#answers button").nth(0 if a < b else 2 if a > b else 1).click()
         expect(self.find("#again")).to_be_visible()
         expect(self.find("#earned")).to_have_text("★★★")
@@ -386,7 +412,7 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#challengeTitle")).to_have_text(title)
             guess.fill(str(a - b))
             guess.press("Enter")
-            expect(self.find("#feedback")).to_have_text(f"✓ Õige! {a} − {b} = {a-b}")
+            expect(self.find("#feedback")).to_have_text(f"✓ Õige! {a} − {b} = {a-b}. VAHE ON {a-b}.")
         expect(self.find("#stars")).to_have_text("★★★★★")
         self.check_round_end()
         self.find("#newChallenge").click()
@@ -429,7 +455,7 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#groups .pile")).to_have_count(1)
             expect(self.find("#groups i")).to_have_count(a + b)
             expect(self.find("#stars")).to_have_text("★" * (step+1) + "☆" * (4-step))
-            expect(self.find("#feedback")).to_have_text(f"✓ Õige! {a} + {b} = {a+b}")
+            expect(self.find("#feedback")).to_have_text(f"✓ Õige! {a} + {b} = {a+b}. SUMMA ON {a+b}.")
         self.check_round_end()
         self.find("#finishExercise").click()
         expect(self.find("#challenge")).to_be_hidden()

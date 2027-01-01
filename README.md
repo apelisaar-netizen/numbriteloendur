@@ -27,7 +27,7 @@ Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinn
 | JÄRJESTA | Puuduta arve kasvavas või kahanevas järjekorras. |
 | ARVUKIIR | Leia õige koht arvudega või osaliselt peidetud jaotistega arvukiirel. Tehte korral alusta raamiga arvust. |
 | EHITA ARV | Moodusta arv järkude kaupa. Sisesta tuhandeliste, sajaliste, kümneliste ja üheliste kohale vastavad numbrid. Kontrolli vastust nupuga **KONTROLLI**. Arvu sihtnumber ei ilmu ette. |
-| KUULA JA LEIA | Kuula eestikeelset arvsõna ja vali neljast arvust õige. Heli saad korrata. Arvude 1–100 heliklipid on loodud eSpeak NG sünteeskõnega ning asuvad samas HTML-failis. |
+| KUULA JA LEIA | Kuula eestikeelset arvsõna ja vali neljast arvust õige. Heli saad korrata. Arvude 1–100 heliklipid on loodud [TartuNLP kõnesünteesi](https://neurokone.ee/) Mari häälega ning asuvad samas HTML-failis. |
 | MÄLUMÄNG | Ava kaks kaarti korraga. Leia arvule vastav täpihulk, arvsõna, liitmis- või lahutamistehe või paariline kümneni. Üks lahendatud mängulaud annab ühe tähe. |
 | LEIA REEGEL | Leia järgmine arv. Reegel võib olla sama arvu liitmine, lahutamine või eelmise arvu kahekordistamine. |
 
