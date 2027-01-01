@@ -1,41 +1,32 @@
 <!doctype html>
 <html lang=et><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Numbrilend</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;padding:3vh 3vw;max-width:1160px;min-height:100vh;background:radial-gradient(circle at 8% 12%,#ffd368 0 42px,transparent 43px),radial-gradient(circle at 87% 18%,transparent 0 25px,#ff9fcf 26px 32px,transparent 33px),radial-gradient(circle at 82% 55%,#a28bff 0 14px,transparent 15px),radial-gradient(ellipse 75% 25% at 90% 106%,#5fc48c 99%,transparent 100%),radial-gradient(ellipse 80% 24% at 12% 101%,#85d975 99%,transparent 100%),linear-gradient(135deg,#83ddff,#d7c5ff 54%,#fff0bb);color:#193958;font:700 18px Segoe UI,sans-serif;text-align:center;text-transform:uppercase}
-header,footer,section,label{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-weight:900;font-size:clamp(20px,3vw,30px)}
+*{box-sizing:border-box}body{margin:auto;padding:3vh 3vw;max-width:1160px;min-height:100vh;background:radial-gradient(circle at 8% 10%,#fff1a8 0 48px,transparent 49px),radial-gradient(circle at 92% 16%,transparent 0 36px,#ec7db7 37px 45px,transparent 46px),radial-gradient(circle at 7% 70%,transparent 0 30px,#bb98e8 31px 38px,transparent 39px),radial-gradient(ellipse 80% 26% at 90% 106%,#a5e5bd 99%,transparent 100%),radial-gradient(ellipse 80% 25% at 12% 102%,#8bdca9 99%,transparent 100%),linear-gradient(135deg,#ffd8e9,#f2dafa 56%,#e2f8ff);color:#55324e;font:700 18px Segoe UI,sans-serif;text-align:center;text-transform:uppercase}
+header,footer,section,label{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-weight:900;font-size:clamp(20px,3vw,30px);justify-content:center}
 button,input{font:700 17px Segoe UI;color:inherit}button{background:white;border:0;border-radius:17px;padding:13px 18px;box-shadow:0 4px #12376522;cursor:pointer;touch-action:manipulation}button:active{transform:translateY(3px)}button:disabled{opacity:.5}
-aside{position:relative;min-height:29vh;display:grid;align-content:center}svg{position:absolute;height:90%;right:5%;top:3%;transform:rotate(8deg);z-index:-1;max-width:19%}
-aside:before{content:'☁';color:white;font-size:14vw;position:absolute;left:4%;top:16%;line-height:1;z-index:-1}
+aside{position:relative;min-height:22vh;display:grid;align-content:center;width:min(100%,520px);margin:12px auto;padding:12px 20px;background:#ffffffb8;border:4px solid white;border-radius:32px;box-shadow:0 9px #ce69a52b}#decor{position:absolute;right:5%;top:4%;font-size:clamp(38px,6vw,68px);line-height:1}
+aside:before{content:'✦';color:#ed9cc4;font-size:42px;position:absolute;left:5%;top:12%;line-height:1;z-index:0}
 #num{font-size:min(10vw,112px);font-weight:900;line-height:1.2;text-shadow:0 5px white}
 #word{max-width:58%;margin:auto;color:#365b79;font-size:clamp(16px,2vw,24px);overflow-wrap:anywhere}
-main{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-article{border:4px solid white;background:linear-gradient(white,var(--t));color:var(--c);border-radius:23px;padding:14px 0 20px;font-size:clamp(14px,1.48vw,17px);box-shadow:0 6px #255a771a}
+main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:min(100%,860px);margin:12px auto 0}
+article{border:4px solid white;background:linear-gradient(#fff,var(--t));color:var(--c);border-radius:25px;padding:16px 8px 20px;font-size:clamp(14px,1.5vw,18px);box-shadow:0 7px #c759911c}
 b{display:block;font-size:min(5vw,64px);font-weight:900}
 div.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:86%;margin:10px auto 0}
 i{border-radius:100%;aspect-ratio:1;background:#ffffffbb;box-shadow:inset 0 2px 3px #29486029}
 .on{background:radial-gradient(circle at 32% 26%,#fff9,transparent 28%),var(--c)}
 p{background:#ffffffbf;border-radius:30px;width:fit-content;margin:23px auto 18px;padding:9px 18px}
-footer{padding:24px 4%;background:white;border-radius:28px;box-shadow:0 7px #28587820;justify-content:space-around}
+footer{padding:18px 4%;background:#ffffffd9;border:3px solid white;border-radius:28px;box-shadow:0 7px #c759911c;justify-content:center}
 section button{background:#e8f4ff;font-size:22px;min-width:60px;height:60px}
-#go{background:#08775c;color:white;min-width:150px;box-shadow:0 5px #045542}
+#go{background:#08775c;color:white;min-width:150px;box-shadow:0 5px #045542}#challenge{margin:12px auto 0;padding:16px 22px;max-width:650px;background:#fff0f8;border:3px solid #ed9cc4;border-radius:25px;box-shadow:0 6px #c759911c}#challenge strong{display:block;font-size:clamp(18px,2.4vw,25px)}#challenge p{margin:8px auto;padding:0;background:none}#challenge button{background:#e7549a;color:#fff;margin-top:8px}#challenge[hidden],#guessForm[hidden],#newChallenge[hidden]{display:none!important}#guessForm{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px auto}#guess{width:clamp(130px,32vw,220px);padding:10px;border:3px solid #e88db8;border-radius:16px;text-align:center;font-size:28px;background:#fff}body.challenge-mode #jump,body.challenge-mode #reset,body.challenge-mode #minus,body.challenge-mode #go{display:none}body.challenge-mode footer{justify-content:center}body.challenge-mode #plus{min-width:92px;height:74px;border-radius:25px;background:#e7549a;color:white;font-size:32px;box-shadow:0 6px #b83c79}#newChallenge{font-size:17px}
 small{font-size:14px;color:#376283}
-#challenge{margin:12px auto 0;padding:16px 22px;max-width:760px;background:#fff;border:3px solid #ffcf52;border-radius:22px;box-shadow:0 5px #28587820}#challenge strong{display:block;font-size:clamp(18px,2.4vw,25px)}#challenge p{margin:8px auto;padding:0;background:none}#challenge button{background:#08775c;color:white;margin-top:8px}#challenge[hidden]{display:none}body:after{content:"✦  ✧  ✦";position:fixed;top:11%;right:3%;z-index:-1;color:#fff;font-size:clamp(24px,5vw,48px);letter-spacing:12px;pointer-events:none}#challenge{text-transform:uppercase}#guessForm{display:flex;flex-direction:column;align-items:center;gap:9px;margin:12px auto}#guess{width:clamp(150px,40vw,260px);padding:11px;border:3px solid #aacde1;border-radius:14px;text-align:center;font-size:24px}#challenge button{font-size:16px}dialog{border:none;border-radius:25px;padding:25px;color:inherit;width:min(410px,94%)}dialog::backdrop{background:#123a5a66}dialog input{width:100%;padding:12px;border-radius:12px;border:2px solid #aacde1;margin:15px auto}dialog button{background:#e5f4ff;margin:5px}
+dialog{border:none;border-radius:25px;padding:25px;color:inherit;width:min(410px,94%)}dialog::backdrop{background:#123a5a66}dialog input{width:100%;padding:12px;border-radius:12px;border:2px solid #aacde1;margin:15px auto}dialog button{background:#e5f4ff;margin:5px}
 @media(max-width:900px){footer{flex-direction:column;gap:22px}main{gap:5px}article{border-width:2px;border-radius:14px}div.dots{gap:3px}}
-@media(max-width:850px){body{padding:12px 2vw}aside{min-height:155px}svg{right:0;top:-12%}#word{max-width:92%;font-size:15px}#num{font-size:12vw}main{grid-template-columns:repeat(3,1fr);gap:8px}article{padding:6px 0 9px;font-size:clamp(10px,3.2vw,14px)}div.dots{margin:3px auto;width:78%}b{font-size:33px}header button{font-size:14px;padding:9px}footer{padding:15px 4px}section{gap:7px}section button{min-width:44px;padding:8px;height:50px}#go{min-width:108px;font-size:17px;height:50px}p{font-size:14px;margin:15px auto}}
+@media(max-width:850px){body{padding:12px 2vw}aside{min-height:155px}svg{right:0;top:-12%}#word{max-width:92%;font-size:15px}#num{font-size:12vw}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}article{padding:6px 0 9px;font-size:clamp(10px,3.2vw,14px)}div.dots{margin:3px auto;width:78%}b{font-size:33px}header button{font-size:14px;padding:9px}footer{padding:15px 4px}section{gap:7px}section button{min-width:44px;padding:8px;height:50px}#go{min-width:108px;font-size:17px;height:50px}p{font-size:14px;margin:15px auto}}
 </style>
 <header>⭐ Numbrilend<div><button id=challengeToggle aria-pressed="false">Leia järgmine arv</button> <button id=jump>Vali arv</button></div></header>
-<aside><svg viewBox="0 0 160 230">
-<path stroke="#85533b" stroke-width="4" d="M50 123l7 74m53-74-7 74"/>
-<path fill="#ff694d" d="M60 142C-14 90-3 5 80 5S174 90 100 142Z"/>
-<path fill="#fff3cd" d="M67 142C19 72 43 5 80 5S141 72 93 142Z"/>
-<path fill="#ffad2e" d="M76 142Q47 15 80 5Q113 15 84 142Z"/>
-<rect x="56" y="133" width="48" height="11" rx="5" fill="#c64b34"/>
-<g fill="#ab6034"><circle cx="58" cy="158" r="11"/><circle cx="102" cy="158" r="11"/><ellipse cx="80" cy="175" rx="31" ry="27"/></g>
-<ellipse cx="80" cy="182" rx="14" ry="11" fill="#ffe1ae"/><g fill="#362633"><circle cx="68" cy="171" r="3"/><circle cx="92" cy="171" r="3"/><ellipse cx="80" cy="179" rx="5" ry="3"/></g>
-<path d="M75 184q5 6 10 0" fill="none" stroke="#362633" stroke-width="2"/>
-<path fill="#be7138" d="M49 193h62l-6 28q-25 8-50 0Z"/><rect x="45" y="191" width="70" height="11" rx="5" fill="#f3a448"/><g fill="#d28750"><circle cx="58" cy="192" r="8"/><circle cx="102" cy="192" r="8"/></g></svg>
+<aside><div id=decor aria-hidden=true>🤸‍♀️</div>
 <div id=num></div><div id=word></div></aside>
-<main id=board></main><p id=hint></p><div id=challenge hidden aria-live="polite"><strong id=challengeTitle></strong><p id=challengeText></p><form id=guessForm><label for=guess>KIRJUTA ENNUSTATUD ARV.</label><input id=guess type=number min=1 max=50 inputmode=numeric required><button id=submitGuess type=submit>SALVESTA ENNUSTUS</button></form><p id=feedback></p><span id=challengeProgress></span><br><button id=newChallenge type=button>UUS ÜLESANNE</button></div>
+<main id=board></main><p id=hint></p><div id=challenge hidden aria-live="polite"><strong id=challengeTitle></strong><p id=challengeText></p><div id=guessForm><label for=guess>SINU ENNUSTUS</label><input id=guess type=number min=1 max=50 inputmode=numeric required placeholder="?"></div><p id=feedback></p><span id=challengeProgress></span><br><button id=newChallenge type=button>UUS ÜLESANNE</button></div>
 <footer><section><button id=reset aria-label="Alusta ühest">↺</button><button id=minus>−1</button><button id=go>▶ Alusta</button><button id=plus>+1</button></section>
 </footer>
 <dialog id=box><form id=pick>Vali arv vahemikus 1–1 000<input id=start type=number min=1 max=1000 required><div id=choices></div><br><button type=button onclick="box.close()">Tagasi</button><button style="background:#08775c;color:white">Näita arvu</button></form></dialog>
@@ -49,10 +40,10 @@ let d=n<100?10:n<1000?100:1000,q=Math.floor(n/d)
 return (d===10?units[q]+'kümmend':d===100?(q===1?'':units[q])+'sada':(q===1?'':spell(q)+' ')+'tuhat')+(n%d?' '+spell(n%d):'')
 }
 const fmt=n=>String(n).replace(/(\d)(?=\d{3}$)/,'$1 ')
-let n=1,running=false,last,credit,frame,timer,challengeOn=false,steps=0,stepsDone=0,guessLocked=false,guessedN=null,lastFeedback=""
+let n=1,running=false,last,credit,frame,timer,challengeOn=false,steps=0,stepsDone=0,lastFeedback=""
 const speed=()=>1
 const cards='ühelised kümnelised sajalised tuhandelised'.split(' ').map((name,j)=>{
-let a=document.createElement('article'),c=['#067c68','#186cc5','#8546bf','#bb4579','#bb5708','#9b6b02'][j]
+let a=document.createElement('article'),c=['#e7549a','#9a69cf','#ec8db7','#7278d8'][j]
 a.style.cssText='--c:'+c+';--t:'+c+'20'
 a.innerHTML=name+'<b></b><div class=dots>'+ '<i></i>'.repeat(10)+'</div>'
 board.prepend(a)
@@ -108,12 +99,12 @@ running=true;last=performance.now();credit=0;go.textContent='Ⅱ Paus';frame=req
 function manual(v,anim=false){stop();change(v,anim);stop()}
 plus.onclick=()=>{
   if(challengeOn){
-    if(!guessLocked||stepsDone>=steps)return
-    const answer=n+1,correct=guessedN===answer
-    manual(answer,false)
-    stepsDone++;guessLocked=false;guessedN=null
+    const raw=guess.value.trim(),predicted=Number(raw)
+    if(!raw||!Number.isInteger(predicted)||predicted<1||predicted>50||stepsDone>=steps)return
+    const answer=n+1,correct=predicted===answer
+    manual(answer,false);stepsDone++;guess.value=""
     lastFeedback=correct?"ÕIGE! VASTUS ON "+answer+".":"ÕIGE ARV ON "+answer+". VAATA ARVU JA TÄPPE."
-    updateChallenge();return
+    updateChallenge();requestAnimationFrame(()=>guess.focus());return
   }
   manual(n+1,true)
 }
@@ -127,33 +118,26 @@ let btn=document.createElement('button');btn.type='button';btn.textContent=fmt(v
 function updateChallenge(){
   challenge.hidden=!challengeOn
   if(!challengeOn)return
-  const complete=stepsDone>=steps
+  const complete=stepsDone>=steps,raw=guess.value.trim(),v=Number(raw),valid=raw!==""&&Number.isInteger(v)&&v>=1&&v<=50
   challengeTitle.textContent=complete?"TUBLI!":"MIS ARV TULEB JÄRGMISEKS?"
-  challengeText.textContent=complete?"SA LOENDASID VIIS SAMMU.":guessLocked?"ENNUSTUS KIRJAS. VAJUTA PLUSS ÜKS.":"ARV ON "+fmt(n)+". ENNUSTA JÄRGMINE ARV."
+  challengeText.textContent=complete?"SA LOENDASID VIIS SAMMU.":"ARV ON "+fmt(n)+". KIRJUTA JÄRGMINE ARV. VAJUTA +1."
   challengeProgress.textContent=complete?"VIIS SAMMU TEHTUD.":"SAMM "+(stepsDone+1)+" / "+steps
-  guessForm.hidden=complete
-  guess.disabled=guessLocked||complete
-  submitGuess.disabled=guessLocked||complete
-  plus.disabled=!guessLocked||complete
+  guessForm.hidden=complete;guess.disabled=complete
+  plus.disabled=!valid||complete
   newChallenge.hidden=!complete
   feedback.textContent=lastFeedback
 }
-guessForm.onsubmit=e=>{
-  e.preventDefault()
-  const v=Number(guess.value)
-  if(!Number.isInteger(v)||v<1||v>50)return
-  guessedN=v;guessLocked=true;lastFeedback="";updateChallenge()
-}
+guess.oninput=updateChallenge
 function startChallenge(){
-  stop();challengeOn=true;steps=5;stepsDone=0;guessLocked=false;guessedN=null;lastFeedback="";n=1+Math.floor(Math.random()*45);draw()
-  challengeToggle.setAttribute('aria-pressed','true');challengeToggle.textContent='Lõpeta ülesanne'
-  go.disabled=true;minus.disabled=true;reset.disabled=true;jump.disabled=true;updateChallenge()
+  stop();challengeOn=true;steps=5;stepsDone=0;lastFeedback="";guess.value="";n=1+Math.floor(Math.random()*45);document.body.classList.add("challenge-mode");draw()
+  challengeToggle.setAttribute("aria-pressed","true");challengeToggle.textContent="LÕPETA ÜLESANNE"
+  go.disabled=true;minus.disabled=true;reset.disabled=true;jump.disabled=true;updateChallenge();guess.focus()
 }
 challengeToggle.onclick=()=>{
-  if(challengeOn){challengeOn=false;challenge.hidden=true;challengeToggle.setAttribute('aria-pressed','false');challengeToggle.textContent='Leia järgmine arv';go.disabled=false;minus.disabled=false;reset.disabled=false;jump.disabled=false;draw()}
+  if(challengeOn){challengeOn=false;document.body.classList.remove("challenge-mode");challenge.hidden=true;challengeToggle.setAttribute("aria-pressed","false");challengeToggle.textContent="LEIA JÄRGMINE ARV";go.disabled=false;minus.disabled=false;reset.disabled=false;jump.disabled=false;draw()}
   else startChallenge()
 }
-newChallenge.onclick=()=>{stepsDone=0;guessLocked=false;guessedN=null;lastFeedback="";n=1+Math.floor(Math.random()*45);draw();updateChallenge()}
+newChallenge.onclick=()=>{stepsDone=0;guess.value="";lastFeedback="";n=1+Math.floor(Math.random()*45);draw();updateChallenge();guess.focus()}
 document.onvisibilitychange=()=>{if(document.hidden)stop()}
 draw()
 </script></html>
