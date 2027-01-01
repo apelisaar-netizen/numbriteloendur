@@ -366,7 +366,7 @@ let d=n<100?10:n<1000?100:1000,q=Math.floor(n/d)
 return (d===10?units[q]+'kümmend':d===100?(q===1?'':units[q])+'sada':(q===1?'':spell(q)+' ')+'tuhat')+(n%d?' '+spell(n%d):'')
 }
 const fmt=n=>String(n).replace(/(\d)(?=\d{3}$)/,'$1 ')
-let n=1,running=false,last,credit,frame,timer,challengeOn=false,stepsDone=0,operation=null,offset=1
+let n=1,running=false,last,credit,frame,timer,challengeOn=false,stepsDone=0,operation=null,offset=1,firstTryClassic=0,questionMistakeClassic=false
 const rangeChoice=document.getElementById("rangeChoice")
 const maximum=()=>challengeOn||rangeChoice.value==="auto"?1000:Number(rangeChoice.value)
 rangeChoice.onchange=()=>manual(Math.min(n,maximum()))
@@ -594,7 +594,7 @@ const praise=["HÄSTI TEHTUD!", "SA SAID HAKKAMA!", "SUUREPÄRANE!", "VÄGA HEA 
 let praiseIndex=Math.floor(Math.random()*praise.length)
 function finishRound(){
   document.body.classList.add("finished")
-  feedback.textContent=praise[praiseIndex]
+  feedback.textContent=praise[praiseIndex]+" ESIMESEL KORRAL ÕIGE: "+firstTryClassic+" / "+steps+"."
   praiseIndex=(praiseIndex+1)%praise.length
   newChallenge.hidden=false
   newChallenge.focus()
@@ -619,6 +619,7 @@ function makeQuestions(limit,random=Math.random){
   return round
 }
 function showQuestion(){
+  questionMistakeClassic=false
   challengeText.textContent=""
   challengeTitle.classList.toggle("sum",operation)
   clue.textContent="NÄITA VIHJET"
@@ -653,12 +654,14 @@ checkButton.onclick=()=>{
   const correct=Number(guess.value)===answer
   feedback.dataset.result=correct?"right":"wrong"
   if(!correct){
+    questionMistakeClassic=true
     feedback.textContent="✗ "+guess.value+" on vale. Proovi uuesti!"
     guess.value=""
     updateChallenge()
     guess.focus()
     return
   }
+  if(!questionMistakeClassic)firstTryClassic++
   feedback.textContent="✓ Õige! "+(operation?expression()+" = "+answer+". "+(operation==="+"?"SUMMA":"VAHE")+" ON "+answer+".":"")+(!operation?answer:"")
   stepsDone++
   guess.value=""
@@ -722,6 +725,8 @@ function startChallenge(mode){
   selectMode(operation==="−"?subtractButton:operation?additionButton:challengeToggle)
   guess.max=operation?100:predictionLimit
   stepsDone=0
+  firstTryClassic=0
+  questionMistakeClassic=false
   guess.value=""
   feedback.textContent=""
   if(!operation){
