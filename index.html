@@ -272,7 +272,7 @@ body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!i
  #task .place button{min-height:36px}
  #advice .cluster{--ball:2.5dvh}
 }
-@media(max-height:400px) and (orientation:landscape){#play{gap:2px}#playTop button{min-height:30px}#earned{font-size:16px}#quest{gap:2px;padding:3px 2%}#instruction{font-size:14px}.word-card{gap:2px;padding:3px}.word-story{font-size:14px;line-height:1.05}.word-equation{gap:2px;font-size:15px;line-height:1}.word-answer{min-height:28px}#answers button,#tools button{min-height:30px}#advice{font-size:12px;line-height:1}#result{min-height:0;font-size:12px;line-height:1}}
+@media(max-height:400px) and (orientation:landscape){#play{gap:2px}#playTop button{min-height:30px}#earned{font-size:16px}#quest{gap:2px;padding:3px 2%}#instruction{font-size:14px}.word-card{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:3px}.word-story{grid-column:1/-1;font-size:12px;line-height:1}.word-equation{gap:2px;min-width:0;font-size:14px;line-height:1}.word-equation:last-child{grid-column:1/-1}.word-answer{min-height:28px}#answers button,#tools button{min-height:30px}#advice{font-size:12px;line-height:1}#result{min-height:0;font-size:12px;line-height:1}}
 </style>
 <section id="lobby"><h1>✈︎ NUMBRI<span>LEND</span></h1><div id="tiles"></div></section>
 <dialog id="settings"><form id="preferences">
