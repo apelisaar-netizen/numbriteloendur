@@ -1,8 +1,10 @@
 # 🎈 Numbrilend
 
+**[Ava Numbrilend veebis](https://numbrilend.vivaciousacorn1.chatgpt.site/)**
+
 Numbrilend on eestikeelne veebirakendus, millega eelkooliealine laps saab harjutada loendamist **ühest saja tuhandeni**. Laps näeb sama arvu numbrite, sõnade ja värviliste täppidena. Iga järgu kaardil on kümme kohta. Kui kõik kohad täituvad, saab kümnest täpist üks täpp järgmise järgu kaardil.
 
-## Kuidas alustada?
+## Kuidas kasutada rakendust internetita?
 
 1. Vali [GitHubi projekti avalehel](https://github.com/apelisaar-netizen/numbriteloendur) **Code → Download ZIP**.
 2. Paki ZIP-fail lahti.
