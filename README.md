@@ -4,14 +4,13 @@
 
 Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja värviliste täppidena. Neli kümneliste kaarti on ekraani keskel.
 
-## Leia järgmine arv
+## Ennustusmäng
 
-1. Vajuta **Leia järgmine arv**.
-2. Vaata arvu.
-3. Kirjuta järgmine arv.
-4. Vajuta **+1** ja kontrolli vastust.
-
-Laps sisestab vastuse ekraani numbrinuppude või arvuti klaviatuuriga ja vajutab **+1**. Nupp **⌫** kustutab viimase numbri. Ekraani pööramisel kohandub paigutus automaatselt. Ülesandes on viis sammu. Arvud jäävad 50 piiresse. Tekst on trükitähtedega.
+1. Vajuta **Ennustusmäng** ja leia ekraanil näidatud arvule järgnev arv (1–50).
+2. Liitmiseks vali **Liida 10 piires**. Näiteks kui näed **4 + 3 = ?**, näitavad täpid esimest liidetavat ehk nelja. Režiimi vahetamine alustab uut viiest ülesandest koosnevat vooru.
+3. Sisesta vastus ekraaninuppude või klaviatuuriga. **⌫** kustutab viimase numbri.
+4. Vajuta **Kontrolli** või sisestusklahvi. Vale vastuse korral näed punast teadet ja saad sama ülesannet uuesti proovida. Õige vastuse korral näed rohelist kinnitust ja liigud edasi.
+5. Pärast viit õiget vastust vali **Uus ülesanne** või naase nupuga **Lõpeta** loenduri juurde.
 
 ## Juhtnupud
 

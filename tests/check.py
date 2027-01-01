@@ -70,7 +70,7 @@ class Numbrilend(unittest.TestCase):
                                document.documentElement.scrollHeight - innerHeight]
                     """), [0, 0])
                     expect(self.find("#board")).to_be_in_viewport(ratio=1)
-                    expect(self.find("#plus")).to_be_in_viewport(ratio=1)
+                    expect(self.find("#plus" if mode == "loendur" else "#checkAnswer")).to_be_in_viewport(ratio=1)
 
         self.choose(777)
         check_fit("loendur")
@@ -81,33 +81,62 @@ class Numbrilend(unittest.TestCase):
         self.find("#keys button").last.click()
         expect(self.find("#guess")).to_have_value("")
         self.find("#keys button").first.click()
-        self.find("#plus").click()
-        expect(self.find("#feedback")).to_contain_text("ÕIGE ARV ON")
+        self.find("#checkAnswer").click()
+        expect(self.find("#feedback")).to_contain_text("1 on vale")
         check_fit("tagasiside")
+        self.find("#modeSwitch").click()
+        self.find("#guess").fill("99")
+        self.find("#checkAnswer").click()
+        check_fit("liitmine")
 
     def test_ennustus(self):
         self.find("#challengeToggle").click()
+        expect(self.find("#plus")).to_be_hidden()
         guess = self.find("#guess")
-        plus = self.find("#plus")
-        for value in ("", "0", "51", "1.5"):
+        check = self.find("#checkAnswer")
+        for value in ("", "1.5", "-1", "100"):
             guess.fill(value)
-            expect(plus).to_be_disabled()
+            expect(check).to_be_disabled()
         start = int(self.find("#num").text_content())
         self.assertTrue(1 <= start <= 45)
         for step in range(1, 6):
             answer = start + step
-            guess.fill("1" if step == 1 else str(answer))
-            plus.click()
+            guess.fill("1")
+            check.click()
+            expect(self.find("#feedback")).to_have_text("✗ 1 on vale. Proovi uuesti!")
+            expect(self.find("#num")).to_have_text(str(answer - 1))
+            expect(self.find("#challengeProgress")).to_have_text(f"SAMM {step} / 5")
+            guess.fill(str(answer))
+            check.click()
             expect(self.find("#num")).to_have_text(str(answer))
-            prefix = "ÕIGE ARV ON " if step == 1 else "ÕIGE! VASTUS ON "
-            expect(self.find("#feedback")).to_contain_text(f"{prefix}{answer}.")
-            expect(plus).to_be_disabled()
+            expect(self.find("#feedback")).to_have_text(f"✓ Õige! {answer}")
+            expect(check).to_be_disabled()
         expect(self.find("#challengeProgress")).to_have_text("VIIS SAMMU TEHTUD.")
         self.find("#newChallenge").click()
         expect(guess).to_be_editable()
         self.find("#challengeToggle").click()
-        expect(self.find("#challenge")).to_be_hidden()
+        expect(self.find("#plus")).to_be_visible()
         expect(self.find("#go")).to_be_enabled()
+
+    def test_liitmine(self):
+        self.find("#challengeToggle").click()
+        self.find("#modeSwitch").click()
+        guess = self.find("#guess")
+        for step in range(5):
+            title = self.find("#challengeTitle").text_content()
+            a, b = map(int, title.split(" =")[0].split(" + "))
+            self.assertTrue(a > 0 and b > 0 and a + b <= 10)
+            expect(self.find("#num")).to_have_text(str(a))
+            guess.fill("0")
+            guess.press("Enter")
+            expect(self.find("#feedback")).to_contain_text("0 on vale")
+            expect(self.find("#challengeTitle")).to_have_text(title)
+            guess.fill(str(a + b))
+            guess.press("Enter")
+            expect(self.find("#feedback")).to_have_text(f"✓ Õige! {a} + {b} = {a+b}")
+        expect(self.find("#newChallenge")).to_be_visible()
+        self.find("#modeSwitch").click()
+        expect(self.find("#challengeTitle")).to_contain_text("järgmiseks")
 
 
 if __name__ == "__main__":
