@@ -2,14 +2,16 @@
 
 **[Ava Numbrilend veebis](https://apelisaar-netizen.github.io/numbriteloendur/)**
 
-Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja värviliste täppidena. Neli kümneliste kaarti on ekraani keskel.
+Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja värviliste täppidena. Õpetaja saab valida vahemiku 1–9, 1–99, 1–999 või 1–1000. Ekraanile jäävad valitud vahemiku jaoks vajalikud järgukaardid. Kui uus piir on kuvatud arvust väiksem, liigub loendur uue piirini.
 
 Loenduri kaartide all näeb arvu järkude summana, näiteks **100 + 20 + 5 = 125**. Liidetavate värvid vastavad kaartidele. Nulliga järgud jäävad välja. Kui ainult üks järk on nullist erinev, näeb laps vaid selle väärtust.
 
-## Kaks eraldi harjutust avalehel
+## Harjutused
 
-- Vajuta **ENNUSTUSMÄNG** ja leia ekraanil näidatud arvule järgnev arv (1–50).
-- Vali avalehel **LIITMINE**. Määra suurim summa liuguriga (2–100) või kiirvalikuga (5, 10, 20, 50 või 100). Vajuta **ALUSTA**. Vaikimisi on piir 10. Uue piiri valimiseks vajuta **LÕPETA** ja seejärel **LIITMINE**. Näiteks kui näed **4 + 3 = ?**, näitavad täpid esimest liidetavat ehk nelja.
+- Vajuta **ENNUSTAMINE** ja leia ekraanil näidatud arvule järgnev arv (1–50).
+- Vali avalehel **LIITMINE**. Määra suurim summa liuguriga (2–100) või kiirvalikuga (5, 10, 20, 50 või 100). Vajuta **ALUSTA**. Vaikimisi on piir 10. Uue piiri valimiseks vajuta **LÕPETA** ja seejärel **LIITMINE**. Näiteks kui näed **4 + 3 = ?**, näed nelja rohelist ja kolme sinist täppi. Õige vastuse korral ühinevad need seitsmeks täpiks.
+
+Ülamenüüst saab harjutust vahetada. **LOENDAMINE** taastab pooleli jäänud arvu. **NÄITA VIHJET** aitab järgmise arvu leidmisel või soovitab, millisest arvust edasi loendada. Iga õige vastus annab tähe.
 
 ### Vastamine mõlemas harjutuses
 
@@ -24,13 +26,13 @@ Loenduri kaartide all näeb arvu järkude summana, näiteks **100 + 20 + 5 = 125
 | **+1 / −1** | Liigub ühe arvu võrra edasi või tagasi. |
 | **Alusta / Paus** | Käivitab või peatab loendamise fikseeritud kiirusega. |
 | **↺** | Viib loenduri tagasi arvule 1. |
-| **Vali arv** | Lubab valida arvu vahemikus 1–1000. Kiirvalikud on 9, 99, 999 ja 1000. |
+| **Vali arv** | Lubab valida arvu vahemikus 1–1000. Kiirvalikutest 9, 99, 999 ja 1000 näeb neid, mis jäävad valitud vahemikku. |
 
-Loendur peatub arvul **1000**. Nupp **Uuesti** alustab uut loendamist ühest.
+Loendur peatub valitud vahemiku lõpus. Nupp **Uuesti** alustab uut loendamist ühest.
 
 ## Kujundus
 
-Roosad toonid ja võimlemisrõngad annavad lehele mängulise ilme. Arvukaardid jäävad keskele.
+Loenduris ja ennustamisel on ühelised rohelised, kümnelised sinised, sajalised punased ja tuhandelised lillad. Liitmisel näitavad värvid, millised täpid kuuluvad kummagi liidetava juurde.
 
 ## Kuidas kasutada internetita?
 
@@ -40,4 +42,4 @@ Roosad toonid ja võimlemisrõngad annavad lehele mängulise ilme. Arvukaardid j
 
 Rakendus töötab pärast allalaadimist ka internetita. Kasutamiseks pole vaja kontot ega lisaprogramme.
 
-GitHubi muudatused ei uuenda automaatselt avaldatud veebilehte. Seda tuleb eraldi uuendada.
+GitHub Pages avaldab põhiharu muudatused automaatselt. Internetita kasutamiseks laadi uus versioon uuesti alla.

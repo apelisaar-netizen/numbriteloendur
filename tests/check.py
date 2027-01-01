@@ -67,6 +67,25 @@ class Numbrilend(unittest.TestCase):
         self.find("#plus").click()
         expect(hint).to_have_text("100 + 20 + 6 = 126")
 
+    def test_vahemikud_ja_vihje(self):
+        for count, maximum in enumerate((9, 99, 999, 1000), 1):
+            self.find("#rangeChoice").select_option(str(maximum))
+            expect(self.find("#board article:visible")).to_have_count(count)
+            self.choose(maximum)
+            expect(self.find("#plus")).to_be_disabled()
+        self.find("#rangeChoice").select_option("9")
+        expect(self.find("#num")).to_have_text("9")
+        self.find("#challengeToggle").click()
+        self.find("#clue").click()
+        expect(self.find("#challengeText")).to_contain_text("+ 1")
+        self.find("#additionStart").click()
+        self.find("#limits button[type=submit]").click()
+        self.find("#clue").click()
+        expect(self.find("#challengeText")).to_contain_text("LOENDA")
+        self.find("#countMode").click()
+        expect(self.find("#num")).to_have_text("9")
+        expect(self.find("#board article:visible")).to_have_count(1)
+
     def test_loendamine(self):
         expect(self.find("#minus")).to_be_disabled()
         self.choose(9)
@@ -106,11 +125,14 @@ class Numbrilend(unittest.TestCase):
                         () => [document.documentElement.scrollWidth - innerWidth,
                                document.documentElement.scrollHeight - innerHeight]
                     """), [0, 0])
-                    number = self.find("#num").bounding_box()
-                    panel = self.find("aside").bounding_box()
-                    self.assertAlmostEqual(number["x"] + number["width"] / 2,
-                                           panel["x"] + panel["width"] / 2, delta=1)
-                    expect(self.find("#board")).to_be_in_viewport(ratio=1)
+                    if mode == "liitmine":
+                        expect(self.find("#groups")).to_be_in_viewport(ratio=1)
+                    else:
+                        number = self.find("#num").bounding_box()
+                        panel = self.find("aside").bounding_box()
+                        self.assertAlmostEqual(number["x"] + number["width"] / 2,
+                                               panel["x"] + panel["width"] / 2, delta=1)
+                        expect(self.find("#board")).to_be_in_viewport(ratio=1)
                     expect(self.find("#plus" if mode == "loendur" else "#checkAnswer")).to_be_in_viewport(ratio=1)
 
         self.choose(777)
@@ -119,7 +141,7 @@ class Numbrilend(unittest.TestCase):
         check_fit("ennustus")
         self.page.set_viewport_size(dict(width=320, height=568))
         self.find("#keys button").first.click()
-        self.find("#keys button").last.click()
+        self.find("#keys button[aria-label^=Kustuta]").click()
         expect(self.find("#guess")).to_have_value("")
         self.find("#keys button").first.click()
         self.find("#checkAnswer").click()
@@ -190,16 +212,21 @@ class Numbrilend(unittest.TestCase):
         self.find("#limits button[type=submit]").click()
         guess = self.find("#guess")
         for step in range(5):
+            expect(guess).to_be_editable()
             title = self.find("#challengeTitle").text_content()
             a, b = map(int, title.split(" =")[0].split(" + "))
             self.assertTrue(a > 0 and b > 0 and a + b <= 10)
-            expect(self.find("#num")).to_have_text(str(a))
+            expect(self.find("#groups .pile").first.locator("i")).to_have_count(a)
+            expect(self.find("#groups .pile").last.locator("i")).to_have_count(b)
             guess.fill("0")
             guess.press("Enter")
             expect(self.find("#feedback")).to_contain_text("0 on vale")
             expect(self.find("#challengeTitle")).to_have_text(title)
             guess.fill(str(a + b))
             guess.press("Enter")
+            expect(self.find("#groups .pile")).to_have_count(1)
+            expect(self.find("#groups i")).to_have_count(a + b)
+            expect(self.find("#stars")).to_have_text("★" * (step+1) + "☆" * (4-step))
             expect(self.find("#feedback")).to_have_text(f"✓ Õige! {a} + {b} = {a+b}")
         expect(self.find("#newChallenge")).to_be_visible()
         self.find("#finishExercise").click()
