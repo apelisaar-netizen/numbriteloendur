@@ -32,7 +32,7 @@ Liitmisel ja lahutamisel on täpid viiekaupa rühmades. Pikemates ridades eralda
 | **+1 / −1** | Liigub ühe arvu võrra edasi või tagasi. |
 | **Alusta / Paus** | Käivitab või peatab loendamise fikseeritud kiirusega. |
 | **↺** | Viib loenduri tagasi arvule 1. |
-| **Vali arv** | Lubab valida arvu vahemikus 1–1000. Kiirvalikutest 9, 99, 999 ja 1000 näeb neid, mis jäävad valitud vahemikku. |
+| **Suur arv** | Puuduta arvu ja kirjuta soovitud arv valitud vahemikus. |
 
 Loendur peatub valitud vahemiku lõpus. Nupp **Uuesti** alustab uut loendamist ühest.
 

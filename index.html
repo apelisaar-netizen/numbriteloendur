@@ -30,8 +30,8 @@ i.on{background:var(--c)}
 footer{flex-wrap:wrap}
 footer button{font-size:23px;min-width:50px}
 #go{min-width:130px}
-#jump,#go,select,#clue,#finishExercise{font-size:15px}
-#jump,select,#clue,#finishExercise{background:#e6eceb}
+#go,select,#clue,#finishExercise{font-size:15px}
+select,#clue,#finishExercise{background:#e6eceb}
 .challenge-mode #stage{grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);align-items:center}
 .challenge-mode #board{max-width:530px;width:100%;margin:auto}
 #challengeTitle{font-size:clamp(16px,2.8dvh,28px)}
@@ -121,7 +121,7 @@ output{color:var(--green);font-size:25px}
  .challenge-mode #stage{grid-template-columns:minmax(0,1fr) minmax(240px,1fr)}
  #numberArea{font-size:12dvh}
  #word{font-size:12px}
- #go,#jump,select{font-size:12px}
+ #go,select{font-size:12px}
  footer .row{gap:4px}
  .dots{margin:2px auto}
  #groups.dense{--size:min(1.5vw,3dvh)}
@@ -203,7 +203,7 @@ body.finished #stage{grid-template-columns:1fr;justify-items:center}
 </section>
 </main>
 <footer>
-<div class="row"><label for="rangeChoice">VAHEMIK</label><select id="rangeChoice" aria-label="ÕPPEVAHEMIK"><option value="auto">AUTO</option><option value="9">1–9</option><option value="99">1–99</option><option value="999">1–999</option><option value="1000">1–1 000</option></select><button id=jump>VALI ARV</button></div>
+<div class="row"><label for="rangeChoice">VAHEMIK</label><select id="rangeChoice" aria-label="ÕPPEVAHEMIK"><option value="auto">AUTO</option><option value="9">1–9</option><option value="99">1–99</option><option value="999">1–999</option><option value="1000">1–1 000</option></select></div>
 <button id=reset aria-label="Alusta ühest">↺</button><button id=minus>−1</button><button id=go>▶︎ Alusta</button><button id=plus>+1</button>
 </footer>
 <dialog id="predictionRange" aria-labelledby="rangeTitle">
@@ -224,7 +224,6 @@ body.finished #stage{grid-template-columns:1fr;justify-items:center}
     <button type="submit">ALUSTA</button>
   </form>
 </dialog>
-<dialog id=box><form id=pick><label for=start id=rangeLabel>VALI ARV</label><input id=start type=number min=1 max=1000 required><div id=choices></div><br><button type=button onclick="box.close()">Tagasi</button><button style="background:#08775c;color:white">Näita arvu</button></form></dialog>
 <script>
 const units='null üks kaks kolm neli viis kuus seitse kaheksa üheksa'.split(' ')
 function spell(n){
@@ -356,15 +355,6 @@ function manual(v,anim=false){stop();change(v,anim);stop()}
 plus.onclick=()=>manual(n+1,true)
 minus.onclick=()=>manual(n-1)
 reset.onclick=()=>manual(1)
-jump.onclick=()=>{if(challengeOn)return;stop()
-start.max=maximum()
-document.getElementById("rangeLabel").textContent="VALI ARV 1–"+fmt(maximum())
-for(const button of choices.children)button.hidden=Number(button.value)>maximum()
-start.value=n;box.showModal();start.select()}
-pick.onsubmit=e=>{e.preventDefault();manual(+start.value);box.close()}
-for(let v of [9,99,999,1000]){
-let btn=document.createElement('button');btn.type='button';btn.value=v;btn.textContent=fmt(v);btn.onclick=()=>{manual(v);box.close()};choices.append(btn)
-}
 const checkButton=document.createElement("button")
 checkButton.id="checkAnswer"
 checkButton.textContent="KONTROLLI"

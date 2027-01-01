@@ -25,10 +25,9 @@ class Numbrilend(unittest.TestCase):
         self.assertEqual(self.errors, [])
 
     def choose(self, n):
-        self.find("#jump").click()
-        self.find("#start").fill(str(n))
-        self.find("#start").press("Enter")
-        expect(self.find("#box")).not_to_be_visible()
+        field = self.find("#directNumber")
+        field.fill(str(n))
+        field.press("Enter")
 
     def test_suurtahed(self):
         def check_text():
@@ -38,9 +37,7 @@ class Numbrilend(unittest.TestCase):
         self.page.set_viewport_size(dict(width=320, height=568))
         self.assertEqual(self.page.title(), "NUMBRILEND")
         check_text()
-        self.find("#jump").click()
-        check_text()
-        self.page.keyboard.press("Escape")
+        expect(self.page.get_by_role("button", name="VALI ARV")).to_have_count(0)
         self.find("#go").click()
         check_text()
         self.start_prediction()
