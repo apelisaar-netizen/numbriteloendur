@@ -1239,7 +1239,7 @@ function wordProblem(){
     if(Number(firstAnswer.value)!==after)return wrong("KONTROLLI ESIMEST TEHET.")
     if(Number(secondAnswer.value)!==left)return wrong("KONTROLLI TEIST TEHET.")
     if(Number(finalAnswer.value)!==left)return wrong("KONTROLLI LÕPPVASTUST.")
-    correct("✓ 1. TEHE: "+start+" + "+added+" = "+after+".\n2. TEHE: "+after+" − "+given+" = "+left+".\nLÕPPVASTUS: "+finalPrefix+left+finalSuffix")
+    correct("✓ 1. TEHE: "+start+" + "+added+" = "+after+".\n2. TEHE: "+after+" − "+given+" = "+left+".\nLÕPPVASTUS: "+finalPrefix+left+finalSuffix)
   })
   check.className="primary";check.id="word-check"
   for(const input of [firstAnswer,secondAnswer,finalAnswer])input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();check.click()}})
