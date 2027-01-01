@@ -1179,8 +1179,9 @@ function listen(){
   choose(x,optionsFor(x,max))
   sound()
 }
+let wordStoryIndex=0
 function wordProblem(){
-  const storyKind=rand(3)
+  const storyKind=wordStoryIndex++%4
   const start=rand(cap-2,1)
   const added=rand(Math.min(10,cap-start),1)
   const after=start+added
