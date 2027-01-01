@@ -10,13 +10,8 @@ button,select{cursor:pointer;touch-action:manipulation;box-shadow:0 2px 0 #20345
 button:active{transform:translateY(2px)}
 button:disabled{opacity:.42;cursor:default}
 :focus-visible{outline:3px solid #2971ac;outline-offset:2px}
-header,nav,footer,.row,#stars,#board,#groups{display:flex;align-items:center;justify-content:center;gap:10px}
-header{justify-content:space-between;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:9px;font-size:22px;letter-spacing:1px}
-nav{background:#e8ebe7;border-radius:20px;padding:5px;gap:3px}
-nav button{background:none;box-shadow:none;font-size:15px}
-nav button[aria-pressed=true],#go,#checkAnswer,#newChallenge,button[type=submit],dialog [aria-pressed=true]{background:var(--green);color:white}
-nav span{margin-right:7px;font-size:1.2em}
+footer,.row,#stars,#board,#groups{display:flex;align-items:center;justify-content:center;gap:10px}
+#go,#checkAnswer,#newChallenge,button[type=submit],dialog [aria-pressed=true]{background:var(--green);color:white}
 #stage,#visual,#challenge,#guessForm{display:grid;align-content:center;gap:var(--gap);min-width:0}
 #numberArea{font-size:min(18dvh,24vw,156px);line-height:1;font-weight:900;letter-spacing:-.04em}
 #word{font-size:clamp(15px,3dvh,27px);letter-spacing:.04em;margin-top:5px}
@@ -63,21 +58,14 @@ dialog::backdrop{background:#172a4866}
 dialog input{width:100%;background:#eef1f4;margin:12px auto;accent-color:var(--green)}
 dialog button{background:#edf1f6;margin:3px;padding:0 10px;min-width:40px}
 output{color:var(--green);font-size:25px}
-@media(min-width:761px) and (max-width:960px){header{justify-content:center}.logo{font-size:17px}nav button{padding:0 9px;font-size:13px}}
 @media(max-width:760px),(max-height:510px){
  body{padding:1dvh 2vw;--gap:clamp(5px,1.3dvh,12px);font-size:14px}
- header{justify-content:center;gap:6px}
- .logo{font-size:17px}
- nav{width:100%;max-width:470px;padding:3px}
- nav button{flex:auto;padding:0 3px;font-size:clamp(11px,3vw,14px);min-height:42px}
- nav span{display:none}
  article{border-radius:15px;padding:1dvh 2px;font-size:12px}
  .dots{width:min(81%,17dvh);gap:4%}
  #numberArea{font-size:min(14dvh,21vw)}
  footer{gap:6px}
  footer button,select,#clue,#finishExercise{padding:0 10px;min-width:44px;min-height:44px}
  #go{min-width:96px}
- .challenge-mode .logo{display:none}
  #challenge{padding:8px;gap:5px}
  #guessForm{gap:5px}
  #keys{gap:5px}
@@ -115,7 +103,6 @@ output{color:var(--green);font-size:25px}
  #clue,#finishExercise{min-height:36px}
 }
 @media(max-height:510px){
- .logo{display:none}
  body{--gap:5px}
  #stage{grid-template-columns:1fr}
  .challenge-mode #stage{grid-template-columns:minmax(0,1fr) minmax(240px,1fr)}
@@ -158,9 +145,6 @@ footer label{font-size:13px}
 #groups .removed{background:linear-gradient(135deg,#d9e8ff 41%,var(--blue) 42% 58%,#d9e8ff 59%);box-shadow:inset 0 0 0 1px var(--blue)}
 #groups.solved .removed{opacity:0}
 @media(prefers-reduced-motion:no-preference){#groups.solved .removed{transition:opacity .4s}}
-@media(max-width:1050px){nav button{padding:0 6px;font-size:13px}nav span{display:none}}
-@media(max-width:760px){nav button{font-size:clamp(10px,2.7vw,13px);padding:0 1px}}
-@media(max-width:359px){nav{gap:1px}nav button{font-size:9px}}
 #predictionRange button{min-width:88px}
 .challenge-mode #board{container-type:inline-size}
 .challenge-mode article{font-size:clamp(10px,3cqw,15px)}
@@ -186,16 +170,6 @@ body.finished #stage{grid-template-columns:1fr;justify-items:center}
 }
 @media(max-height:350px){body:not(.challenge-mode){--gap:3px}}
 body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!important}
-#back{font-size:21px;padding:0;width:44px}
-@media(max-width:960px){
- header{flex-wrap:nowrap;justify-content:center;gap:3px}
- header .logo{display:none}
- nav{width:auto;flex:1;max-width:530px}
-}
-@media(max-width:460px){
- nav button{font-size:0}
- nav button span{display:inline;font-size:19px;margin:0}
-}
 #lobby,#play{width:100%;margin:auto}
 #lobby h1{font-size:clamp(20px,4.6dvh,42px);letter-spacing:.08em;margin:0 0 2dvh}
 #lobby h1 span{color:var(--green)}
@@ -215,9 +189,8 @@ body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!i
 #settings input{width:24px;height:24px;margin:5px}
 #settings select,#variant{background:#edf1f6;max-width:55%}
 #play{max-width:850px;display:grid;gap:clamp(6px,2dvh,24px)}
-#playTop,#tools,#answers,#task,.cluster{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(4px,1vw,12px)}
-#playTop{justify-content:space-between;font-size:clamp(12px,3vw,18px)}
-#playTop button,#tools button,#variant{font-size:14px;padding:0 10px}
+#tools,#answers,#task,.cluster{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(4px,1vw,12px)}
+#tools button,#variant{font-size:14px;padding:0 10px}
 #quest{background:white;border-radius:24px;padding:clamp(8px,2.5dvh,28px) 2%;display:grid;gap:clamp(6px,2dvh,20px)}
 #instruction{font-size:clamp(16px,min(5vw,4dvh),30px);margin:0}
 #task{font-size:clamp(21px,min(7vw,8dvh),64px);color:var(--green)}
@@ -226,7 +199,7 @@ body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!i
 .word-card p{margin:0}
 .word-equation{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;font-size:clamp(17px,4vw,27px);color:var(--green);font-weight:800;text-align:center}.word-answer{width:3.1em;max-width:22vw;min-height:44px;padding:0 4px;background:#fff;text-align:center;font-size:1em;border:2px solid #85a9a0;appearance:textfield}.word-answer::-webkit-inner-spin-button{appearance:none}.equation-value{min-width:1em;color:var(--ink)}
 .answer-slot{display:inline-grid;place-items:center;min-width:1.05em;min-height:1.05em;border:3px solid #ef76ae;border-radius:10px;background:#fff5fa;color:#8f2d62;line-height:1}
-#play button{background:#e5effb}
+#play button:where(:not(header *)){background:#e5effb}
 #answers button,#task button{font-size:clamp(18px,5vw,32px);min-width:44px;padding:0 9px;min-height:clamp(44px,9dvh,80px)}
 #play .primary,#settings .primary,#play button.matched{background:var(--green);color:white;opacity:1}
 #result{color:#b32231;min-height:1.2em;min-width:0;width:100%;max-width:100%;overflow-wrap:anywhere;white-space:pre-line}
@@ -242,7 +215,7 @@ body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!i
 #answers.line button{min-width:0;flex:1;padding:0;font-size:clamp(12px,3.6vw,23px);border-radius:8px;margin:1px}
 @media(max-height:480px){
  #play,#quest{gap:4px} #quest{padding:4px}
- #playTop button,#variant,#tools button{min-height:36px}
+ #variant,#tools button{min-height:36px}
  #task button,#answers button{min-height:36px;font-size:18px}
  #play{font-size:13px}
 }
@@ -256,9 +229,6 @@ body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!i
 #task:has(span:not(.cluster)){font-size:clamp(17px,5vw,45px);gap:2vw}
 #task:has(.place) button{padding:0;min-width:0}
 #task .place button{color:inherit}
-#playTop select{max-width:45%;padding:0 3px}
-#playTop{font-size:clamp(11px,3vw,18px)}
-#playTop button{min-width:44px}
 #task .cluster{--ball:min(7vw,5dvh,34px)}
 
 #task .cluster i:nth-child(n+11):nth-child(-n+15){margin-top:4px}
@@ -272,7 +242,7 @@ body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!i
  #task .place button{min-height:36px}
  #advice .cluster{--ball:2.5dvh}
 }
-@media(max-height:400px) and (orientation:landscape){#play{gap:2px}#playTop button{min-height:30px}#earned{font-size:16px}#quest{gap:2px;padding:3px 2%}#instruction{font-size:14px}.word-card{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:3px}.word-story{grid-column:1/-1;font-size:12px;line-height:1}.word-equation{gap:2px;min-width:0;font-size:14px;line-height:1}.word-equation:last-child{grid-column:1/-1}.word-answer{min-height:28px}#answers button,#tools button{min-height:30px}#advice{font-size:12px;line-height:1}#result{min-height:0;font-size:12px;line-height:1}}
+@media(max-height:400px) and (orientation:landscape){#play{gap:2px}#earned{font-size:16px}#quest{gap:2px;padding:3px 2%}#instruction{font-size:14px}.word-card{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:3px}.word-story{grid-column:1/-1;font-size:12px;line-height:1}.word-equation{gap:2px;min-width:0;font-size:14px;line-height:1}.word-equation:last-child{grid-column:1/-1}.word-answer{min-height:28px}#answers button,#tools button{min-height:30px}#advice{font-size:12px;line-height:1}#result{min-height:0;font-size:12px;line-height:1}}
 @media(max-width:360px) and (min-height:500px){#play{gap:5px}#quest{gap:5px;padding:8px 2%}.word-card{gap:5px;padding:8px}.word-story{font-size:14px;line-height:1.1}.word-equation{gap:3px;font-size:15px;line-height:1.05}.word-answer{min-height:36px}#answers button,#tools button{min-height:40px}}
 .challenge-mode #diskTools,body:not(.disks) .diskOnly,.challenge-mode .diskOnly{display:none}
 #diskTools{display:flex;justify-content:center;gap:6px}
@@ -330,6 +300,31 @@ body.disks.classic:not(.challenge-mode){--gap:clamp(3px,1dvh,12px)}
 .disks .exchangeDemo .dots{width:min(70vw,30dvh);grid-template-columns:repeat(5,1fr)}
 .disks .exchangeDemo i.on{font-size:7cqw}
 .disks b[tabindex="0"]{cursor:pointer}
+
+#playTop{display:flex;align-items:center;gap:12px;width:100%}
+#back,#switchGame{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:32px}
+#back{background:#ffcf61;color:var(--ink);box-shadow:0 3px #dca539}
+#back svg{width:30px;height:30px}
+#switchGame{background:white;border:2px solid #d8e4de;font-size:clamp(14px,2vw,20px)}
+#switchGame:after{content:"";width:8px;height:8px;border:solid var(--green);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+#variant{margin-left:auto;max-width:40%;min-width:0}
+#picker{width:min(640px,96vw)}
+#choices{display:grid;grid-template-columns:1fr 1fr}
+#switchGame:before,#choices button:before{content:attr(data-icon) / "";font-size:1.45em;line-height:1}
+#choices button{display:flex;align-items:center;text-align:left;gap:6px;padding:0 clamp(4px,1vw,12px);font-size:clamp(11px,2.4vw,16px);background:var(--tile)}
+@media(max-height:500px) and (min-width:540px){#choices{grid-template-columns:repeat(3,1fr)}#picker button{min-height:38px;font-size:12px}}
+#choices [aria-current=true]{border:3px solid var(--green)}
+#picker button:hover,#playTop button:hover{filter:brightness(.94)}
+@media(max-width:700px),(max-height:500px){
+ #playTop{gap:6px}
+ #back span{display:none}
+ #back,#switchGame{min-height:44px;padding:0 7px}
+ #back{min-width:48px}
+ #switchGame{font-size:clamp(11px,2.6vw,15px);gap:6px;flex:1}
+ #switchGame:after{width:6px;height:6px}
+ #variant{padding:0 3px;font-size:12px}
+ #picker{padding:6px}
+}
 </style>
 <section id="lobby"><h1>✈︎ NUMBRI<span>LEND</span></h1><div id="tiles"></div></section>
 <dialog id="settings"><form id="preferences">
@@ -343,23 +338,18 @@ body.disks.classic:not(.challenge-mode){--gap:clamp(3px,1dvh,12px)}
 <button type="button" id="cancelPrefs">TAGASI</button><button class="primary">SALVESTA</button>
 </form></dialog>
 <section id="play" hidden>
-<div id="playTop"><button id="leave" aria-label="AVALEHT">🏠</button><strong id="gameName"></strong><select id="variant" aria-label="MÄNGUVIIS"></select></div>
+
 <div id="earned"></div>
 <div id="quest"><h2 id="instruction"></h2><div id="task"></div><div id="answers"></div>
 <div id="advice" hidden></div><div role="status" id="result"></div></div>
 <div id="tools"><button id="tip">NÄITA VIHJET</button><button id="again" class="primary" hidden>UUS MÄNG</button></div>
 </section>
-<header>
-<button id="back" aria-label="AVALEHT">🏠</button>
-
-<div class="logo"><svg width="35" height="32" viewBox="0 0 36 32" aria-hidden="true"><path fill="#087856" d="M1 12 35 1 21 31 15 18Z"/><path fill="#a2dfc1" d="M15 18 35 1 11 22 9 29Z"/></svg>NUMBRILEND</div>
-<nav aria-label="Harjutused">
-<button id="countMode" aria-pressed="true"><span aria-hidden="true">123</span>LOENDAMINE</button>
-<button id="challengeToggle" aria-pressed="false"><span aria-hidden="true">?</span>ENNUSTAMINE</button>
-<button id="additionStart" aria-pressed="false"><span aria-hidden="true">+</span>LIITMINE</button>
-<button id="subtractStart" aria-pressed="false"><span aria-hidden="true">−</span>LAHUTAMINE</button>
-</nav>
+<header id="playTop">
+<button id="back" aria-label="AVALEHT"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path d="M2 14 14 3Q16 1 18 3L30 14Q32 17 28 18H27V27Q27 30 24 30H19V20H13V30H8Q5 30 5 27V18H4Q0 17 2 14Z"/></svg><span>AVALEHT</span></button>
+<button id="switchGame" aria-haspopup="dialog" title="VALI MÄNG">LOENDAMINE</button>
+<select id="variant" aria-label="MÄNGUVIIS" hidden></select>
 </header>
+<dialog id="picker" aria-label="VALI MÄNG"><div id="choices"></div><button id="closePicker">TAGASI</button></dialog>
 <main id="stage">
 <section id="visual">
 <strong id="challengeTitle" hidden></strong>
@@ -644,7 +634,7 @@ direct.onkeydown=e=>{
   if(e.key==="Enter"&&direct.getAttribute("aria-invalid")!=="true")direct.blur()
 }
 document.addEventListener("keydown",e=>{
-  if(!document.body.classList.contains("classic")||challengeOn||direct.disabled||(e.target!==document.body&&e.target!==countMode)||e.ctrlKey||e.altKey||e.metaKey||!/^\d$/.test(e.key))return
+  if(!document.body.classList.contains("classic")||challengeOn||direct.disabled||(e.target!==document.body&&e.target!==switchGame)||e.ctrlKey||e.altKey||e.metaKey||!/^\d$/.test(e.key))return
   e.preventDefault()
   direct.focus()
   direct.value=e.key
@@ -748,9 +738,7 @@ const checkButton=document.createElement("button")
 checkButton.id="checkAnswer"
 checkButton.textContent="KONTROLLI"
 checkButton.setAttribute("aria-label","KONTROLLI")
-const additionButton=document.getElementById("additionStart")
 
-const subtractButton=document.getElementById("subtractStart")
 const bounds={"+":10,"−":10}
 let pendingMode
 const expression=()=>n+" "+operation+" "+Math.abs(offset)
@@ -788,15 +776,18 @@ function nextProblem(){
 const groups=document.getElementById("groups")
 const clue=document.getElementById("clue")
 const stars=document.getElementById("stars")
-const countMode=document.getElementById("countMode")
+const switchGame=document.getElementById("switchGame")
 const exerciseActions=document.getElementById("exerciseActions")
 let savedCount=1,advanceTimer
 
+function showGameName(index){
+  const item=document.getElementById("choices").children[index]
+  switchGame.textContent=item.textContent
+  switchGame.dataset.icon=item.dataset.icon
+}
 function selectMode(active){
   document.body.classList.remove("finished")
-  for(const button of [countMode,challengeToggle,additionButton,subtractButton]){
-    button.setAttribute("aria-pressed",button===active)
-  }
+  showGameName(active)
   document.body.classList.toggle("challenge-mode",challengeOn)
   if(challengeOn)bodyClasses.remove("disks")
   else bodyClasses.toggle("disks",tableSelected)
@@ -982,7 +973,7 @@ function startChallenge(mode){
   if(!challengeOn)savedCount=n
   challengeOn=true
   operation=mode
-  selectMode(operation==="−"?subtractButton:operation?additionButton:challengeToggle)
+  selectMode(operation==="−"?3:operation?2:1)
   guess.max=operation?100:predictionLimit
   stepsDone=0
   firstTryClassic=0
@@ -996,7 +987,7 @@ function startChallenge(mode){
   showQuestion()
   guess.focus()
 }
-challengeToggle.onclick=()=>{
+function openPrediction(){
   stop()
   predictionRange.returnValue=""
   predictionRange.showModal()
@@ -1006,14 +997,14 @@ predictionRange.onclose=()=>{
   predictionLimit=Number(predictionRange.returnValue)
   startChallenge(null)
 }
-countMode.onclick=document.getElementById("finishExercise").onclick=()=>{
+document.getElementById("finishExercise").onclick=()=>{
   if(!challengeOn)return
   unlock()
   challengeOn=false
-  selectMode(countMode)
+  selectMode(0)
   challengeText.textContent=""
   manual(savedCount)
-  countMode.focus()
+  switchGame.focus()
 }
 function openLimits(mode){
   if(challengeOn&&operation===mode)return
@@ -1025,8 +1016,6 @@ function openLimits(mode){
   showLimit()
   limitDialog.showModal()
 }
-additionButton.onclick=()=>openLimits("+")
-subtractButton.onclick=()=>openLimits("−")
 newChallenge.onclick=()=>startChallenge(operation)
 document.onvisibilitychange=()=>{if(document.hidden)stop()}
 draw()
@@ -1109,11 +1098,20 @@ function home(){
   if(challengeOn)$("finishExercise").click()
   stop()
   document.body.classList.remove("classic")
+  $("stage").before(topBar)
+  showGameName(0)
   play.hidden=true
   lobby.hidden=false
   $("tiles").children[game]?.focus()
 }
-$("back").onclick=$("leave").onclick=home
+const topBar=$("playTop"),picker=$("picker"),choices=$("choices")
+$("back").onclick=home
+switchGame.onclick=()=>{
+  for(const item of choices.children)item.setAttribute("aria-current",item.textContent===switchGame.textContent)
+  picker.showModal()
+  choices.querySelector('[aria-current=true]').focus()
+}
+$("closePicker").onclick=()=>picker.close()
 names.forEach((name,i)=>{
   const tile=button($("tiles"),name,()=>{
     if(i===14){
@@ -1121,21 +1119,31 @@ names.forEach((name,i)=>{
       settings.showModal()
       return
     }
+    clearTimers()
+    stop()
     game=i
     lobby.hidden=true
     if(i<4){
       document.body.classList.add("classic")
-      const entry=[countMode,challengeToggle,additionButton,subtractButton][i]
-      entry.focus()
-      entry.click()
+      if(!play.hidden)showGameName(0)
+      play.hidden=true
+      $("stage").before(topBar)
+      variant.hidden=true
+      switchGame.focus()
+      if(i===0)$("finishExercise").click()
+      if(i===1)openPrediction()
+      if(i>=2)openLimits(i===2?"+":"−")
       if(i===1){
         const selected=predictionRange.querySelector('[value="'+cap+'"]')
         selected.focus()
       }
       return
     }
+    if(challengeOn)$("finishExercise").click()
+    document.body.classList.remove("classic")
     play.hidden=false
-    $("gameName").textContent=name
+    play.prepend(topBar)
+    showGameName(i)
     variant.replaceChildren()
     const options=modes[i]||[]
     variant.hidden=!options.length
@@ -1143,7 +1151,7 @@ names.forEach((name,i)=>{
     if(options.length)variant.selectedIndex=({4:[0,2,5],6:[1,2,3],8:[0,0,1],9:[0,1,2],13:[0,1,2]})[i][level-1]
     if(i===6)variant.selectedIndex=cap===10?1:cap>=100?3:2
     restart()
-    $("leave").focus()
+    switchGame.focus()
   })
   tile.id="game"+i
   tile.style.setProperty("--tile",colors[(i+Math.floor(i/5)*2)%5])
@@ -1151,7 +1159,16 @@ names.forEach((name,i)=>{
   icon.setAttribute("aria-hidden","true")
   icon.textContent=icons[i]
   tile.prepend(icon)
+  if(i<14){
+    const item=button(choices,name,()=>{
+      picker.close()
+      tile.click()
+    })
+    item.dataset.icon=icons[i]
+    item.style.setProperty("--tile",tile.style.getPropertyValue("--tile"))
+  }
 })
+showGameName(0)
 const rand=(max,min=1)=>min+Math.floor(Math.random()*(max-min+1))
 const list=(size,fn)=>Array.from({length:size},(_,i)=>fn(i))
 function shuffle(a){
