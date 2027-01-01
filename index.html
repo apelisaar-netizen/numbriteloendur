@@ -921,6 +921,7 @@ function stars(){
 function restart(){
   score=0
   firstTryScore=0
+  wordSolution=""
   questionHadMistake=false
   previous=null
   question()
@@ -935,12 +936,14 @@ function report(ok,text){
   result.textContent=text
 }
 function wrong(message="✗ VALE. PROOVI UUESTI!"){questionHadMistake=true;report(false,message)}
+let wordSolution=""
 function correct(message="✓ ÕIGE!"){
   if(locked)return
   locked=true
   score++
   if(!questionHadMistake)firstTryScore++
   stars()
+  if(game===12)wordSolution=message
   report(true,message)
   task.inert=answers.inert=true
   if(game===11)audio.pause()
@@ -953,10 +956,11 @@ function correct(message="✓ ÕIGE!"){
     answers.className=""
     title.textContent=praise[praiseIndex]
     praiseIndex=(praiseIndex+1)%praise.length
-    report(true,firstTrySummary(firstTryScore,steps))
+    const summary=firstTrySummary(firstTryScore,steps)
+    report(true,game===12?summary+"\\n\\n"+wordSolution:summary)
     again.hidden=false
     again.focus()
-  },950)
+  },game===12?3000:950)
 }
 function optionsFor(x,max,min=1){
   const start=Math.max(min,Math.min(x-rand(3,0),max-3))
@@ -1219,7 +1223,7 @@ function wordProblem(){
     if(Number(firstAnswer.value)!==after)return wrong("KONTROLLI ESIMEST TEHET.")
     if(Number(secondAnswer.value)!==left)return wrong("KONTROLLI TEIST TEHET.")
     if(Number(finalAnswer.value)!==left)return wrong("KONTROLLI LÕPPVASTUST.")
-    correct("✓ KAKS TEHET JA LÕPPVASTUS ON ÕIGED.")
+    correct("✓ 1. TEHE: "+start+" + "+added+" = "+after+".\\n2. TEHE: "+after+" − "+given+" = "+left+".\\nLÕPPVASTUS: IDALE JÄI "+left+" PALLI.")
   })
   check.className="primary";check.id="word-check"
   for(const input of [firstAnswer,secondAnswer,finalAnswer])input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();check.click()}})
