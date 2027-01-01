@@ -334,7 +334,13 @@ class Numbrilend(unittest.TestCase):
             self.find("#word-check").click()
             expect(self.find("#result")).to_contain_text(f"1. TEHE: {start} + {added} = {after}.")
             expect(self.find("#result")).to_contain_text(f"2. TEHE: {after} − {given} = {remaining}.")
-            expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: {remaining}")
+            if "MANDARIIN" in story:
+                prefix, singular, plural = "IDAL JÄI ", " MANDARIIN.", " MANDARIINI."
+            elif "SÕBRAGA" in story:
+                prefix, singular, plural = "IDA JUURDE JÄI ", " SÕBER.", " SÕPRA."
+            else:
+                prefix, singular, plural = "IDAL JÄI ", " PIPARKOOK.", " PIPARKOOKI."
+            expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: {prefix}{remaining}{singular if remaining == 1 else plural}")
 
             expect(self.find("#earned")).to_have_text("★" * (round_number + 1) + "☆" * (2 - round_number))
         expect(self.find("#result")).to_contain_text("ESIMESEL KATSEL LAHENDASID ÕIGESTI 2 ÜLESANNET.")
