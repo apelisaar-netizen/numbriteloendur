@@ -4,6 +4,8 @@
 
 Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja värviliste täppidena. Õpetaja saab valida vahemiku 1–9, 1–99, 1–999 või 1–1000. Ekraanile jäävad valitud vahemiku jaoks vajalikud järgukaardid. Kui uus piir on kuvatud arvust väiksem, liigub loendur uue piirini.
 
+Puuduta loenduril suurt arvu ja kirjuta uus arv. Automaatne loendamine peatub. Kinnita sisestus klahviga Enter või puuduta mujale. Esc taastab algse arvu.
+
 Loenduri kaartide all näeb arvu järkude summana, näiteks **100 + 20 + 5 = 125**. Liidetavate värvid vastavad kaartidele. Nulliga järgud jäävad välja. Kui ainult üks järk on nullist erinev, näeb laps vaid selle väärtust.
 
 ## Harjutused

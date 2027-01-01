@@ -18,7 +18,7 @@ nav button{background:none;box-shadow:none;font-size:15px}
 nav button[aria-pressed=true],#go,#checkAnswer,#newChallenge,button[type=submit],dialog [aria-pressed=true]{background:var(--green);color:white}
 nav span{margin-right:7px;font-size:1.2em}
 #stage,#visual,#challenge,#guessForm{display:grid;align-content:center;gap:var(--gap);min-width:0}
-#num{font-size:min(18dvh,24vw,156px);line-height:1;font-weight:900;letter-spacing:-.04em}
+#numberArea{font-size:min(18dvh,24vw,156px);line-height:1;font-weight:900;letter-spacing:-.04em}
 #word{font-size:clamp(15px,3dvh,27px);letter-spacing:.04em;margin-top:5px}
 #board{align-items:stretch;gap:clamp(6px,1.4vw,16px)}
 article{flex:1;max-width:340px;min-width:0;background:var(--t);color:var(--c);border-radius:24px;padding:clamp(8px,2.4dvh,26px) 5px;font-size:clamp(12px,1.65vw,18px)}
@@ -70,7 +70,7 @@ output{color:var(--green);font-size:25px}
  nav span{display:none}
  article{border-radius:15px;padding:1dvh 2px;font-size:12px}
  .dots{width:min(81%,17dvh);gap:4%}
- #num{font-size:min(14dvh,21vw)}
+ #numberArea{font-size:min(14dvh,21vw)}
  footer{gap:6px}
  footer button,select,#clue,#finishExercise{padding:0 10px;min-width:44px;min-height:44px}
  #go{min-width:96px}
@@ -93,7 +93,7 @@ output{color:var(--green);font-size:25px}
  footer .row{width:100%}
  .challenge-mode #stage{grid-template-columns:1fr}
  #challenge{width:min(100%,390px);margin:auto}
- .challenge-mode #num{font-size:8dvh}
+ .challenge-mode #numberArea{font-size:8dvh}
  .challenge-mode .dots{width:min(80%,13dvh);margin:2px auto}
  .challenge-mode #word{font-size:13px}
  #challengeTitle.sum{font-size:6dvh}
@@ -103,7 +103,7 @@ output{color:var(--green);font-size:25px}
  .challenge-mode article{padding:3px}
  .challenge-mode article b{font-size:4dvh}
  .challenge-mode .dots{width:11dvh}
- .challenge-mode #num{font-size:7dvh}
+ .challenge-mode #numberArea{font-size:7dvh}
  .challenge-mode #word{margin:0;font-size:12px}
  #challenge{padding:5px;gap:3px}
  #guessForm{gap:4px}
@@ -116,7 +116,7 @@ output{color:var(--green);font-size:25px}
  body{--gap:5px}
  #stage{grid-template-columns:1fr}
  .challenge-mode #stage{grid-template-columns:minmax(0,1fr) minmax(240px,1fr)}
- #num{font-size:12dvh}
+ #numberArea{font-size:12dvh}
  #word{font-size:12px}
  #go,#jump,select{font-size:12px}
  footer .row{gap:4px}
@@ -142,6 +142,13 @@ output{color:var(--green);font-size:25px}
  #board:has(article:first-child[hidden]):has(article:nth-child(2):not([hidden])) article:nth-child(2){grid-column:1/-1;max-width:none}
 }
 #keys #checkAnswer{font-size:clamp(11px,1.3vw,16px)}
+#numberArea{position:relative;width:fit-content;min-width:44px;margin:auto}
+#directNumber{position:absolute;inset:0;margin:auto;width:100%;height:100%;padding:0;opacity:0;cursor:text}
+#numberArea:focus-within #num{visibility:hidden}
+#numberArea:focus-within #directNumber{opacity:1;font:inherit;letter-spacing:inherit;text-align:center;background:white}
+#numberArea:focus-within{min-width:2.8em}
+#directNumber[aria-invalid=true]{outline:3px solid #bc3940}
+.challenge-mode #directNumber{display:none}
 </style>
 <header>
 <div class="logo"><svg width="35" height="32" viewBox="0 0 36 32" aria-hidden="true"><path fill="#087856" d="M1 12 35 1 21 31 15 18Z"/><path fill="#a2dfc1" d="M15 18 35 1 11 22 9 29Z"/></svg>NUMBRILEND</div>
@@ -154,7 +161,8 @@ output{color:var(--green);font-size:25px}
 <main id="stage">
 <section id="visual">
 <strong id="challengeTitle" hidden></strong>
-<aside><div id=num></div><div id=word></div></aside>
+<aside><div id="numberArea"><div id=num></div>
+<input id="directNumber" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" aria-label="KIRJUTA ARV" aria-describedby="word" title="KIRJUTA ARV"></div><div id=word></div></aside>
 <div id=board></div>
 <p id=hint></p>
 <div id="groups" hidden></div>
@@ -211,7 +219,39 @@ function fill(a,v){
 a.querySelector('b').textContent=v
 a.querySelectorAll('i').forEach((el,k)=>el.classList.toggle('on',k<v))
 }
+const direct=document.getElementById("directNumber")
+let initialNumber
+direct.onfocus=()=>{
+  initialNumber=n
+  manual(n)
+  direct.value=String(n)
+  direct.select()
+}
+direct.oninput=()=>{
+  const valid=/^[0-9]{1,4}$/.test(direct.value)&&Number(direct.value)>=1&&Number(direct.value)<=maximum()
+  direct.setAttribute("aria-invalid",!valid)
+  if(valid)manual(Number(direct.value))
+  else word.textContent="KIRJUTA ARV 1–"+fmt(maximum())
+}
+direct.onblur=()=>{
+  if(direct.getAttribute("aria-invalid")==="true")manual(initialNumber)
+  direct.removeAttribute("aria-invalid")
+  direct.value=String(n)
+}
+direct.onkeydown=e=>{
+  if(e.key==="Escape"){manual(initialNumber);direct.blur()}
+  if(e.key==="Enter"&&direct.getAttribute("aria-invalid")!=="true")direct.blur()
+}
+document.addEventListener("keydown",e=>{
+  if(challengeOn||e.target!==document.body||e.ctrlKey||e.altKey||e.metaKey||!/^\d$/.test(e.key))return
+  e.preventDefault()
+  direct.focus()
+  direct.value=e.key
+  direct.setSelectionRange(1,1)
+  direct.oninput()
+})
 function draw(){
+if(document.activeElement!==direct)direct.value=String(n)
 num.replaceChildren()
 let place=String(n).length-1
 for(const ch of fmt(n)){
