@@ -325,6 +325,19 @@ body.disks.classic:not(.challenge-mode){--gap:clamp(3px,1dvh,12px)}
  #variant{padding:0 3px;font-size:12px}
  #picker{padding:6px}
 }
+
+.place-value{display:block;min-height:1em;margin:.1em auto 0;font-size:clamp(9px,1.15vw,13px);line-height:1.05;font-weight:700;color:var(--c)}
+.place-card .dots>i.on{display:flex;align-items:center;justify-content:center}
+.place-1 .dots>i.on,.place-2 .dots>i.on,.place-3 .dots>i.on{background:transparent;border-radius:4px}
+.ten-stick{width:9px;height:min(90%,34px);display:grid;grid-template-rows:repeat(10,1fr);gap:1px;border-left:2px solid var(--c);padding-left:2px}
+.ten-bead{display:block;aspect-ratio:1;width:5px;border-radius:50%;background:var(--c)}
+.hundred-plate{width:min(100%,34px);aspect-ratio:1;display:grid;grid-template-columns:repeat(10,1fr);gap:1px;padding:2px;border:1px solid var(--c);background:var(--t)}
+.hundred-dot{display:block;aspect-ratio:1;border-radius:50%;background:var(--c)}
+.thousand-stack{width:min(100%,36px);height:30px;display:grid;grid-template-rows:repeat(10,1fr);gap:1px;transform:skewY(-7deg);position:relative}
+.hundred-layer{display:block;min-height:1px;border:1px solid var(--c);background:var(--t)}
+.thousand-caption{position:absolute;inset:40% 1px auto;padding:1px 0;background:#fff;color:var(--c);font-size:7px;line-height:1;font-weight:700;text-align:center}
+.disks .place-value,.disks .unit-model{display:none!important}
+@media(max-height:400px){.place-value{font-size:9px;margin:0}.ten-stick{height:25px}.hundred-plate{width:27px}.thousand-stack{height:24px}}
 </style>
 <section id="lobby"><h1>✈︎ NUMBRI<span>LEND</span></h1><div id="tiles"></div></section>
 <dialog id="settings"><form id="preferences">
@@ -423,16 +436,49 @@ for(const button of tempos)button.onclick=()=>{
   rate=1/Number(button.value)
   for(const option of tempos)option.setAttribute("aria-pressed",option===button)
 }
-const cards='ühelised kümnelised sajalised tuhandelised'.split(' ').map((name,j)=>{
-let a=document.createElement('article'),c=['#087856','#2262ac','#bc3940','#7744ae'][j]
-a.style.cssText='--c:'+c+';--t:'+c+'18'
-a.innerHTML=name+'<b></b><div class=dots>'+ '<i></i>'.repeat(10)+'</div>'
-board.prepend(a)
-return a
+const placeNames='ühelised kümnelised sajalised tuhandelised'.split(' ')
+const placeUnits=['üheline','kümneline','sajaline','tuhandeline']
+const cards=placeNames.map((name,j)=>{
+ let a=document.createElement('article'),c=['#087856','#2262ac','#bc3940','#7744ae'][j]
+ a.className='place-card place-'+j
+ a.dataset.place=j
+ a.style.cssText='--c:'+c+';--t:'+c+'18'
+ a.innerHTML=name+'<b></b><small class=place-value></small><div class=dots>'+ '<i></i>'.repeat(10)+'</div>'
+ board.prepend(a)
+ return a
 })
+function unitModel(place){
+ const model=document.createElement('span')
+ model.className='unit-model'
+ model.setAttribute('aria-hidden','true')
+ if(place===1){
+  model.classList.add('ten-stick')
+  for(let i=0;i<10;i++){const bead=document.createElement('span');bead.className='ten-bead';model.append(bead)}
+ }else if(place===2){
+  model.classList.add('hundred-plate')
+  for(let i=0;i<100;i++){const dot=document.createElement('span');dot.className='hundred-dot';model.append(dot)}
+ }else if(place===3){
+  model.classList.add('thousand-stack')
+  for(let i=0;i<10;i++){const plate=document.createElement('span');plate.className='hundred-layer';model.append(plate)}
+  const caption=document.createElement('span');caption.className='thousand-caption';caption.textContent='10×100';model.append(caption)
+ }
+ return model
+}
 function fill(a,v){
-a.querySelector('b').textContent=v
-a.querySelectorAll('i').forEach((el,k)=>el.classList.toggle('on',k<v))
+ const place=Number(a.dataset.place)
+ a.querySelector('b').textContent=v
+ const value=place===0?v:v*10**place
+ a.querySelector('.place-value').textContent=v?v+' × '+fmt(10**place)+' = '+fmt(value):''
+ a.setAttribute('aria-label',placeNames[place]+': '+v+' '+placeUnits[place]+(v===1?'':'list')+', väärtus '+fmt(value))
+ a.querySelectorAll('.dots>i').forEach((el,k)=>{
+  if(k<v&&!el.classList.contains('on')){
+   el.classList.add('on')
+   if(place>0)el.append(unitModel(place))
+  }else if(k>=v&&el.classList.contains('on')){
+   el.classList.remove('on')
+   el.replaceChildren()
+  }
+ })
 }
 const direct=document.getElementById("directNumber")
 const diskToggle=document.getElementById('diskToggle')
@@ -1458,31 +1504,33 @@ function listen(){
 }
 let wordStoryIndex=0
 function wordProblem(){
-  const start=rand(cap-2,1)
-  const added=rand(Math.min(10,cap-start),1)
-  const after=start+added
-  const given=rand(after,1)
-  const left=after-given
   const count=(n,one,many)=>n===1?"1 "+one:n+" "+many
   const object=(n,one,many)=>n===1?"1 "+one:n+" "+many
   const stories=[
-    {text:()=> "IDAL OLI "+count(start,"MANDARIIN","MANDARIINI")+"."+" TA SAI JUURDE "+object(added,"MANDARIINI","MANDARIINI")+"."+" SIIS SÕI ÄRA "+object(given,"MANDARIINI","MANDARIINI")+"."+" MITU MANDARIINI JÄI?",prefix:"IDAL JÄI ",one:"MANDARIIN",many:"MANDARIINI"},
-    {text:()=> "KATI KOGUS "+count(start,"KLEEPSU","KLEEPSU")+"."+" SÕBER ANDIS TALLE JUURDE "+object(added,"KLEEPSU","KLEEPSU")+"."+" KATI ANDIS ÄRA "+object(given,"KLEEPSU","KLEEPSU")+"."+" MITU KLEEPSU JÄI KATILE?",prefix:"KATILE JÄI ",one:"KLEEPS",many:"KLEEPSU"},
-    {text:()=> "KLASSIS OLI "+count(start,"LAPS","LAST")+"."+" KLASSI TULI JUURDE "+count(added,"LAPS","LAST")+"."+" ÕPETAJA SAATIS KOJU "+object(given,"LAPSE","LAST")+"."+" MITU LAST JÄI KLASSI?",prefix:"KLASSI JÄI ",one:"LAPS",many:"LAST"},
-    {text:()=> "PAGARIL OLI "+count(start,"PIPARKOOK","PIPARKOOKI")+"."+" TA KÜPSETAS JUURDE "+object(added,"PIPARKOOKI","PIPARKOOKI")+"."+" TA MÜÜS ÄRA "+object(given,"PIPARKOOGI","PIPARKOOKI")+"."+" MITU PIPARKOOKI JÄI PAGARILE?",prefix:"PAGARILE JÄI ",one:"PIPARKOOK",many:"PIPARKOOKI"},
-    {text:()=> "PARKLAS OLI "+count(start,"AUTO","AUTOT")+"."+" PARKLASSE SÕITIS JUURDE "+count(added,"AUTO","AUTOT")+"."+" PARKLAST SÕITIS ÄRA "+count(given,"AUTO","AUTOT")+"."+" MITU AUTOT JÄI PARKLASSE?",prefix:"PARKLASSE JÄI ",one:"AUTO",many:"AUTOT"},
-    {text:()=> "MIAL OLI "+count(start,"KLOTS","KLOTSI")+"."+" ISA TÕI MIALE JUURDE "+object(added,"KLOTSI","KLOTSI")+"."+" MIA PANI ÄRA "+object(given,"KLOTSI","KLOTSI")+"."+" MITU KLOTSI JÄI MIALE?",prefix:"MIALE JÄI ",one:"KLOTS",many:"KLOTSI"},
-    {text:()=> "MARTENIL OLI "+count(start,"RAAMAT","RAAMATUT")+"."+" TA LAENUTAS JUURDE "+object(added,"RAAMATU","RAAMATUT")+"."+" TA VIIS TAGASI "+object(given,"RAAMATU","RAAMATUT")+"."+" MITU RAAMATUT JÄI MARTENILE?",prefix:"MARTENILE JÄI ",one:"RAAMAT",many:"RAAMATUT"},
-    {text:()=> "SANDRAL OLI "+count(start,"KOMM","KOMMI")+"."+" TA SAI JUURDE "+object(added,"KOMMI","KOMMI")+"."+" SIIS SÕI ÄRA "+object(given,"KOMMI","KOMMI")+"."+" MITU KOMMI JÄI SANDRALE?",prefix:"SANDRALE JÄI ",one:"KOMM",many:"KOMMI"}
+    {max:20,text:(s,a,g)=>"IDAL OLI "+count(s,"MANDARIIN","MANDARIINI")+". EMA TÕI IDALE JUURDE "+object(a,"MANDARIINI","MANDARIINI")+". IDA SÕI ÄRA "+object(g,"MANDARIINI","MANDARIINI")+". MITU MANDARIINI JÄI IDALE?",prefix:"IDALE JÄI ",one:"MANDARIIN",many:"MANDARIINI"},
+    {max:12,text:(s,a,g)=>"MÄNGUVÄLJAKUL MÄNGIS "+count(s,"LAPS","LAST")+". MÄNGUVÄLJAKULE TULI JUURDE "+count(a,"LAPS","LAST")+". MÄNGUVÄLJAKULT LAHKUS "+count(g,"LAPS","LAST")+". MITU LAST JÄI MÄNGUVÄLJAKULE?",prefix:"MÄNGUVÄLJAKULE JÄI ",one:"LAPS",many:"LAST"},
+    {max:100,text:(s,a,g)=>"KATI ALBUMIS OLI "+count(s,"KLEEPS","KLEEPSU")+". SÕBRANNA TÕI KATILE ALBUMISSE JUURDE "+object(a,"KLEEPSU","KLEEPSU")+". KATI KLEEPIS ALBUMIST KAARDILE "+object(g,"KLEEPSU","KLEEPSU")+". MITU KLEEPSU JÄI KATI ALBUMISSE?",prefix:"KATI ALBUMISSE JÄI ",one:"KLEEPS",many:"KLEEPSU"},
+    {max:50,text:(s,a,g)=>"VAAGNAL OLI "+count(s,"PIPARKOOK","PIPARKOOKI")+". PAGAR TÕSTIS VAAGNALE JUURDE "+object(a,"PIPARKOOGI","PIPARKOOKI")+". PAGAR PANI KARPI "+object(g,"PIPARKOOGI","PIPARKOOKI")+". MITU PIPARKOOKI JÄI VAAGNALE?",prefix:"VAAGNALE JÄI ",one:"PIPARKOOK",many:"PIPARKOOKI"},
+    {max:50,text:(s,a,g)=>"PARKIMISALAL OLI "+count(s,"AUTO","AUTOT")+". PARKIMISALALE SÕITIS JUURDE "+count(a,"AUTO","AUTOT")+". PARKIMISALALT SÕITIS ÄRA "+count(g,"AUTO","AUTOT")+". MITU AUTOT JÄI PARKIMISALALE?",prefix:"PARKIMISALALE JÄI ",one:"AUTO",many:"AUTOT"},
+    {max:50,text:(s,a,g)=>"PÕRANDAL OLI "+count(s,"KLOTS","KLOTSI")+". MIA TÕI PÕRANDALE JUURDE "+object(a,"KLOTSI","KLOTSI")+". MIA PANI KASTI "+object(g,"KLOTSI","KLOTSI")+". MITU KLOTSI JÄI PÕRANDALE?",prefix:"PÕRANDALE JÄI ",one:"KLOTS",many:"KLOTSI"},
+    {max:1000,text:(s,a,g)=>"RAAMATUKOGU LAOS OLI "+count(s,"RAAMAT","RAAMATUT")+". TÖÖTAJA TÕI LAOSSE JUURDE "+object(a,"RAAMATU","RAAMATUT")+". KOOLI VIIDI LAOST "+object(g,"RAAMATU","RAAMATUT")+". MITU RAAMATUT JÄI RAAMATUKOGU LATTU?",prefix:"RAAMATUKOGU LATTU JÄI ",one:"RAAMAT",many:"RAAMATUT"},
+    {max:1000,text:(s,a,g)=>"KOOLI LAOS OLI "+count(s,"PLIIATS","PLIIATSIT")+". TÖÖTAJA TÕI KOOLI LATTU JUURDE "+object(a,"PLIIATSI","PLIIATSIT")+". KLASSI VIIDI LAOST "+object(g,"PLIIATSI","PLIIATSIT")+". MITU PLIIATSIT JÄI KOOLI LATTU?",prefix:"KOOLI LATTU JÄI ",one:"PLIIATS",many:"PLIIATSIT"},
+    {max:100,text:(s,a,g)=>"ÕUNAKASTIS OLI "+count(s,"ÕUN","ÕUNA")+". EMA LISAS KASTI "+object(a,"ÕUNA","ÕUNA")+". IDA VÕTTIS KASTIST "+object(g,"ÕUNA","ÕUNA")+". MITU ÕUNA JÄI KASTI?",prefix:"KASTI JÄI ",one:"ÕUN",many:"ÕUNA"}
   ]
   const scenario=stories[wordStoryIndex++%stories.length]
+  const limit=Math.min(cap,scenario.max)
+  const start=rand(limit-2,1)
+  const added=rand(Math.min(10,limit-start),1)
+  const after=start+added
+  const given=rand(after,1)
+  const left=after-given
   const finalPrefix=scenario.prefix
   const finalSuffix=" "+(left===1?scenario.one:scenario.many)+"."
   const card=document.createElement("div")
   card.className="word-card"
   const story=document.createElement("p")
   story.className="word-story"
-  story.textContent=scenario.text()
+  story.textContent=scenario.text(start,added,given)
   const makeAnswer=(id,label)=>{
     const input=document.createElement("input")
     input.type="number";input.inputMode="numeric";input.min="0";input.max=String(cap);input.step="1";input.className="word-answer";input.id=id
