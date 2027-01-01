@@ -20,7 +20,7 @@ Vali **LOENDAMINE → JÄRGUTABEL**. Režiimis **AUTO** on tabelis kõik neli j�
 
 ## Avaleht ja õpetaja seaded
 
-Avalehel on 14 mängu. Puuduta mängukaarti, et alustada. Majake 🏠 viib tagasi avalehele ja lõpetab poolelioleva mängu. Mõnes mängus saab ülemisest valikust muuta mänguviisi. Uus valik alustab uut vooru.
+Avalehel on 14 mängu. Puuduta mängukaarti, et alustada. Vajuta päises mängu nimele või piktogrammile, et valida üks 14 mängust. Piktogrammid on samad mis avalehel. **TAGASI** sulgeb valiku. Majaga nupp viib tagasi avalehele ja lõpetab poolelioleva mängu. Mõnes mängus saab ülemisest valikust muuta mänguviisi. Uus valik alustab uut vooru.
 
 Vali **ÕPETAJA SEADED**. Määra 3, 4 või 5 ülesannet, soovitud arvupiir ja raskusaste. Vali, kas laps saab kasutada vihjeid. Mängus **MITU TÄPPI NÄGID?** saab eraldi määrata suurima täppide arvu (5, 10 või 20) ning kuvamisaja (0,5–8 sekundit). Vajuta **SALVESTA**. Seaded jäävad samasse brauserisse, kui see lubab kohalikku salvestamist. Laste nimesid ja tulemusi ei salvestata.
 
@@ -55,7 +55,7 @@ Näiteks räägib lugu mandariinidest. Laps kirjutab esimese tehte tulemuse, kas
 ## Ennustamine, liitmine ja lahutamine
 
 - Vajuta **ENNUSTAMINE** ja vali vahemik 1–10, 1–20, 1–50, 1–100 või 1–1000. Leia igale näidatud arvule järgnev arv. Mäng valib juhuslikult 3–5 erinevat arvu. Kaks järjestikust ülesannet ei alga naaberarvudega. Vähemalt ühes ülesandes tuleb jõuda järgmise täiskümneni. Vale vastuse korral saad sama ülesannet uuesti proovida.
-- Vali avalehel **LIITMINE**. Määra suurim summa liuguriga (2–100) või kiirvalikuga (5, 10, 20, 50 või 100). Vajuta **ALUSTA**. Vaikimisi on piir 10. Uue piiri valimiseks vajuta **LÕPETA** ja seejärel **LIITMINE**. Näiteks kui näed **4 + 3 = ?**, näed nelja rohelist ja kolme sinist täppi. Õige vastuse korral ühinevad need seitsmeks täpiks.
+- Vali avalehel **LIITMINE**. Määra suurim summa liuguriga (2–100) või kiirvalikuga (5, 10, 20, 50 või 100). Vajuta **ALUSTA**. Vaikimisi on piir 10. Uue piiri valimiseks vajuta **LÕPETA** ja vali päises mängu nime alt **LIITMINE**. Näiteks kui näed **4 + 3 = ?**, näed nelja rohelist ja kolme sinist täppi. Õige vastuse korral ühinevad need seitsmeks täpiks.
 
 - Vali **LAHUTAMINE**, määra suurim arv (2–100) ja vajuta **ALUSTA**. Tehtes **7 − 3** on seitsmest täpist kolm maha tõmmatud. Loe kokku rohelised täpid. Kui kõik täpid on maha tõmmatud, on vastus **0**.
 

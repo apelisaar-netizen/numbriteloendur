@@ -26,6 +26,25 @@ class Numbrilend(unittest.TestCase):
     def tearDown(self):
         self.assertEqual(self.errors, [])
 
+    def switch_game(self, index):
+        self.find("#switchGame").click()
+        self.find("#choices button").nth(index).click()
+
+    def test_pais(self):
+        icons = self.find("#tiles b").all_text_contents()[:14]
+        self.assertEqual(self.find("#choices button").evaluate_all("items => items.map(b => b.dataset.icon)"), icons)
+        expect(self.find("#switchGame")).to_have_attribute("data-icon", icons[0])
+        for i in range(4, 14):
+            self.switch_game(i)
+            expect(self.find("#switchGame")).to_have_attribute("data-icon", icons[i])
+            expect(self.find("#switchGame")).to_have_text(self.find(f"#game{i}").evaluate("el => el.lastChild.textContent"))
+        self.switch_game(0)
+        self.find("#switchGame").press("Enter")
+        self.page.keyboard.press("Escape")
+        expect(self.find("#switchGame")).to_be_focused()
+        self.find("#back").press("Enter")
+        expect(self.find("#game0")).to_be_focused()
+
     def choose(self, n):
         field = self.find("#directNumber")
         field.fill(str(n))
@@ -80,7 +99,7 @@ class Numbrilend(unittest.TestCase):
         self.start_prediction()
         check_text()
         self.find("#finishExercise").click()
-        self.find("#additionStart").click()
+        self.switch_game(2)
         self.find("#limits button[type=submit]").click()
         self.find("#guess").fill("0")
         self.find("#checkAnswer").click()
@@ -133,11 +152,11 @@ class Numbrilend(unittest.TestCase):
         self.start_prediction()
         self.find("#clue").click()
         expect(self.find("#challengeText")).to_contain_text("+ 1")
-        self.find("#additionStart").click()
+        self.switch_game(2)
         self.find("#limits button[type=submit]").click()
         self.find("#clue").click()
         expect(self.find("#challengeText")).to_contain_text("LEIA SUMMA.")
-        self.find("#countMode").click()
+        self.switch_game(0)
         expect(self.find("#num")).to_have_text("9")
         expect(self.find("#board article:visible")).to_have_count(1)
 
@@ -300,7 +319,7 @@ class Numbrilend(unittest.TestCase):
                 self.find("#answers").get_by_text(str(value), exact=True).click()
             if game != 12:
                 expect(self.find("#earned")).to_have_text("★☆☆☆☆")
-            self.find("#leave").click()
+            self.find("#back").click()
             expect(self.find("#lobby")).to_be_visible()
     def test_tekstulesannete_teemad(self):
         self.find("#back").click()
@@ -411,7 +430,7 @@ class Numbrilend(unittest.TestCase):
             self.find("#answers button").nth(0 if a < b else 2 if a > b else 1).click()
         expect(self.find("#again")).to_be_visible()
         expect(self.find("#earned")).to_have_text("★★★")
-        self.find("#leave").click()
+        self.find("#back").click()
         self.find("#game0").click()
         expect(self.find("#rangeChoice")).to_have_value("50")
         self.start_prediction()
@@ -470,12 +489,12 @@ class Numbrilend(unittest.TestCase):
         expect(self.find("#feedback")).to_contain_text("1 on vale")
         check_fit("tagasiside")
         self.find("#finishExercise").click()
-        self.find("#additionStart").click()
+        self.switch_game(2)
         self.find("#limits button[type=submit]").click()
         self.find("#guess").fill("99")
         self.find("#checkAnswer").click()
         check_fit("liitmine")
-        self.find("#subtractStart").click()
+        self.switch_game(3)
         self.find("#limits div button").last.click()
         self.page.evaluate("Math.random = () => 0.99999")
         self.find("#limits button[type=submit]").click()
@@ -483,7 +502,7 @@ class Numbrilend(unittest.TestCase):
         check_fit("lahutamine")
 
     def start_prediction(self, limit=50):
-        self.find("#challengeToggle").click()
+        self.switch_game(1)
         self.find(f'#predictionRange button[value="{limit}"]').click()
         expect(self.find("#guess")).to_be_editable()
 
@@ -551,15 +570,15 @@ class Numbrilend(unittest.TestCase):
 
     def test_summa_piir(self):
         self.page.set_viewport_size(dict(width=320, height=568))
-        expect(self.find("#challengeToggle")).to_be_visible()
-        self.find("#additionStart").click()
+        expect(self.find("#switchGame")).to_have_text("LOENDAMINE")
+        self.switch_game(2)
         expect(self.find("#challenge")).to_be_hidden()
         self.find("#cancelLimit").click()
         expect(self.find("#challenge")).to_be_hidden()
-        expect(self.find("#challengeToggle")).to_be_visible()
+        expect(self.find("#switchGame")).to_have_text("LOENDAMINE")
         self.page.evaluate("Math.random = () => 0.99999")
         for maximum in (2, 37, 100):
-            self.find("#additionStart").click()
+            self.switch_game(2)
             if maximum == 100:
                 self.find("#limits div button").last.click()
             else:
@@ -574,7 +593,7 @@ class Numbrilend(unittest.TestCase):
             self.find("#finishExercise").click()
 
     def test_lahutamine(self):
-        self.find("#subtractStart").click()
+        self.switch_game(3)
         self.page.evaluate("Math.random = () => 0.99999")
         self.find("#limits button[type=submit]").click()
         guess = self.find("#guess")
@@ -605,7 +624,7 @@ class Numbrilend(unittest.TestCase):
     def test_viiesed_ryhmad(self):
         self.page.set_viewport_size(dict(width=320, height=568))
         self.page.evaluate("Math.random = () => 0.99")
-        self.find("#additionStart").click()
+        self.switch_game(2)
         self.find("#limits div button").last.click()
         self.find("#limits button[type=submit]").click()
         self.find("#clue").click()
@@ -618,7 +637,7 @@ class Numbrilend(unittest.TestCase):
         self.assertLess(x[3], x[0])
 
     def test_liitmine(self):
-        self.find("#additionStart").click()
+        self.switch_game(2)
         self.find("#limits button[type=submit]").click()
         guess = self.find("#guess")
         for step in range(5):
@@ -641,7 +660,7 @@ class Numbrilend(unittest.TestCase):
         self.check_round_end()
         self.find("#finishExercise").click()
         expect(self.find("#challenge")).to_be_hidden()
-        expect(self.find("#challengeToggle")).to_be_visible()
+        expect(self.find("#switchGame")).to_have_text("LOENDAMINE")
 
 
 if __name__ == "__main__":
