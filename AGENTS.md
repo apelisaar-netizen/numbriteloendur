@@ -3,6 +3,7 @@
 Suhtle õpetajaga lihtsas eesti keeles. Selgita, mida laps pärast muudatust näeb ja kuidas õpetaja saab seda tunnis proovida.
 
 ## Õppimise eesmärk ja kujundus
+- Kasuta kogu lapsele nähtavas rakenduses suurtähti, sealhulgas nuppudel, dialoogides ja tagasisides.
 
 - Aita lapsel seostada arvu, arvsõna ja järkude kaupa rühmitatud täppe. Kümme ühelist moodustavad ühe kümnelise. Hoia kõik kolm esitust kooskõlas.
 - Säilita loendamine 1–1000, algarvu valimine, paus, käsitsi sammud ja viiesammuline ennustusmäng 1–50 piires, kui kasutaja pole palunud neid muuta.

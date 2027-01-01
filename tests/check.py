@@ -30,6 +30,28 @@ class Numbrilend(unittest.TestCase):
         self.find("#start").press("Enter")
         expect(self.find("#box")).not_to_be_visible()
 
+    def test_suurtahed(self):
+        def check_text():
+            visible = self.page.locator("body").inner_text()
+            self.assertEqual(visible, visible.upper())
+
+        self.page.set_viewport_size(dict(width=320, height=568))
+        self.assertEqual(self.page.title(), "NUMBRILEND")
+        check_text()
+        self.find("#jump").click()
+        check_text()
+        self.page.keyboard.press("Escape")
+        self.find("#go").click()
+        check_text()
+        self.find("#challengeToggle").click()
+        check_text()
+        self.find("#modeSwitch").click()
+        self.find("#guess").fill("0")
+        self.find("#checkAnswer").click()
+        check_text()
+        self.find("#challengeToggle").click()
+        check_text()
+
     def test_loendamine(self):
         expect(self.find("#minus")).to_be_disabled()
         self.choose(9)
