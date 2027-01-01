@@ -2,17 +2,16 @@
 
 **[Ava Numbrilend veebis](https://numbrilend.vivaciousacorn1.chatgpt.site/)**
 
-Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja värviliste täppidena. Kaardid näitavad ühelisi, kümnelisi, sajalisi ja tuhandelisi.
+Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja värviliste täppidena. Neli kümneliste kaarti on ekraani keskel.
 
 ## Leia järgmine arv
 
 1. Vajuta **Leia järgmine arv**.
 2. Vaata arvu.
-3. Kirjuta, mis arv tuleb järgmisena.
-4. Vajuta **Salvesta ennustus**.
-5. Vajuta **+1** ja võrdle vastust.
+3. Kirjuta järgmine arv.
+4. Vajuta **+1** ja kontrolli vastust.
 
-Ülesandes on viis sammu. Arvud jäävad 50 piiresse. Laps juhib loendamist ise.
+Laps sisestab ennustuse ja vajutab siis ainult üht nuppu. Ülesandes on viis sammu. Arvud jäävad 50 piiresse. Tekst on trükitähtedega.
 
 ## Juhtnupud
 
@@ -25,6 +24,10 @@ Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**
 
 Loendur peatub arvul **1000**. Nupp **Uuesti** alustab uut loendamist ühest.
 
+## Kujundus
+
+Taust kasutab roosasid ja lillasid toone. Võimlemise ikoon ja rõngakujulised kaunistused toetavad mängulist ilmet. Arvukaardid asuvad keskel.
+
 ## Kuidas kasutada internetita?
 
 1. Vali GitHubis **Code → Download ZIP**.
@@ -32,9 +35,5 @@ Loendur peatub arvul **1000**. Nupp **Uuesti** alustab uut loendamist ühest.
 3. Ava **index.html** veebibrauseris.
 
 Rakendus töötab pärast allalaadimist ka internetita. Kasutamiseks pole vaja kontot ega lisaprogramme.
-
-## Kaastöö
-
-Kogu rakendus on failis `index.html`. Muudatuse tegemiseks loo eraldi haru, muuda faili ja saada haru GitHubi. Enne ühendamist vaata üle üleminekud **9 → 10**, **99 → 100** ja **999 → 1000**.
 
 GitHubi muudatused ei uuenda automaatselt ChatGPT Sitesi versiooni. Seda tuleb eraldi uuendada.
