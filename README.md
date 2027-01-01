@@ -8,9 +8,34 @@ Puuduta loenduril suurt arvu ja kirjuta uus arv. Automaatne loendamine peatub. K
 
 Loenduri kaartide all näeb arvu järkude summana, näiteks **100 + 20 + 5 = 125**. Liidetavate värvid vastavad kaartidele. Nulliga järgud jäävad välja. Kui ainult üks järk on nullist erinev, näeb laps vaid selle väärtust.
 
-## Harjutused
+## Avaleht ja õpetaja seaded
 
-- Vajuta **ENNUSTAMINE** ja vali vahemik 1–10, 1–20, 1–50, 1–100 või 1–1000. Leia igale näidatud arvule järgnev arv. Mäng valib viis erinevat arvu juhuslikult. Kaks järjestikust ülesannet ei alga naaberarvudega. Vähemalt ühes ülesandes tuleb jõuda järgmise täiskümneni. Vale vastuse korral saad sama ülesannet uuesti proovida.
+Avalehel on 14 mängu. Puuduta mängukaarti, et alustada. Majake 🏠 viib tagasi avalehele ja lõpetab poolelioleva mängu. Mõnes mängus saab ülemisest valikust muuta mänguviisi. Uus valik alustab uut vooru.
+
+Vali **ÕPETAJA SEADED**. Määra 3, 4 või 5 ülesannet, soovitud arvupiir ja raskusaste. Vali, kas laps saab kasutada vihjeid. Mängus **MITU ON?** saab eraldi määrata suurima täppide arvu (5, 10 või 20) ning kuvamisaja (0,5–4 sekundit). Vajuta **SALVESTA**. Seaded jäävad samasse brauserisse, kui see lubab kohalikku salvestamist. Laste nimesid ja tulemusi ei salvestata.
+
+Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinnita sobiv vahemik. Liitmine, lahutamine, arvukiir, võrdlemine ning kuulamine ulatuvad kuni sajani. Raskusaste muudab näiteks järjestatavate arvude ja mälukaartide hulka ning pakutavat mänguviisi. Paarilise sihtarv ja loendussamm valitakse mängus eraldi. Viie- ja kümnekaupa loendamine vajab vähemalt 20 või 40 piires arvurida.
+
+## Kümme uut mängu
+
+| Mäng | Kuidas mängida |
+| --- | --- |
+| PUUDUV ARV | Täida arvureas küsimärgiga koht. Vali edasi- või tagasiloendamine, samm 2, 5 või 10 või kaks lünka. |
+| VÕRDLEMINE | Vali märk <, = või >. Väikeste arvude võrdlemisel saad abiks võtta täpid. |
+| LEIA PAARILINE | Täienda arv 5, 10, 20 või 100-ni. Heledad kohad aitavad leida puuduva osa. |
+| MITU ON? | Jäta meelde, mitu täppi nägid. Pärast täppide kadumist vali arv. Kui vihjed on lubatud, saad täppe uuesti vaadata. |
+| JÄRJESTA | Puuduta arve kasvavas või kahanevas järjekorras. |
+| ARVUKIIR | Leia õige koht arvudega või osaliselt peidetud jaotistega arvukiirel. Tehte korral alusta raamiga arvust. |
+| EHITA ARV | Muuda iga järgu numbrit plussi ja miinusega. Kui arv on valmis, vajuta **KONTROLLI**. |
+| KUULA JA LEIA | Kuula eestikeelset arvsõna ja vali neljast arvust õige. Heli saad korrata. Arvude 1–100 heliklipid on loodud eSpeak NG sünteeskõnega ning asuvad samas HTML-failis. |
+| MÄLUMÄNG | Ava kaks kaarti korraga. Leia arvule vastav täpihulk, arvsõna, liitmis- või lahutamistehe või paariline kümneni. Üks lahendatud mängulaud annab ühe tähe. |
+| LEIA REEGEL | Leia järgmine arv. Reegel võib olla sama arvu liitmine, lahutamine või eelmise arvu kahekordistamine. |
+
+Näiteks vali alustuseks kolm ülesannet ja lihtne tase. Ava **LEIA PAARILINE**, vali **KUNI 10** ning palu lapsel enne vastuse valimist loendada heledad kohad.
+
+## Ennustamine, liitmine ja lahutamine
+
+- Vajuta **ENNUSTAMINE** ja vali vahemik 1–10, 1–20, 1–50, 1–100 või 1–1000. Leia igale näidatud arvule järgnev arv. Mäng valib juhuslikult 3–5 erinevat arvu. Kaks järjestikust ülesannet ei alga naaberarvudega. Vähemalt ühes ülesandes tuleb jõuda järgmise täiskümneni. Vale vastuse korral saad sama ülesannet uuesti proovida.
 - Vali avalehel **LIITMINE**. Määra suurim summa liuguriga (2–100) või kiirvalikuga (5, 10, 20, 50 või 100). Vajuta **ALUSTA**. Vaikimisi on piir 10. Uue piiri valimiseks vajuta **LÕPETA** ja seejärel **LIITMINE**. Näiteks kui näed **4 + 3 = ?**, näed nelja rohelist ja kolme sinist täppi. Õige vastuse korral ühinevad need seitsmeks täpiks.
 
 - Vali **LAHUTAMINE**, määra suurim arv (2–100) ja vajuta **ALUSTA**. Tehtes **7 − 3** on seitsmest täpist kolm maha tõmmatud. Loe kokku rohelised täpid. Kui kõik täpid on maha tõmmatud, on vastus **0**.
@@ -23,7 +48,7 @@ Liitmisel ja lahutamisel on täpid viiekaupa rühmades. Pikemates ridades eralda
 
 1. Sisesta vastus ekraaninuppude või klaviatuuriga. **⌫** kustutab viimase numbri.
 2. Vajuta **Kontrolli** või sisestusklahvi. Vale vastuse korral näed punast teadet ja saad sama ülesannet uuesti proovida. Õige vastuse korral näed rohelist kinnitust ja liigud edasi.
-3. Pärast viiendat õiget vastust näed lahendust veel umbes sekundi. Seejärel ilmuvad viis tähte ja kiitus, mis igas voorus vahetub. Vali **Uus ülesanne** või naase nupuga **Lõpeta** loenduri juurde.
+3. Pärast viimast õiget vastust näed lahendust veel umbes sekundi. Seejärel ilmuvad tähed ja kiitus, mis igas voorus vahetub. Vali **Uus ülesanne** või naase nupuga **Lõpeta** loenduri juurde.
 
 ## Juhtnupud
 

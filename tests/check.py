@@ -19,6 +19,7 @@ class Numbrilend(unittest.TestCase):
         self.page.on("pageerror", lambda error: self.errors.append(str(error)))
         self.page.set_content(HTML)
         self.find = self.page.locator
+        self.find("#game0").click()
         expect(self.find("#num")).to_have_text("1")
 
     def tearDown(self):
@@ -153,6 +154,62 @@ class Numbrilend(unittest.TestCase):
         self.find("#go").click()
         self.page.clock.run_for(1500)
         expect(self.find("#num")).to_have_text("2")
+
+    def test_uued_mangud(self):
+        self.find("#back").click()
+        expect(self.find("#tiles button")).to_have_count(15)
+        self.page.set_viewport_size(dict(width=320, height=568))
+        self.page.evaluate("Math.random = () => 0")
+        for game in range(4, 14):
+            self.find(f"#game{game}").click()
+            expect(self.find("#play")).to_be_visible()
+            if game == 7:
+                expect(self.find("#task i")).to_have_count(1)
+                expect(self.find("#answers button")).to_have_count(4)
+                expect(self.find("#task i")).to_have_count(0)
+            if game == 11:
+                self.page.wait_for_function("document.querySelector('audio').currentTime > 0")
+            if game == 12:
+                # The fixed shuffle produces two different pairs in alternating order by card type.
+                cards = self.find("#answers button")
+                for i in [0, 3, 1, 2]:
+                    cards.nth(i).click()
+            elif game == 10:
+                self.find("#answers button").click()
+                expect(self.find("#result")).to_contain_text("VALE")
+                self.find("#task button").first.click()
+                self.find("#answers button").click()
+            elif game == 8:
+                for i in (2, 3, 4):
+                    self.find("#answers").get_by_text(str(i), exact=True).click()
+            else:
+                value = {4: 1, 5: "=", 6: 19, 7: 1, 9: 1, 11: 1, 13: 8}[game]
+                self.find("#answers").get_by_text(str(value), exact=True).click()
+            expect(self.find("#earned")).to_have_text("★☆☆☆☆")
+            self.find("#leave").click()
+            expect(self.find("#lobby")).to_be_visible()
+
+    def test_seaded(self):
+        self.find("#back").click()
+        self.find("#game14").click()
+        self.find("[name=lengthChoice]").select_option("3")
+        self.find("[name=cap]").select_option("50")
+        self.find("[name=help]").uncheck()
+        self.find("#preferences .primary").click()
+        self.find("#game5").click()
+        expect(self.find("#tip")).to_be_hidden()
+        for i in range(3):
+            expect(self.find("#answers")).not_to_have_attribute("inert", "")
+            a, b = map(int, self.find("#task").inner_text().split(" ? "))
+            self.find("#answers button").nth(0 if a < b else 2 if a > b else 1).click()
+        expect(self.find("#again")).to_be_visible()
+        expect(self.find("#earned")).to_have_text("★★★")
+        self.find("#leave").click()
+        self.find("#game0").click()
+        expect(self.find("#rangeChoice")).to_have_value("50")
+        self.start_prediction()
+        expect(self.find("#clue")).to_be_hidden()
+        expect(self.find("#challengeProgress")).to_have_text("SAMM 1 / 3")
 
     def test_kiirus(self):
         self.page.clock.install()
