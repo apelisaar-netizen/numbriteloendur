@@ -31,6 +31,41 @@ class Numbrilend(unittest.TestCase):
         field.fill(str(n))
         field.press("Enter")
 
+    def test_jargutabel(self):
+        self.find("#diskToggle").click()
+        self.choose(999)
+        self.page.get_by_role("button", name="LISA 1", exact=True).press("Enter")
+        expect(self.find("#num")).to_have_text("1 000")
+        expect(self.find("#board article:first-child i.on")).to_have_count(1)
+        self.find("#minus").click()
+        expect(self.find("#num")).to_have_text("999")
+        expect(self.find("#board i.on")).to_have_count(27)
+        self.find("#maskAnswer").click()
+        expect(self.find("#num")).to_be_hidden()
+        self.find("#maskAnswer").click()
+        self.choose(125)
+        self.find("#board article:nth-child(2) i.on").drag_to(
+            self.find("#board article:nth-child(3)"))
+        expect(self.find(".exchangeDemo i.on")).to_have_count(10)
+        self.page.get_by_role("button", name="LAHUTA 10", exact=True).click()
+        expect(self.find("#hint")).to_have_text("100 + 10 + 5 = 115")
+        self.find("#rangeChoice").select_option("99")
+        expect(self.find("#board article:visible")).to_have_count(2)
+        expect(self.find("#plus")).to_be_disabled()
+        self.find("#rangeChoice").select_option("auto")
+        self.choose(99)
+        self.find("#go").click()
+        expect(self.find("#num")).to_have_text("100")
+        self.find("#go").click()
+        self.choose(489)
+        for width, height in ((320, 568), (568, 320), (1280, 720)):
+            self.page.set_viewport_size(dict(width=width, height=height))
+            expect(self.find("#plus")).to_be_in_viewport(ratio=1)
+            self.assertTrue(self.page.evaluate(
+                "document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight"))
+        self.find("#diskToggle").click()
+        expect(self.find("#board article:visible")).to_have_count(3)
+
     def test_suurtahed(self):
         def check_text():
             visible = self.page.locator("body").inner_text()

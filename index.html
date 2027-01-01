@@ -274,6 +274,62 @@ body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!i
 }
 @media(max-height:400px) and (orientation:landscape){#play{gap:2px}#playTop button{min-height:30px}#earned{font-size:16px}#quest{gap:2px;padding:3px 2%}#instruction{font-size:14px}.word-card{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:3px}.word-story{grid-column:1/-1;font-size:12px;line-height:1}.word-equation{gap:2px;min-width:0;font-size:14px;line-height:1}.word-equation:last-child{grid-column:1/-1}.word-answer{min-height:28px}#answers button,#tools button{min-height:30px}#advice{font-size:12px;line-height:1}#result{min-height:0;font-size:12px;line-height:1}}
 @media(max-width:360px) and (min-height:500px){#play{gap:5px}#quest{gap:5px;padding:8px 2%}.word-card{gap:5px;padding:8px}.word-story{font-size:14px;line-height:1.1}.word-equation{gap:3px;font-size:15px;line-height:1.05}.word-answer{min-height:36px}#answers button,#tools button{min-height:40px}}
+.challenge-mode #diskTools,body:not(.disks) .diskOnly,.challenge-mode .diskOnly{display:none}
+#diskTools{display:flex;justify-content:center;gap:6px}
+#diskTools button{font-size:clamp(11px,1.6vw,16px);min-height:40px;padding:0 10px}
+#diskToggle{background:#e2edfa;color:#164980}
+body.classic:not(.challenge-mode){--gap:clamp(3px,1.2dvh,15px)}
+body.classic:not(.challenge-mode) #numberArea{font-size:min(13dvh,19vw,128px)}
+body.disks.classic:not(.challenge-mode){--gap:clamp(3px,1dvh,12px)}
+.disks #board#board{display:flex;gap:clamp(3px,1vw,12px)}
+.disks #board article{padding:1dvh 4px;max-width:320px;font-size:clamp(10px,1.6vw,18px)}
+.disks article b{font-size:min(6dvh,7vw)}
+.disks .dots{width:min(96%,24dvh,245px);margin:1dvh auto;gap:4% 2%;container-type:inline-size}
+.disks i{display:grid;place-items:center;font:800 min(7cqw,20px) Arial;color:white;box-shadow:inset 0 -2px 0 #0001}
+.disks i.on{cursor:grab;touch-action:none;user-select:none}
+.disks i.on::before{content:attr(data-unit)}
+.disks article:last-child i{font-size:min(10cqw,24px)}
+.diskOnly.controls{display:flex;gap:4px;margin:0 auto;max-width:246px}
+.controls button{flex:1;padding:0;font-size:24px;min-height:44px}
+.controls button:first-child{background:var(--c);color:white}
+.disks.masked :is(#num,#word,#hint span,article b){visibility:hidden}
+.disks.masked #hint{opacity:0}
+.disks.masked #directNumber{pointer-events:none}
+@media(max-width:540px){
+ .disks #board article{font-size:clamp(9px,2.4vw,13px);padding:6px 1px}
+ .disks .dots{grid-template-columns:repeat(2,1fr);width:min(86%,11dvh);gap:2px}
+ .disks i{font-size:min(18cqw,14px)}
+ .disks article:last-child i{font-size:min(24cqw,19px)}
+ .controls button{min-height:40px}
+ #diskTools button{padding:0 6px}
+}
+@media(max-height:680px){
+ body.classic:not(.challenge-mode){--gap:3px;padding-block:3px}
+ body.classic:not(.challenge-mode) #numberArea{font-size:9dvh}
+ .disks #board article{padding-block:3px}
+ .disks .dots{margin:3px auto;width:min(85%,17dvh)}
+ .disks article b{font-size:4dvh}
+ #diskTools button{min-height:34px}
+}
+@media(max-height:680px) and (max-width:540px){
+ .disks .dots{width:8dvh}
+}
+@media(max-height:510px){
+ body.classic:not(.challenge-mode) #visual{grid-template-columns:1fr 1fr;align-items:center}
+ #board,#hint,#challengeText{grid-column:1/-1}
+ .disks .dots{width:min(95%,18dvh);grid-template-columns:repeat(5,1fr)}
+ .disks i{font-size:8cqw}
+ .disks .controls button{min-height:32px}
+ .disks #board article{font-size:11px}
+ .disks article b{display:inline;margin-left:6px;font-size:5dvh}
+ body.classic:not(.challenge-mode) #hint{font-size:16px}
+ #diskTools button{padding:0 5px}
+}
+.disks #board{position:relative}
+.exchangeDemo{position:absolute;inset:0;background:#fffdf6;border:2px solid #d5e0dc;border-radius:20px;display:grid;align-content:center;font-size:clamp(18px,4dvh,36px);pointer-events:none}
+.disks .exchangeDemo .dots{width:min(70vw,30dvh);grid-template-columns:repeat(5,1fr)}
+.disks .exchangeDemo i.on{font-size:7cqw}
+.disks b[tabindex="0"]{cursor:pointer}
 </style>
 <section id="lobby"><h1>✈︎ NUMBRI<span>LEND</span></h1><div id="tiles"></div></section>
 <dialog id="settings"><form id="preferences">
@@ -309,6 +365,9 @@ body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!i
 <strong id="challengeTitle" hidden></strong>
 <aside><div id="numberArea"><div id=num></div>
 <input id="directNumber" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" aria-label="KIRJUTA ARV" aria-describedby="word" title="KIRJUTA ARV"></div><div id=word></div></aside>
+<div id="diskTools"><button id="diskToggle">JÄRGUTABEL</button>
+<button class="diskOnly" id="maskAnswer">PEIDA ARV</button>
+<button class="diskOnly" id="readNumber">🔊 KUULA</button></div>
 <div id=board></div>
 <p id=hint></p>
 <div id="groups" hidden></div>
@@ -386,6 +445,182 @@ a.querySelector('b').textContent=v
 a.querySelectorAll('i').forEach((el,k)=>el.classList.toggle('on',k<v))
 }
 const direct=document.getElementById("directNumber")
+const diskToggle=document.getElementById('diskToggle')
+const maskButton=document.getElementById('maskAnswer')
+const readButton=document.getElementById('readNumber')
+const bodyClasses=document.body.classList
+let tableSelected=false
+const inTable=()=>bodyClasses.contains('disks')&&!challengeOn
+const voice=new Audio()
+function silence(){
+  voice.pause()
+  if(window.speechSynthesis?.speaking)window.speechSynthesis.cancel()
+}
+function maskAnswer(value){
+  bodyClasses.toggle('masked',value)
+  maskButton.textContent=value?'NÄITA ARVU':'PEIDA ARV'
+  direct.disabled=value
+}
+maskButton.onclick=()=>maskAnswer(!bodyClasses.contains('masked'))
+diskToggle.onclick=()=>{
+  tableSelected=bodyClasses.toggle('disks')
+  diskToggle.textContent=tableSelected?'TÄPID':'JÄRGUTABEL'
+  maskAnswer(false)
+  manual(n)
+}
+readButton.onclick=()=>{
+  manual(n)
+  if(n<=100){
+    voice.src='data:audio/mpeg;base64,'+clips[n-1]
+    voice.play().catch(()=>{readButton.title='HELI EI SAA ESITADA'})
+    return
+  }
+  const speech=window.speechSynthesis
+  const et=speech?.getVoices().find(v=>/^et(-|$)/i.test(v.lang))
+  if(!et){readButton.textContent='HELI 1–100';return}
+  const phrase=new SpeechSynthesisUtterance(spell(n))
+  phrase.lang='et-EE'
+  phrase.voice=et
+  speech.speak(phrase)
+}
+cards.forEach((card,j)=>{
+  const unit=10**j
+  const row=document.createElement('div')
+  row.className='controls diskOnly'
+  for(const delta of [unit,-unit]){
+    const button=document.createElement('button')
+    button.textContent=delta>0?'+':'−'
+    button.setAttribute('aria-label',(delta>0?'LISA ':'LAHUTA ')+unit)
+    button.onclick=()=>manual(n+delta,true)
+    row.append(button)
+  }
+  card.append(row)
+  card.querySelectorAll('i').forEach(dot=>dot.dataset.unit=unit)
+})
+function updateTable(){
+  const canRead=n<=100||window.speechSynthesis?.getVoices().some(v=>/^et(-|$)/i.test(v.lang))
+  readButton.disabled=!canRead
+  readButton.textContent=canRead?'🔊 KUULA':'HELI 1–100'
+  cards.forEach((card,j)=>{
+    if(j){
+      const value=card.querySelector('b')
+      value.title='NÄITA VAHETUST'
+      value.tabIndex=Math.floor(n/10**j)%10?0:-1
+      value.setAttribute('role','button')
+      value.setAttribute('aria-label','NÄITA VAHETUST '+10**j+' = 10 × '+10**(j-1))
+    }
+    const [add,subtract]=card.querySelectorAll('button')
+    add.disabled=n+10**j>maximum()
+    subtract.disabled=n-10**j<1
+  })
+}
+// Move ten disks between adjacent columns. Keep one stable layout throughout a cascade.
+window.speechSynthesis?.addEventListener('voiceschanged',()=>{if(inTable())updateTable()})
+let flights=[]
+let demo
+function cancelExchange(){
+  clearTimeout(timer)
+  demo?.remove()
+  for(const flight of flights)flight.cancel()
+  flights=[]
+}
+function fly(j,up,ms,unit){
+  const small=cards[j],large=cards[j+1]
+  const count=large.querySelectorAll('i.on').length
+  const target=large.querySelectorAll('i')[up?count:count-1].getBoundingClientRect()
+  if(!up)fill(large,count-1)
+  fill(small,10)
+  flights=[...small.querySelectorAll('i')].map(dot=>{
+    const rect=dot.getBoundingClientRect()
+    const dx=target.x+target.width/2-rect.x-rect.width/2
+    const dy=target.y+target.height/2-rect.y-rect.height/2
+    const frames=[{transform:'none'},{transform:'translate('+dx+'px,'+dy+'px) scale(.5)'}]
+    return dot.animate(up?frames:frames.reverse(),{duration:ms,easing:'ease-in-out',fill:'forwards'})
+  })
+  timer=setTimeout(()=>{
+    cancelExchange()
+    if(up){fill(small,0);fill(large,count+1)}
+    finishStep()
+  },ms)
+  function finishStep(){
+    if(up&&count===9)return fly(j+1,true,ms,unit)
+    if(!up&&10**j>unit){
+      fill(small,10)
+      return fly(j-1,false,ms,unit)
+    }
+    draw()
+  }
+}
+function animateStep(old){
+  const exchangeUnit=Math.abs(n-old)
+  const start=[1,10,100].indexOf(exchangeUnit)
+  if(start<0)return false
+  const up=n>old
+  const digit=j=>Math.floor(old/10**j)%10
+  if(digit(start)!==(up?9:0))return false
+  let end=start+1
+  while(digit(end)===(up?9:0))end++
+  hint.style.visibility='hidden'
+  const ms=running?Math.min(450,840/speed()/(end-start)):550
+  fly(up?start:end-1,up,ms,exchangeUnit)
+  return true
+}
+// Drag a disk to the next smaller place to see the equivalent ten units.
+board.addEventListener('pointerdown',e=>{
+  const dot=e.target.closest('i.on')
+  if(!inTable()||!dot||!e.isPrimary)return
+  const j=cards.indexOf(dot.closest('article'))
+  if(j<1)return
+  if(flights.length)return
+  stop()
+  dot.setPointerCapture(e.pointerId)
+  dot.style.position='relative'
+  dot.style.zIndex=2
+  dot.onpointermove=p=>dot.style.transform='translate('+(p.clientX-e.clientX)+'px,'+(p.clientY-e.clientY)+'px)'
+  dot.onlostpointercapture=()=>{dot.style.cssText='';dot.onpointermove=dot.onpointerup=null}
+  dot.onpointerup=p=>{
+    const r=cards[j-1].getBoundingClientRect()
+    if(!inTable()||p.clientX<r.left||p.clientX>r.right||p.clientY<r.top||p.clientY>r.bottom)return
+    showExchange(j)
+  }
+})
+// A separate illustration leaves any existing smaller units intact.
+function showExchange(j){
+  manual(n)
+  demo=document.createElement('div')
+  demo.className='exchangeDemo'
+  demo.setAttribute('role','status')
+  const large=10**j,small=large/10
+  demo.textContent=fmt(large)+' = 10 × '+small
+  const group=document.createElement('div')
+  group.className='dots'
+  group.style.setProperty('--c',cards[j-1].style.getPropertyValue('--c'))
+  demo.append(group)
+  for(let k=0;k<10;k++){
+    const disk=document.createElement('i')
+    disk.className='on'
+    disk.dataset.unit=small
+    group.append(disk)
+  }
+  board.append(demo)
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const from=cards[j].querySelector('i.on').getBoundingClientRect()
+    flights=[...group.children].map(disk=>{
+      const to=disk.getBoundingClientRect()
+      return disk.animate([{transform:'translate('+(from.x-to.x)+'px,'+(from.y-to.y)+'px)'},{transform:'none'}],600)
+    })
+  }
+  timer=setTimeout(cancelExchange,2300)
+}
+cards.forEach((card,j)=>{
+  if(!j)return
+  const value=card.querySelector('b')
+  value.onclick=()=>{if(inTable()&&Number(value.textContent))showExchange(j)}
+  value.onkeydown=e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();value.click()}
+  }
+})
+
 let initialNumber
 direct.onfocus=()=>{
   initialNumber=n
@@ -409,7 +644,7 @@ direct.onkeydown=e=>{
   if(e.key==="Enter"&&direct.getAttribute("aria-invalid")!=="true")direct.blur()
 }
 document.addEventListener("keydown",e=>{
-  if(!document.body.classList.contains("classic")||challengeOn||(e.target!==document.body&&e.target!==countMode)||e.ctrlKey||e.altKey||e.metaKey||!/^\d$/.test(e.key))return
+  if(!document.body.classList.contains("classic")||challengeOn||direct.disabled||(e.target!==document.body&&e.target!==countMode)||e.ctrlKey||e.altKey||e.metaKey||!/^\d$/.test(e.key))return
   e.preventDefault()
   direct.focus()
   direct.value=e.key
@@ -427,9 +662,14 @@ for(const ch of fmt(n)){
   digit.style.color=cards[place--].style.getPropertyValue("--c")
   num.append(digit)
 }
-const visibleLimit=challengeOn?n:rangeChoice.value==="auto"?n:maximum()
+const visibleLimit=inTable()?maximum():challengeOn?n:rangeChoice.value==="auto"?n:maximum()
 cards.forEach((card,j)=>card.hidden=10**j>visibleLimit)
 word.textContent=spell(n)
+if(inTable())updateTable()
+else for(const card of cards){
+  const b=card.querySelector("b")
+  for(const key of ["tabindex","role","aria-label","title"])b.removeAttribute(key)
+}
 minus.disabled=n===1
 plus.disabled=n===maximum()
 cards.forEach((a,j)=>fill(a,Math.floor(n/10**j)%10))
@@ -456,10 +696,19 @@ function stop(){
 running=false;cancelAnimationFrame(frame);go.textContent=n===maximum()?'↺ Uuesti':'▶︎ Alusta'
 }
 function change(v,animate=false){
-clearTimeout(timer)
+const interrupted=flights.length>0
+cancelExchange()
+if(interrupted&&inTable())draw()
+silence()
+const old=n
 let carry=animate&&v===n+1&&v%10===0
 n=Math.max(1,Math.min(v,maximum()))
 if(n===maximum())stop()
+if(inTable()){
+  updateTable()
+  if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&animateStep(old))return
+  return draw()
+}
 if(!carry||matchMedia('(prefers-reduced-motion: reduce)').matches)return draw()
 let j=0
 function exchange(){
@@ -475,6 +724,11 @@ cards[j].animate([{transform:'scale(1)'},{transform:'scale(1.1)'},{transform:'sc
 exchange()
 }
 function tick(t){
+if(inTable()&&flights.length){
+  last=t
+  frame=requestAnimationFrame(tick)
+  return
+}
 credit+=Math.min(200,t-last)*speed()/1000;last=t
 let count=Math.floor(credit)
 if(count){credit-=count;change(n+count,speed()<=5)}
@@ -483,11 +737,12 @@ if(running)frame=requestAnimationFrame(tick)
 go.onclick=()=>{
 if(running)return stop()
 if(n===maximum())change(1)
+else if(inTable())change(n)
 running=true;last=performance.now();credit=0;go.textContent='Ⅱ Paus';frame=requestAnimationFrame(tick)
 }
 function manual(v,anim=false){stop();change(v,anim);stop()}
 plus.onclick=()=>manual(n+1,true)
-minus.onclick=()=>manual(n-1)
+minus.onclick=()=>manual(n-1,true)
 reset.onclick=()=>manual(1)
 const checkButton=document.createElement("button")
 checkButton.id="checkAnswer"
@@ -543,6 +798,8 @@ function selectMode(active){
     button.setAttribute("aria-pressed",button===active)
   }
   document.body.classList.toggle("challenge-mode",challengeOn)
+  if(challengeOn)bodyClasses.remove("disks")
+  else bodyClasses.toggle("disks",tableSelected)
   document.body.classList.toggle("adding",challengeOn&&operation)
   groups.hidden=!challengeOn||!operation
   challenge.hidden=exerciseActions.hidden=challengeTitle.hidden=!challengeOn
@@ -719,6 +976,9 @@ guess.oninput=editAnswer
 function startChallenge(mode){
   unlock()
   stop()
+  cancelExchange()
+  silence()
+  maskAnswer(false)
   if(!challengeOn)savedCount=n
   challengeOn=true
   operation=mode
@@ -843,6 +1103,8 @@ function clearTimers(){
   audio.onerror=null
 }
 function home(){
+  silence()
+  maskAnswer(false)
   clearTimers()
   if(challengeOn)$("finishExercise").click()
   stop()
