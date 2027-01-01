@@ -155,6 +155,24 @@ class Numbrilend(unittest.TestCase):
         self.page.clock.run_for(1500)
         expect(self.find("#num")).to_have_text("2")
 
+    def test_puuduv_arv_liitmistehtes(self):
+        self.find("#back").click()
+        self.page.evaluate("Math.random = () => 0")
+        self.find("#game6").click()
+        for i in range(3):
+            expect(self.find("#answers")).not_to_have_attribute("inert", "")
+            task = self.find("#task")
+            slot = task.locator(".answer-slot")
+            expect(slot).to_have_attribute("aria-label", "SUMMA KOHT" if i == 1 else "PUUDUVA LIIDETAVA KOHT")
+            terms = task.text_content().replace("+", " ").replace("=", " ").split()
+            self.assertEqual(terms.index("□"), [0, 2, 1][i])
+            a, b = [int(x) for x in terms if x != "□"]
+            answer = a + b if i == 1 else b - a
+            if i == 1:
+                self.page.evaluate("Math.random = () => 0.99")
+            self.find("#answers").get_by_text(str(answer), exact=True).click()
+            expect(self.find("#earned")).to_have_text("★" * (i+1) + "☆" * (4-i))
+
     def test_kuulamine_sajani(self):
         self.find("#back").click()
         self.page.evaluate("Math.random = () => 0.99999")
@@ -220,7 +238,7 @@ class Numbrilend(unittest.TestCase):
                 for i in (2, 3, 4):
                     self.find("#answers").get_by_text(str(i), exact=True).click()
             else:
-                value = {4: 1, 5: "=", 6: 19, 7: 1, 9: 1, 11: 1, 13: 8}[game]
+                value = {4: 1, 5: "=", 6: 1, 7: 1, 9: 1, 11: 1, 13: 8}[game]
                 self.find("#answers").get_by_text(str(value), exact=True).click()
             expect(self.find("#earned")).to_have_text("★☆☆☆☆")
             self.find("#leave").click()

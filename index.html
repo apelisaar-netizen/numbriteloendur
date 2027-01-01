@@ -767,7 +767,7 @@ const lobby=$("lobby"),play=$("play"),task=$("task"),answers=$("answers"),result
   title=$("instruction"),variant=$("variant"),tip=$("tip"),again=$("again"),advice=$("advice"),
   form=$("preferences"),settings=$("settings"),audio=document.createElement("audio")
 play.append(audio)
-const names=["LOENDAMINE","ENNUSTAMINE","LIITMINE","LAHUTAMINE","ARVUJADA LÜNK","VÕRDLUSMÄRK","PUUDUV LIIDETAV","MITU TÄPPI NÄGID?","JÄRJESTA","ARVUKIIR","EHITA ARV","KUULA JA LEIA","MÄLUMÄNG","LEIA REEGEL","ÕPETAJA SEADED"]
+const names=["LOENDAMINE","ENNUSTAMINE","LIITMINE","LAHUTAMINE","ARVUJADA LÜNK","VÕRDLUSMÄRK","PUUDUV ARV LIITMISTEHTES","MITU TÄPPI NÄGID?","JÄRJESTA","ARVUKIIR","EHITA ARV","KUULA JA LEIA","MÄLUMÄNG","LEIA REEGEL","ÕPETAJA SEADED"]
 const icons=["🔢","❓","➕","➖","🧩","⚖️","🤝","👀","🪜","📏","🧱","🔊","🃏","🔍","⚙️"]
 const colors=["#d4f1e4","#dfeaff","#ffebbc","#ffdeda","#eae1ff"]
 const modes={
@@ -1034,14 +1034,23 @@ function compare(){
   choose(sign,["<","=",">"],()=>{slot.textContent=sign;correct("✓ ÕIGE. "+a+(sign==="<"?" ON VÄIKSEM KUI ":sign==="="?" ON VÕRDNE ARVUGA ":" ON SUUREM KUI ")+b+".")})
 }
 function pair(total){
-  const a=target(total-1),x=total-a
-  title.textContent="LEIA PUUDUV LIIDETAV."
+  const sum=target(total-1)+1
+  const a=target(sum-1),b=sum-a
+  const missing=score%2?2:rand(1,0)
+  const answer=missing===0?a:missing===1?b:sum
+  title.textContent="LEIA PUUDUV ARV."
   task.replaceChildren()
-  const start=document.createElement("span"),slot=document.createElement("span")
-  start.textContent=a+" + ";slot.className="answer-slot";slot.textContent="□";slot.setAttribute("aria-label","PUUDUVA LIIDETAVA KOHT")
-  task.append(start,slot,document.createTextNode(" = "+total))
-  advice.textContent=total<=20?"LIIDETAV + LIIDETAV = SUMMA.":"LAHUTA TEADAOLEV LIIDETAV SUMMAST."
-  choose(x,optionsFor(x,total,0),()=>{slot.textContent=x;correct("✓ ÕIGE. "+a+" + "+x+" = "+total+". SUMMA ON "+total+".")})
+  const slot=document.createElement("span")
+  slot.className="answer-slot";slot.textContent="□"
+  slot.setAttribute("aria-label",missing===2?"SUMMA KOHT":"PUUDUVA LIIDETAVA KOHT")
+  if(missing===0)task.append(slot,document.createTextNode(" + "+b+" = "+sum))
+  else if(missing===1)task.append(document.createTextNode(a+" + "),slot,document.createTextNode(" = "+sum))
+  else task.append(document.createTextNode(a+" + "+b+" = "),slot)
+  advice.textContent="LIIDETAV + LIIDETAV = SUMMA."
+  choose(answer,optionsFor(answer,total,1),()=>{
+    slot.textContent=answer
+    correct("✓ ÕIGE. "+a+" + "+b+" = "+sum+". "+(missing===2?"SUMMA ON ":"PUUDUV LIIDETAV ON ")+answer+".")
+  })
 }
 function flash(){
   const max=+form.elements.dots.value,x=target(max)
