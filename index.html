@@ -767,7 +767,7 @@ const lobby=$("lobby"),play=$("play"),task=$("task"),answers=$("answers"),result
   title=$("instruction"),variant=$("variant"),tip=$("tip"),again=$("again"),advice=$("advice"),
   form=$("preferences"),settings=$("settings"),audio=document.createElement("audio")
 play.append(audio)
-const names=["LOENDAMINE","ENNUSTAMINE","LIITMINE","LAHUTAMINE","ARVUJADA LÜNK","VÕRDLUSMÄRK","TÄIDA LIITMISVÕRDUS","MITU TÄPPI NÄGID?","JÄRJESTA","ARVUKIIR","EHITA ARV","KUULA JA LEIA","MÄLUMÄNG","LEIA REEGEL","ÕPETAJA SEADED"]
+const names=["LOENDAMINE","ENNUSTAMINE","LIITMINE","LAHUTAMINE","ARVUJADA LÜNK","VÕRDLUSMÄRK","PUUDUV ARV LIITMISVÕRDUSES","MITU TÄPPI NÄGID?","JÄRJESTA","ARVUKIIR","EHITA ARV","KUULA JA LEIA","MÄLUMÄNG","LEIA REEGEL","ÕPETAJA SEADED"]
 const icons=["🔢","❓","➕","➖","🧩","⚖️","🤝","👀","🪜","📏","🧱","🔊","🃏","🔍","⚙️"]
 const colors=["#d4f1e4","#dfeaff","#ffebbc","#ffdeda","#eae1ff"]
 const modes={
@@ -1038,7 +1038,7 @@ function pair(total){
   const a=target(sum-1),b=sum-a
   const missing=score%2?2:rand(2)
   const answer=missing===0?a:missing===1?b:sum
-  title.textContent="TÄIDA LIITMISVÕRDUS."
+  title.textContent="LEIA PUUDUV ARV."
   task.replaceChildren()
   const slot=document.createElement("span")
   slot.className="answer-slot";slot.textContent="□"
