@@ -329,7 +329,7 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#result")).to_contain_text(f"1. TEHE: {start} + {added} = {after}.")
             expect(self.find("#result")).to_contain_text(f"2. TEHE: {after} − {given} = {remaining}.")
             if "MANDARIIN" in story:
-                prefix, singular, plural = "IDAL JÄI ", " MANDARIIN.", "MANDARIINI."
+                prefix, singular, plural = "IDAL JÄI ", " MANDARIIN.", " MANDARIINI."
             elif "SÕBRAGA" in story:
                 prefix, singular, plural = "IDA JUURDE JÄI ", " SÕBER.", " SÕPRA."
             elif "PIPARKOOK" in story:
