@@ -9,7 +9,7 @@ Loenduri kaartide all näeb arvu järkude summana, näiteks **100 + 20 + 5 = 125
 ## Ennustusmäng
 
 1. Vajuta **Ennustusmäng** ja leia ekraanil näidatud arvule järgnev arv (1–50).
-2. Liitmiseks vali **Liida 10 piires**. Näiteks kui näed **4 + 3 = ?**, näitavad täpid esimest liidetavat ehk nelja. Režiimi vahetamine alustab uut viiest ülesandest koosnevat vooru.
+2. Vali **LIITMINE**. Määra suurim summa liuguriga (2–100) või kiirvalikuga (5, 10, 20, 50 või 100). Vajuta **ALUSTA**. Vaikimisi on piir 10. Uue piiri valimiseks vajuta **JÄRGMINE ARV** ja seejärel **LIITMINE**. Näiteks kui näed **4 + 3 = ?**, näitavad täpid esimest liidetavat ehk nelja. Režiimi vahetamine alustab uut viiest ülesandest koosnevat vooru.
 3. Sisesta vastus ekraaninuppude või klaviatuuriga. **⌫** kustutab viimase numbri.
 4. Vajuta **Kontrolli** või sisestusklahvi. Vale vastuse korral näed punast teadet ja saad sama ülesannet uuesti proovida. Õige vastuse korral näed rohelist kinnitust ja liigud edasi.
 5. Pärast viit õiget vastust vali **Uus ülesanne** või naase nupuga **Lõpeta** loenduri juurde.

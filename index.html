@@ -113,14 +113,31 @@ body.challenge-mode #checkAnswer{min-width:64px;height:clamp(44px,6dvh,60px);fon
  .challenge-mode header{font-size:0;gap:0}
  .challenge-mode header button{font-size:14px;padding:4px 9px}
 }
+#limits{padding:16px}
+#limits output{color:#71398b;font-size:26px}
+#limits input{accent-color:#71398b;padding:0;height:32px;margin:6px 0}
+#limits button{min-height:44px;padding:8px;margin:2px;min-width:44px}
+#limits button[type=submit]{background:#71398b;color:white;padding-inline:16px}
+#limits [aria-pressed=true]{background:#71398b;color:white}
+#limits div{margin-bottom:10px}
 </style>
 
-<header>⭐ Numbrilend<div><button id=challengeToggle aria-pressed="false">Ennustusmäng</button><button id=modeSwitch hidden>Liida 10 piires</button> <button id=jump>Vali arv</button></div></header>
+<header>⭐ Numbrilend<div><button id=challengeToggle aria-pressed="false">Ennustusmäng</button><button id=modeSwitch hidden>Liitmine</button> <button id=jump>Vali arv</button></div></header>
 <aside>
 <div id=num></div><div id=word></div></aside>
 <main id=board></main><p id=hint></p><div id=challenge hidden aria-live="polite"><strong id=challengeTitle></strong><p id=challengeText></p><div id=guessForm><label for=guess>VASTUS</label><input id=guess type=number min=0 max=99 inputmode=none required placeholder="?"><button id=checkAnswer>Kontrolli</button><div id=keys></div></div><p id=feedback></p><span id=challengeProgress></span><br><button id=newChallenge type=button>UUS ÜLESANNE</button></div>
 <footer><section><button id=reset aria-label="Alusta ühest">↺</button><button id=minus>−1</button><button id=go>▶ Alusta</button><button id=plus>+1</button></section>
 </footer>
+<dialog id="limits" aria-label="LIITMINE">
+  <form id="limitForm">
+    <label for="limit">SUURIM SUMMA <output for="limit" id="limitValue">10</output></label>
+    <input id="limit" type="range" min="2" max="100" value="10">
+    <div><button type="button">5</button><button type="button">10</button>
+      <button type="button">20</button><button type="button">50</button><button type="button">100</button></div>
+    <button type="button" id="cancelLimit">TAGASI</button>
+    <button type="submit">ALUSTA</button>
+  </form>
+</dialog>
 <dialog id=box><form id=pick>Vali arv vahemikus 1–1 000<input id=start type=number min=1 max=1000 required><div id=choices></div><br><button type=button onclick="box.close()">Tagasi</button><button style="background:#08775c;color:white">Näita arvu</button></form></dialog>
 <script>
 const units='null üks kaks kolm neli viis kuus seitse kaheksa üheksa'.split(' ')
@@ -216,9 +233,29 @@ let btn=document.createElement('button');btn.type='button';btn.textContent=fmt(v
 const checkButton=document.getElementById("checkAnswer")
 const switchButton=document.getElementById("modeSwitch")
 
+let sumLimit=10
+const limitDialog=document.getElementById("limits")
+const slider=document.getElementById("limit")
+const presets=limitDialog.querySelectorAll("div button")
+function showLimit(){
+  document.getElementById("limitValue").value=slider.value
+  for(const button of presets)button.setAttribute("aria-pressed",button.textContent===slider.value)
+}
+slider.oninput=showLimit
+for(const button of presets)button.onclick=()=>{
+  slider.value=button.textContent
+  showLimit()
+}
+document.getElementById("cancelLimit").onclick=()=>limitDialog.close()
+document.getElementById("limitForm").onsubmit=e=>{
+  e.preventDefault()
+  sumLimit=slider.valueAsNumber
+  limitDialog.close()
+  startChallenge(true)
+}
 function nextSum(){
-  const first=1+Math.floor(Math.random()*9)
-  addend=1+Math.floor(Math.random()*(10-first))
+  const first=1+Math.floor(Math.random()*(sumLimit-1))
+  addend=1+Math.floor(Math.random()*(sumLimit-first))
   manual(first)
 }
 function updateChallenge(){
@@ -229,7 +266,7 @@ function updateChallenge(){
   challengeProgress.textContent=complete?"VIIS SAMMU TEHTUD.":"SAMM "+(stepsDone+1)+" / "+steps
   guessForm.hidden=complete
   guess.disabled=complete
-  checkButton.disabled=complete||!/^\d{1,2}$/.test(guess.value)
+  checkButton.disabled=complete||!/^\d{1,3}$/.test(guess.value)||!guess.validity.valid
   newChallenge.hidden=!complete
 }
 checkButton.onclick=()=>{
@@ -264,7 +301,8 @@ for(const key of "1234567890⌫"){
   if(key==="⌫")button.setAttribute("aria-label","Kustuta viimane number")
   button.onclick=()=>{
     if(key==="⌫")guess.value=guess.value.slice(0,-1)
-    else if(guess.value.length<2)guess.value+=key
+    else if(guess.value==="0")guess.value=key
+    else if(guess.value.length<guess.max.length)guess.value+=key
     editAnswer()
   }
   keypad.append(button)
@@ -274,6 +312,7 @@ function startChallenge(useAddition){
   stop()
   challengeOn=true
   addition=useAddition
+  guess.max=addition?100:99
   stepsDone=0
   guess.value=""
   document.body.classList.add("challenge-mode")
@@ -281,7 +320,7 @@ function startChallenge(useAddition){
   challengeToggle.setAttribute("aria-pressed","true")
   challengeToggle.textContent="Lõpeta"
   switchButton.hidden=false
-  switchButton.textContent=addition?"Järgmine arv":"Liida 10 piires"
+  switchButton.textContent=addition?"Järgmine arv":"Liitmine"
   if(addition)nextSum()
   else{
     addend=1
@@ -300,7 +339,12 @@ challengeToggle.onclick=()=>{
   challengeToggle.textContent="Ennustusmäng"
   draw()
 }
-switchButton.onclick=()=>startChallenge(!addition)
+switchButton.onclick=()=>{
+  if(addition)return startChallenge(false)
+  slider.value=sumLimit
+  showLimit()
+  limitDialog.showModal()
+}
 newChallenge.onclick=()=>startChallenge(addition)
 document.onvisibilitychange=()=>{if(document.hidden)stop()}
 draw()

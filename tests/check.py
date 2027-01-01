@@ -46,6 +46,7 @@ class Numbrilend(unittest.TestCase):
         self.find("#challengeToggle").click()
         check_text()
         self.find("#modeSwitch").click()
+        self.find("#limits button[type=submit]").click()
         self.find("#guess").fill("0")
         self.find("#checkAnswer").click()
         check_text()
@@ -124,6 +125,7 @@ class Numbrilend(unittest.TestCase):
         expect(self.find("#feedback")).to_contain_text("1 on vale")
         check_fit("tagasiside")
         self.find("#modeSwitch").click()
+        self.find("#limits button[type=submit]").click()
         self.find("#guess").fill("99")
         self.find("#checkAnswer").click()
         check_fit("liitmine")
@@ -157,9 +159,32 @@ class Numbrilend(unittest.TestCase):
         expect(self.find("#plus")).to_be_visible()
         expect(self.find("#go")).to_be_enabled()
 
+    def test_summa_piir(self):
+        self.page.set_viewport_size(dict(width=320, height=568))
+        self.find("#challengeToggle").click()
+        self.find("#modeSwitch").click()
+        self.find("#cancelLimit").click()
+        expect(self.find("#challengeTitle")).to_contain_text("järgmiseks")
+        self.page.evaluate("Math.random = () => 0.99999")
+        for maximum in (2, 37, 100):
+            self.find("#modeSwitch").click()
+            if maximum == 100:
+                self.find("#limits div button").last.click()
+            else:
+                self.find("#limit").fill(str(maximum))
+            expect(self.find("#limitValue")).to_have_text(str(maximum))
+            self.find("#limits button[type=submit]").click()
+            expect(self.find("#challengeTitle")).to_have_text(f"{maximum-1} + 1 = ?")
+            for digit in str(maximum):
+                self.find("#keys").get_by_text(digit, exact=True).click()
+            self.find("#checkAnswer").click()
+            expect(self.find("#feedback")).to_contain_text(f"Õige! {maximum-1} + 1 = {maximum}")
+            self.find("#modeSwitch").click()
+
     def test_liitmine(self):
         self.find("#challengeToggle").click()
         self.find("#modeSwitch").click()
+        self.find("#limits button[type=submit]").click()
         guess = self.find("#guess")
         for step in range(5):
             title = self.find("#challengeTitle").text_content()
