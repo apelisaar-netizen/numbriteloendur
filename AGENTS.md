@@ -6,7 +6,7 @@ Suhtle õpetajaga lihtsas eesti keeles. Selgita, mida laps pärast muudatust nä
 - Kasuta kogu lapsele nähtavas rakenduses suurtähti, sealhulgas nuppudel, dialoogides ja tagasisides.
 
 - Aita lapsel seostada arvu, arvsõna ja järkude kaupa rühmitatud täppe. Kümme ühelist moodustavad ühe kümnelise. Hoia kõik kolm esitust kooskõlas.
-- Säilita loendamine 1–1000, algarvu valimine, paus, käsitsi sammud ja viie juhusliku ülesandega ennustusmäng valitavas vahemikus, kui kasutaja pole palunud neid muuta.
+- Säilita loendamine 1–9999, algarvu valimine, paus, käsitsi sammud ja viie juhusliku ülesandega ennustusmäng valitavas vahemikus, kui kasutaja pole palunud neid muuta.
 - Kasuta suuri puutetundlikke nuppe, selgeid eestikeelseid juhiseid ja julgustavat tagasisidet. Ära edasta vastuse õigsust ainult värviga. Kontrolli klaviatuuriga kasutamist.
 - Hoia arv, järgukaardid, tagasiside ja juhtnupud korraga nähtaval ilma kerimiseta. Kontrolli mõlemat režiimi ka pärast ekraani pööramist. Ära peida üleulatuvat sisu.
 - Hoia rakendus failis `index.html` ja kasutatav internetita. Ära kogu laste isikuandmeid. Kasutusviisi muutudes uuenda ka `README.md`.

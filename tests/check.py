@@ -160,7 +160,7 @@ class Numbrilend(unittest.TestCase):
         verify(1)
 
     def test_vahemikud_ja_vihje(self):
-        for count, maximum in enumerate((9, 99, 999, 1000), 1):
+        for count, maximum in enumerate((9, 99, 999, 9999), 1):
             self.find("#rangeChoice").select_option(str(maximum))
             expect(self.find("#board article:visible")).to_have_count(count)
             self.choose(maximum)
@@ -215,6 +215,10 @@ class Numbrilend(unittest.TestCase):
         self.choose(999)
         self.find("#plus").click()
         expect(self.find("#num")).to_have_text("1 000")
+        expect(self.find("#plus")).to_be_enabled()
+        self.choose(9998)
+        self.find("#plus").click()
+        expect(self.find("#num")).to_have_text("9 999")
         expect(self.find("#plus")).to_be_disabled()
         self.find("#reset").click()
         expect(self.find("#num")).to_have_text("1")
@@ -352,8 +356,8 @@ class Numbrilend(unittest.TestCase):
             ("VAAGN", "MITU PIPARKOOKI JÄI VAAGNALE?", "VAAGNALE JÄI ", " PIPARKOOK.", " PIPARKOOKI.", 50),
             ("PARKLAS", "MITU AUTOT JÄI PARKLASSE?", "PARKLASSE JÄI ", " AUTO.", " AUTOT.", 50),
             ("PÕRANDAL", "MITU KLOTSI JÄI PÕRANDALE?", "PÕRANDALE JÄI ", " KLOTS.", " KLOTSI.", 50),
-            ("RAAMATUKOGU LAOS", "MITU RAAMATUT JÄI RAAMATUKOGU LATTU?", "RAAMATUKOGU LATTU JÄI ", " RAAMAT.", " RAAMATUT.", 1000),
-            ("KOOLI LAOS", "MITU PLIIATSIT JÄI KOOLI LATTU?", "KOOLI LATTU JÄI ", " PLIIATS.", " PLIIATSIT.", 1000),
+            ("RAAMATUKOGU LAOS", "MITU RAAMATUT JÄI RAAMATUKOGU LATTU?", "RAAMATUKOGU LATTU JÄI ", " RAAMAT.", " RAAMATUT.", 9999),
+            ("KOOLI LAOS", "MITU PLIIATSIT JÄI KOOLI LATTU?", "KOOLI LATTU JÄI ", " PLIIATS.", " PLIIATSIT.", 9999),
             ("ÕUNAKASTIS", "MITU ÕUNA JÄI KASTI?", "KASTI JÄI ", " ÕUN.", " ÕUNA.", 100),
         )
         for index, (context, question, prefix, singular, plural, limit) in enumerate(scenarios):
@@ -460,6 +464,51 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#result")).to_have_text("")
             expect(self.find("#word-check")).to_be_visible()
 
+    def test_mullide_vaartused(self):
+        self.choose(9999)
+        for disk_view in (False, True):
+            if disk_view:
+                self.find("#diskToggle").click()
+            for place in range(4):
+                dots = self.find(f".place-{place} .dots > i.on")
+                expect(dots).to_have_count(9)
+                self.assertEqual(dots.evaluate_all(
+                    """dots => dots.map(dot => getComputedStyle(dot,'::before').content)"""
+                ), [f'"{10**place}"'] * 9)
+            for width, height in ((320, 568), (568, 320), (1280, 720)):
+                self.page.set_viewport_size(dict(width=width, height=height))
+                expect(self.find("#plus")).to_be_in_viewport(ratio=1)
+                self.assertTrue(self.page.evaluate(
+                    "document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight"))
+
+    def test_neljakohalised(self):
+        self.find("#back").click()
+        self.find("#game14").click()
+        self.find("[name=cap]").select_option("9999")
+        self.find("[name=difficulty]").select_option("3")
+        self.find("#preferences .primary").click()
+        self.find("#game0").click()
+        expect(self.find("#rangeChoice")).to_have_value("9999")
+        self.choose(9999)
+        expect(self.find("#word")).to_have_text("üheksa tuhat üheksasada üheksakümmend üheksa")
+        expect(self.find("#hint")).to_have_text("9 000 + 900 + 90 + 9 = 9 999")
+        expect(self.find(".place-3 .place-value")).to_have_text("9 × 1 000 = 9 000")
+        self.find("#directNumber").fill("10000")
+        expect(self.find("#directNumber")).to_have_attribute("aria-invalid", "true")
+        self.find("#directNumber").blur()
+        self.page.evaluate("Math.random=()=>0.99999")
+        self.switch_game(10)
+        fields = self.find("#task input")
+        for i in range(4):
+            fields.nth(i).fill("9")
+        self.find("#answers button").click()
+        expect(self.find("#result")).to_contain_text("9999")
+        self.switch_game(6)
+        expect(self.find("#variant")).to_have_value("KUNI 9999")
+        expect(self.find("#task")).to_contain_text("9999")
+        self.switch_game(5)
+        expect(self.find("#task")).to_contain_text("9999")
+
     def test_seaded(self):
         self.find("#back").click()
         self.find("#game14").click()
@@ -520,7 +569,7 @@ class Numbrilend(unittest.TestCase):
                         expect(self.find("#board")).to_be_in_viewport(ratio=1)
                     expect(self.find("#plus" if mode == "loendur" else "#checkAnswer")).to_be_in_viewport(ratio=1)
 
-        self.find("#rangeChoice").select_option("1000")
+        self.find("#rangeChoice").select_option("9999")
         self.choose(777)
         check_fit("loendur")
         self.start_prediction()
@@ -556,16 +605,16 @@ class Numbrilend(unittest.TestCase):
             const generate = makeQuestions
             makeQuestions = limit => {
                 let i = 0
-                return generate(limit, () => i++ ? 0 : .99999)
+                return generate(limit, () => limit===9999 ? .99999 : i++ ? 0 : .99999)
             }
         }""")
-        for limit in (10, 20, 50, 100, 1000):
+        for limit in (10, 20, 50, 100, 9999):
             self.start_prediction(limit)
-            expect(self.find("#num")).to_have_text(str(limit-1))
+            expect(self.find("#num")).to_have_text("9 998" if limit==9999 else str(limit-1))
             for digit in str(limit):
                 self.find("#keys").get_by_text(digit, exact=True).click()
             self.find("#checkAnswer").click()
-            expect(self.find("#num")).to_have_text("1 000" if limit==1000 else str(limit))
+            expect(self.find("#num")).to_have_text("9 999" if limit==9999 else str(limit))
             self.find("#finishExercise").click()
 
     def check_round_end(self):

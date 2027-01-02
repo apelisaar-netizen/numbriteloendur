@@ -351,12 +351,51 @@ body:not(.disks) .place-card .dots{grid-template-columns:repeat(5,minmax(0,1fr))
  .word-card{padding:10px;gap:4px}
  #task.word-problem + #answers button{font-size:20px;min-height:44px}
 }
+/* Väärtus on igal täidetud mullil. Väiksel pinnal jätame taustamudeli ära. */
+.classic:not(.challenge-mode) .place-card .dots{container-type:inline-size}
+.classic:not(.challenge-mode) .place-card .dots>i.on{
+  position:relative;background:var(--c);color:white;border-radius:50%;
+  font:800 min(11cqw,20px)/1 Arial;min-height:0
+}
+.classic:not(.challenge-mode) .place-1 .dots>i.on{font-size:min(10cqw,18px)}
+.classic:not(.challenge-mode) .place-2 .dots>i.on{font-size:min(8.5cqw,16px)}
+.classic:not(.challenge-mode) .place-3 .dots>i.on{font-size:min(6.95cqw,15px)}
+.classic:not(.disks):not(.challenge-mode) .dots>i.on::before{content:attr(data-unit);z-index:1}
+.classic:not(.challenge-mode) .unit-model{position:absolute;pointer-events:none;opacity:.22;width:70%;height:70%;overflow:hidden}
+.classic:not(.challenge-mode) .thousand-caption{display:none}
+@container (max-width:145px){.classic:not(.challenge-mode) .place-card .unit-model{display:none}}
+.classic:not(.challenge-mode) #hint{font-size:min(5vw,4dvh,38px)}
+@media(max-width:540px) and (min-height:511px){
+ .classic.disks .place-card .dots>i.on{font-size:min(18cqw,16px)}
+ .classic:not(.challenge-mode) #board article{padding-block:3px}
+ .classic:not(.challenge-mode):not(.disks) #board .dots{width:min(97%,21dvh);gap:2%;margin:2px auto}
+}
+@media(max-height:680px) and (min-height:511px){
+ body.classic:not(.challenge-mode) #numberArea{font-size:8dvh}
+ .classic:not(.challenge-mode):not(.disks) #board article b{font-size:4dvh}
+ .classic:not(.challenge-mode) #word{margin:0}
+}
+@media(max-height:510px){
+ body.classic:not(.challenge-mode) #numberArea{font-size:8dvh}
+ body.classic:not(.challenge-mode) #word{margin:0}
+ .classic:not(.challenge-mode) #board .dots{width:min(98%,36dvh);gap:2%;margin:2px auto}
+ .classic:not(.challenge-mode) #board .dots>i{aspect-ratio:1.55;border-radius:12px}
+ .classic:not(.challenge-mode) #board article{padding-block:2px}
+}
+.challenge-mode .thousand-caption{display:none}
+.challenge-mode .place-card .dots>i{position:relative;min-height:0}
+.challenge-mode .unit-model{position:absolute;max-height:100%;overflow:hidden}
+@media(max-height:600px){
+ .challenge-mode #word{font-size:11px}
+ .challenge-mode #visual{gap:2px}
+}
+@media(min-width:701px) and (max-height:850px){#play:has(.word-problem) .word-card{padding:5px}}
 </style>
 <section id="lobby"><h1>✈︎ NUMBRI<span>LEND</span></h1><div id="tiles"></div></section>
 <dialog id="settings"><form id="preferences">
 <strong>ÕPETAJA SEADED</strong>
 <label>ÜLESANDEID<select name="lengthChoice"><option>3</option><option>4</option><option selected>5</option></select></label>
-<label>ARVUD KUNI<select name="cap"><option>10</option><option selected>20</option><option>50</option><option>100</option><option>1000</option></select></label>
+<label>ARVUD KUNI<select name="cap"><option>10</option><option selected>20</option><option>50</option><option>100</option><option>9999</option></select></label>
 <label>RASKUSASTE<select name="difficulty"><option value="1">LIHTNE</option><option value="2">KESKMINE</option><option value="3">RASKE</option></select></label>
 <label>TÄPPIDE NÄITAMISE AEG<select name="seconds"><option value="0.5">0,5 S</option><option value="1">1 S</option><option value="2">2 S</option><option value="4">4 S</option><option value="6">6 S</option><option value="8" selected>8 S</option></select></label>
 <label>SUURIM TÄPPIDE ARV<select name="dots"><option>5</option><option selected>10</option><option>20</option></select></label>
@@ -409,7 +448,7 @@ body:not(.disks) .place-card .dots{grid-template-columns:repeat(5,minmax(0,1fr))
 <button value="0.5" aria-label="AUTO · 0,5 S" title="AUTO · 0,5 S" aria-pressed="false">🚗</button>
 <button value="0.2" aria-label="LENNUK · 0,2 S" title="LENNUK · 0,2 S" aria-pressed="false">✈️</button>
 </div>
-<div class="row"><label for="rangeChoice">VAHEMIK</label><select id="rangeChoice" aria-label="ÕPPEVAHEMIK"><option value="auto">AUTO</option><option value="9">1–9</option><option value="99">1–99</option><option value="999">1–999</option><option value="1000">1–1 000</option></select></div>
+<div class="row"><label for="rangeChoice">VAHEMIK</label><select id="rangeChoice" aria-label="ÕPPEVAHEMIK"><option value="auto">AUTO</option><option value="9">1–9</option><option value="99">1–99</option><option value="999">1–999</option><option value="9999">1–9 999</option></select></div>
 <button id=reset aria-label="Alusta ühest">↺</button><button id=minus>−1</button><button id=go>▶︎ Alusta</button><button id=plus>+1</button>
 </footer>
 <dialog id="predictionRange" aria-labelledby="rangeTitle">
@@ -417,7 +456,7 @@ body:not(.disks) .place-card .dots{grid-template-columns:repeat(5,minmax(0,1fr))
   <form method="dialog">
     <button value="10">1–10</button><button value="20">1–20</button>
     <button value="50">1–50</button><button value="100">1–100</button>
-    <button value="1000">1–1 000</button><button value="">TAGASI</button>
+    <button value="9999">1–9 999</button><button value="">TAGASI</button>
   </form>
 </dialog>
 <dialog id="limits" aria-label="LIITMINE">
@@ -442,7 +481,7 @@ return (d===10?units[q]+'kümmend':d===100?(q===1?'':units[q])+'sada':(q===1?'':
 const fmt=n=>String(n).replace(/(\d)(?=\d{3}$)/,'$1 ')
 let n=1,running=false,last,credit,frame,timer,challengeOn=false,stepsDone=0,operation=null,offset=1,firstTryClassic=0,questionMistakeClassic=false
 const rangeChoice=document.getElementById("rangeChoice")
-const maximum=()=>challengeOn||rangeChoice.value==="auto"?1000:Number(rangeChoice.value)
+const maximum=()=>challengeOn||rangeChoice.value==="auto"?9999:Number(rangeChoice.value)
 rangeChoice.onchange=()=>manual(Math.min(n,maximum()))
 let steps=5
 const tempos=document.querySelectorAll("#speeds button")
@@ -1092,7 +1131,7 @@ const icons=["🔢","❓","➕","➖","🧩","⚖️","🤝","👀","🪜","📏
 const colors=["#d4f1e4","#dfeaff","#ffebbc","#ffdeda","#eae1ff"]
 const modes={
   4:["EDASI","TAGASI","KAHEKAUPA","VIIEKAUPA","KÜMNEKAUPA","KAKS LÜNKA"],
-  6:["KUNI 5","KUNI 10","KUNI 20","KUNI 100","KUNI 1000"],
+  6:["KUNI 5","KUNI 10","KUNI 20","KUNI 100","KUNI 9999"],
   8:["KASVAV","KAHANEV"],9:["ARVUD","JAOTISED","LIIDA","LAHUTA"],
   13:["EDASI","TAGASI","KAHEKORDISTA"]
 }
@@ -1107,7 +1146,7 @@ function configure(saved){
   document.body.classList.toggle("noHints",!help)
   if(saved){
     rangeChoice.querySelector("[data-custom]")?.remove()
-    if(cap!==1000){
+    if(cap!==9999){
       const choice=new Option("1–"+cap,String(cap))
       choice.dataset.custom=""
       rangeChoice.add(choice)
@@ -1121,6 +1160,7 @@ function loadPrefs(){
   let saved
   try{saved=JSON.parse(localStorage.getItem(key))}catch{}
   if(saved){
+    if(Number(saved.cap)===1000)saved.cap="9999"
     for(const select of form.querySelectorAll("select"))
       if([...select.options].some(o=>o.value===saved[select.name]))select.value=saved[select.name]
     form.elements.help.checked=saved.help!==false
@@ -1211,7 +1251,7 @@ names.forEach((name,i)=>{
     variant.hidden=!options.length
     options.forEach(label=>variant.add(new Option(label)))
     if(options.length)variant.selectedIndex=({4:[0,2,5],6:[1,2,3],8:[0,0,1],9:[0,1,2],13:[0,1,2]})[i][level-1]
-    if(i===6)variant.selectedIndex=cap===10?1:cap>=100?3:2
+    if(i===6)variant.selectedIndex=cap===10?1:cap===9999?4:cap>=100?3:2
     restart()
     switchGame.focus()
   })
@@ -1348,7 +1388,7 @@ function question(){
     case 4:case 13:sequence(mode);break
     case 12:wordProblem();break
     case 5:compare();break
-    case 6:pair([5,10,20,100,1000][mode]);break
+    case 6:pair([5,10,20,100,9999][mode]);break
     case 7:flash();break
     case 8:order(mode);break
     case 9:numberLine(mode);break
@@ -1385,7 +1425,7 @@ function sequence(mode){
   next()
 }
 function compare(){
-  const max=Math.min(cap,[10,100,1000][level-1])
+  const max=Math.min(cap,[10,100,9999][level-1])
   const a=target(max),b=rand(4)===1?a:rand(max)
   const sign=a===b?"=":a<b?"<":">"
   title.textContent="VALI ÕIGE MÄRK: <, = VÕI >."
@@ -1501,7 +1541,7 @@ function build(){
     const caption=document.createElement("small")
     caption.textContent=placeLabels[i]
     const input=document.createElement("input")
-    input.type="number";input.inputMode="numeric";input.min="0";input.max=i===0?"1":"9";input.value="0"
+    input.type="number";input.inputMode="numeric";input.min="0";input.max="9";input.value="0"
     input.setAttribute("aria-label",places[i]+" JÄRGU NUMBER")
     input.addEventListener("input",()=>{input.value=input.value.slice(-1);report(false,"")})
     group.append(caption,input);task.append(group);inputs.push(input)
@@ -1540,8 +1580,8 @@ function wordProblem(){
     {max:50,text:(s,a,g)=>"VAAGNAL OLI "+count(s,"PIPARKOOK","PIPARKOOKI")+". PAGAR TÕSTIS VAAGNALE JUURDE "+object(a,"PIPARKOOGI","PIPARKOOKI")+". SEEJÄREL TÕSTIS TA VAAGNALT KARPI "+object(g,"PIPARKOOGI","PIPARKOOKI")+". MITU PIPARKOOKI JÄI VAAGNALE?",prefix:"VAAGNALE JÄI ",one:"PIPARKOOK",many:"PIPARKOOKI"},
     {max:50,text:(s,a,g)=>"PARKLAS OLI "+count(s,"AUTO","AUTOT")+". PARKLASSE SÕITIS VEEL "+count(a,"AUTO","AUTOT")+". SIIS SÕITIS SEALT ÄRA "+count(g,"AUTO","AUTOT")+". MITU AUTOT JÄI PARKLASSE?",prefix:"PARKLASSE JÄI ",one:"AUTO",many:"AUTOT"},
     {max:50,text:(s,a,g)=>"PÕRANDAL OLI "+count(s,"KLOTS","KLOTSI")+". MIA PANI PÕRANDALE VEEL "+object(a,"KLOTSI","KLOTSI")+". SIIS TÕSTIS TA PÕRANDALT KASTI "+object(g,"KLOTSI","KLOTSI")+". MITU KLOTSI JÄI PÕRANDALE?",prefix:"PÕRANDALE JÄI ",one:"KLOTS",many:"KLOTSI"},
-    {max:1000,text:(s,a,g)=>"RAAMATUKOGU LAOS OLI "+count(s,"RAAMAT","RAAMATUT")+". LATTU TOODI VEEL "+count(a,"RAAMAT","RAAMATUT")+". SIIS VIIDI LAOST KOOLI "+count(g,"RAAMAT","RAAMATUT")+". MITU RAAMATUT JÄI RAAMATUKOGU LATTU?",prefix:"RAAMATUKOGU LATTU JÄI ",one:"RAAMAT",many:"RAAMATUT"},
-    {max:1000,text:(s,a,g)=>"KOOLI LAOS OLI "+count(s,"PLIIATS","PLIIATSIT")+". LATTU TOODI VEEL "+count(a,"PLIIATS","PLIIATSIT")+". SIIS VIIDI LAOST KLASSI "+count(g,"PLIIATS","PLIIATSIT")+". MITU PLIIATSIT JÄI KOOLI LATTU?",prefix:"KOOLI LATTU JÄI ",one:"PLIIATS",many:"PLIIATSIT"},
+    {max:9999,text:(s,a,g)=>"RAAMATUKOGU LAOS OLI "+count(s,"RAAMAT","RAAMATUT")+". LATTU TOODI VEEL "+count(a,"RAAMAT","RAAMATUT")+". SIIS VIIDI LAOST KOOLI "+count(g,"RAAMAT","RAAMATUT")+". MITU RAAMATUT JÄI RAAMATUKOGU LATTU?",prefix:"RAAMATUKOGU LATTU JÄI ",one:"RAAMAT",many:"RAAMATUT"},
+    {max:9999,text:(s,a,g)=>"KOOLI LAOS OLI "+count(s,"PLIIATS","PLIIATSIT")+". LATTU TOODI VEEL "+count(a,"PLIIATS","PLIIATSIT")+". SIIS VIIDI LAOST KLASSI "+count(g,"PLIIATS","PLIIATSIT")+". MITU PLIIATSIT JÄI KOOLI LATTU?",prefix:"KOOLI LATTU JÄI ",one:"PLIIATS",many:"PLIIATSIT"},
     {max:100,text:(s,a,g)=>"ÕUNAKASTIS OLI "+count(s,"ÕUN","ÕUNA")+". EMA PANI KASTI VEEL "+object(a,"ÕUNA","ÕUNA")+". IDA VÕTTIS KASTIST "+object(g,"ÕUNA","ÕUNA")+". MITU ÕUNA JÄI KASTI?",prefix:"KASTI JÄI ",one:"ÕUN",many:"ÕUNA"}
   ]
   const scenario=stories[wordStoryIndex++%stories.length]

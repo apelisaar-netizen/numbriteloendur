@@ -2,7 +2,7 @@
 
 **[Ava Numbrilend veebis](https://apelisaar-netizen.github.io/numbriteloendur/)**
 
-Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–1000 piires**. Sama arv on ekraanil numbri, sõna ja kohaväärtuse mudelina. Ühelised on üksikud täpid, kümnelised on kümnest helmest koosnevad pulgad, sajalised on sajast täpist koosnevad plaadid ja tuhandelised on kümne sajaplaadi virnad. Iga kaart näitab ka vastava järgu arvutust, näiteks 6 × 10 = 60. Vaikimisi on valitud **AUTO**. Arvudel 1–9 näeb ainult ühelisi, alates 10 lisanduvad kümnelised, alates 100 sajalised ja arvu 1000 juures tuhandelised. Kaartide arv muutub ka tagasi loendades ja arvu kirjutades. Õpetaja saab valida arvupiiri 10, 20, 50, 100 või 1000. Ekraanile jäävad valitud vahemiku jaoks vajalikud järgukaardid. Kui uus piir on kuvatud arvust väiksem, liigub loendur uue piirini.
+Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–9999 piires**. Sama arv on ekraanil numbri, sõna ja kohaväärtuse mudelina. Loenduri ja järgutabeli igal täidetud mullil on oma väärtus. Rohelisel on 1, sinisel 10, punasel 100 ja lillal 1000. Tühjad kohad jäävad märgistuseta. Iga kaart näitab ka vastava järgu arvutust, näiteks 6 × 10 = 60. Vaikimisi on valitud **AUTO**. Arvudel 1–9 näeb ainult ühelisi, alates 10 lisanduvad kümnelised, alates 100 sajalised ja arvu 1000 juures tuhandelised. Kaartide arv muutub ka tagasi loendades ja arvu kirjutades. Õpetaja saab valida arvupiiri 10, 20, 50, 100 või 9999. Ekraanile jäävad valitud vahemiku jaoks vajalikud järgukaardid. Kui uus piir on kuvatud arvust väiksem, liigub loendur uue piirini.
 
 Puuduta loenduril suurt arvu ja kirjuta uus arv. Automaatne loendamine peatub. Kinnita sisestus klahviga Enter või puuduta mujale. Esc taastab algse arvu.
 
@@ -24,7 +24,7 @@ Avalehel on 14 mängu. Puuduta mängukaarti, et alustada. Vajuta päises mängu 
 
 Vali **ÕPETAJA SEADED**. Määra 3, 4 või 5 ülesannet, soovitud arvupiir ja raskusaste. Vali, kas laps saab kasutada vihjeid. Mängus **MITU TÄPPI NÄGID?** saab eraldi määrata suurima täppide arvu (5, 10 või 20) ning kuvamisaja (0,5–8 sekundit). Vajuta **SALVESTA**. Seaded jäävad samasse brauserisse, kui see lubab kohalikku salvestamist. Laste nimesid ja tulemusi ei salvestata.
 
-Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinnita sobiv vahemik. Liitmine, lahutamine ja arvukiir ulatuvad kuni sajani. Mängus **KUULA JA LEIA** kasutatakse alati arve 1–100, sõltumata õpetaja üldisest arvupiirist. Võrdlemise suurim arv sõltub raskusastmest: 10, 100 või 1000. Raskusaste muudab näiteks järjestatavate arvude hulka ning pakutavat mänguviisi. Liitmistehte sihtsumma ja arvujada loendussamm valitakse mängus eraldi. Viie- ja kümnekaupa loendamine vajab vähemalt 20 või 40 piires arvurida.
+Arvupiir on lähtevalik. Varem salvestatud piir 1000 asendub automaatselt piiriga 9999. Neljakohalisi arve saab harjutada ka arvujadades, järjestamisel, arvu ehitamisel ning raamatu- ja pliiatsilao tekstülesannetes. Loenduris ja tehetes saab seda muuta. Ennustamises kinnita sobiv vahemik. Liitmine, lahutamine ja arvukiir ulatuvad kuni sajani. Mängus **KUULA JA LEIA** kasutatakse alati arve 1–100, sõltumata õpetaja üldisest arvupiirist. Võrdlemise suurim arv sõltub raskusastmest: 10, 100 või 9999. Raskusaste muudab näiteks järjestatavate arvude hulka ning pakutavat mänguviisi. Liitmistehte sihtsumma ja arvujada loendussamm valitakse mängus eraldi. Viie- ja kümnekaupa loendamine vajab vähemalt 20 või 40 piires arvurida.
 
 ## Kümme uut mängu
 
@@ -32,7 +32,7 @@ Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinn
 | --- | --- |
 | ARVUJADA LÜNK | Leia arvujadast puuduv arv. Vali edasi- või tagasiloendamine, samm 2, 5 või 10 või kaks lünka. See ülesanne harjutab arvujada jätkamist. |
 | VÕRDLE ARVE | Võrdle arve. Vali õige märk: <, = või >. Õige märk ilmub ruutu. Väikeste arvude võrdlemisel saad abiks võtta täpid. |
-| PUUDUV ARV LIITMISTEHTES | Täida liitmistehe. Kord puudub üks liidetav, kord summa. Vali sihtsumma 5, 10, 20, 100 või 1000. |
+| PUUDUV ARV LIITMISTEHTES | Täida liitmistehe. Kord puudub üks liidetav, kord summa. Vali sihtsumma 5, 10, 20, 100 või 9999. |
 | MITU TÄPPI NÄGID? | Vaata täppe valitud aja jooksul. Jäta täppide arv meelde ja vali pärast nende kadumist vastus. Õpetaja saab valida 0,5–8 sekundit. Kui vihjed on lubatud, saab täppe uuesti vaadata. |
 | JÄRJESTA | Puuduta arve kasvavas või kahanevas järjekorras. |
 | ARVUKIIR | Leia õige koht arvudega või osaliselt peidetud jaotistega arvukiirel. Tehte korral alusta raamiga arvust. |
@@ -56,7 +56,7 @@ Näiteks räägib lugu mandariinidest. Laps kirjutab esimese tehte tulemuse, kas
 
 ## Ennustamine, liitmine ja lahutamine
 
-- Vajuta **ENNUSTAMINE** ja vali vahemik 1–10, 1–20, 1–50, 1–100 või 1–1000. Leia igale näidatud arvule järgnev arv. Mäng valib juhuslikult 3–5 erinevat arvu. Kaks järjestikust ülesannet ei alga naaberarvudega. Vähemalt ühes ülesandes tuleb jõuda järgmise täiskümneni. Vale vastuse korral saad sama ülesannet uuesti proovida.
+- Vajuta **ENNUSTAMINE** ja vali vahemik 1–10, 1–20, 1–50, 1–100 või 1–9999. Leia igale näidatud arvule järgnev arv. Mäng valib juhuslikult 3–5 erinevat arvu. Kaks järjestikust ülesannet ei alga naaberarvudega. Vähemalt ühes ülesandes tuleb jõuda järgmise täiskümneni. Vale vastuse korral saad sama ülesannet uuesti proovida.
 - Vali avalehel **LIITMINE**. Määra suurim summa liuguriga (2–100) või kiirvalikuga (5, 10, 20, 50 või 100). Vajuta **ALUSTA**. Vaikimisi on piir 10. Uue piiri valimiseks vajuta **LÕPETA** ja vali päises mängu nime alt **LIITMINE**. Näiteks kui näed **4 + 3 = ?**, näed nelja rohelist ja kolme sinist täppi. Õige vastuse korral ühinevad need seitsmeks täpiks.
 
 - Vali **LAHUTAMINE**, määra suurim arv (2–100) ja vajuta **ALUSTA**. Tehtes **7 − 3** on seitsmest täpist kolm maha tõmmatud. Loe kokku rohelised täpid. Kui kõik täpid on maha tõmmatud, on vastus **0**.
