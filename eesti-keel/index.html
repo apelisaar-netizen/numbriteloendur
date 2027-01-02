@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="et">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutilend · Eesti keel</title>
+<link rel="stylesheet" href="stiil.css">
+<main>
+<header>
+<button id="home" aria-label="Keelemängude avaleht">
+<svg width="40" height="38" viewBox="0 0 42 38" aria-hidden="true"><path fill="#087558" d="M1 14 41 1 24 37 17 22Z"/><path fill="#54bc9b" d="M17 22 41 1 14 29 11 35Z"/></svg>
+<span>Nuti<b>lend</b></span></button>
+<a href="../index.html">🔢 Numbrilend</a>
+<button id="prefs"><span aria-hidden="true">⚙</span> Õpetaja seaded</button>
+</header>
+<section id="menu">
+<div class="intro">
+<svg aria-hidden="true" viewBox="0 0 360 112"><path d="M2 91Q144 117 168 48C188 -25 78 30 157 74Q220 104 314 27" fill="none" stroke="#88b8af" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 10"/><path fill="#ffbe47" d="M277 22 349 5 314 63 306 36Z"/><path fill="#e48137" d="M306 36 349 5 299 55Z"/></svg>
+<h1>Eesti keel</h1>
+<p>Vali mäng ja alusta!</p></div>
+<nav id="filters" aria-label="Mängude rühmad"></nav>
+<div id="games"></div>
+</section>
+<section id="play" hidden>
+<div class="bar"><button id="leave">‹ Mängud</button><h2 id="name"></h2><span id="progress"></span></div>
+<article>
+<h2 id="prompt" tabindex="-1"></h2>
+<div id="scene"></div>
+<div id="answers"></div>
+<div id="feedback" aria-live="polite"></div>
+<div id="actions"><button id="undo" hidden>↶ Võta tagasi</button><button id="example">Näide</button><button id="speak" hidden>🔊 Kuula</button><button id="hint">Vihje</button><button id="next" class="primary" hidden>Edasi</button></div>
+</article>
+</section>
+<dialog id="demo" aria-labelledby="sampleTitle"><h2 id="sampleTitle">Näide</h2><p id="sample"></p><form method="dialog"><button class="primary">Proovin ise</button></form></dialog>
+<dialog id="settings">
+<form id="options">
+<h2>Õpetaja seaded</h2>
+<label>Ülesandeid<select name="amount"><option>3</option><option selected>5</option><option>10</option><option>15</option></select></label>
+<label>Raskusaste<select name="level"><option value="1">Lihtne</option><option value="2" selected>Keskmine</option><option value="3">Keeruline</option></select></label>
+<label>Kirjaviis<select name="font"><option value="upper">Suurtähed</option><option value="normal">Tavakiri</option><option value="small">Väiketähed ruudustikus</option></select></label>
+<label>Vastamine<select name="type"><option value="pick">Valikvastused</option><option value="write">Kirjutamine</option></select></label>
+<label>Sõnamängude teema<select name="theme"><option>Kõik</option></select></label>
+<label>Lugemisteksti pikkus<select name="length"><option value="1">Üks lause</option><option value="2">Kaks lauset</option><option value="3" selected>Kolm lauset</option></select></label>
+<label>Õige vastuse kuvamise aeg<select name="delay"><option value="0">Käsitsi</option><option value="3">3 s</option><option value="5">5 s</option><option value="10">10 s</option><option value="15">15 s</option><option value="30">30 s</option></select></label>
+<label>Luba vihjeid<input type="checkbox" name="tips" checked></label>
+<label>Luba ettelugemist<input type="checkbox" name="voice" checked></label>
+<p id="voiceInfo"></p>
+<p>Teema kehtib piltidega sõnamängudes. Kirjutada saab mängudes „Puuduv täht“, „Tähesalat“, „Silbipusle“ ja „Liitsõnad“.</p>
+<div><button type="button" id="cancel">Tagasi</button> <button class="primary">Salvesta</button></div>
+</form>
+</dialog>
+</main>
+<script src="andmed/sonad.js"></script>
+<script src="andmed/lood.js"></script>
+<script src="mangud.js"></script>
+</html>
