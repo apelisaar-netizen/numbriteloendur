@@ -87,7 +87,15 @@ games.forEach(([icon,name],i)=>{
 })
 filter(0)
 $("example").onclick=()=>{
-  const [task,answer]=examples[game]
+  let [task,answer]=prefs.level!=="1"&&harderExamples[game]||examples[game]
+  if(game===7&&prefs.level==="3"){
+    task="Kes? Mida ei tee? Millal? Kus?"
+    answer="Laps ei mängi hommikul õues."
+  }
+  if(game===6&&prefs.type==="write"){
+    task="Kirjuta liitsõna. Kott, kuhu paned pliiatsid."
+    answer="pliiatsikott"
+  }
   $("sample").textContent=task
   node($("sample"),"strong",answer)
   $("demo").showModal()
@@ -181,11 +189,11 @@ function typeAnswer(solution,explanation=solution){
     else{fail("Kontrolli tähti.");input.select()}
   }
 }
-function puzzle(parts,complete,separator=""){
+function puzzle(parts,complete,extras=[]){
   const tray=node(scene,"div","","tray")
   tray.setAttribute("aria-label","Sinu vastus")
-  const mixed=shuffle(parts)
-  if(mixed.join("|")===parts.join("|"))mixed.reverse()
+  const mixed=shuffle([...parts,...extras])
+  if(mixed.slice(0,parts.length).every((v,i)=>v===parts[i]))mixed.reverse()
   let placed=[]
   $("undo").hidden=false
   $("undo").onclick=()=>remove(placed.length-1)
@@ -198,23 +206,23 @@ function puzzle(parts,complete,separator=""){
   function render(){
     $("undo").disabled=!placed.length
     tray.replaceChildren()
-    const value=placed.map(b=>b.textContent).join(separator)
-    if(!placed.length)tray.textContent=game===4?"Vali esimene täht.":game===5?"Vali esimene silp.":game===7?"Vali esimene sõna.":"Vali esimene lause."
+    if(!placed.length)tray.textContent=game===4?"Vali esimene täht.":game===5?"Vali esimene silp.":game===6?"Vali liitsõna esimene osa.":game===7?"Vali esimene sõna.":"Vali esimene lause."
     placed.forEach((b,i)=>{
       const part=button(tray,b.textContent,()=>remove(i))
       part.setAttribute("aria-label","Võta tagasi: "+b.textContent)
     })
     message("")
     if(placed.length===parts.length){
-      if(value===parts.join(separator))done(complete)
+      if(placed.every((b,i)=>b.textContent===parts[i]))done(complete)
       else{
-        fail("Vaheta järjekorda. Valitud osa saad vajutades tagasi võtta.")
+        fail("Kontrolli oma valikut. Tagasivõtmiseks vajuta valitud osale.")
         tray.firstElementChild.focus()
       }
     }
   }
   for(const part of mixed){
     const b=button(answers,part,()=>{
+      if(placed.length===parts.length)return message("Võta kõigepealt üks osa tagasi.")
       b.disabled=true
       placed.push(b)
       render()
@@ -247,12 +255,20 @@ function pictureGame(){
   }else{
     ask(prefs.type==="write"?"Pane sõna kokku ja kirjuta see.":game===4?"Pane tähtedest kokku sõna.":"Pane silpidest kokku sõna.",clue,"Sõna algab nii: "+(game===4?word[0]:parts[0])+"…")
     const units=game===4?[...word]:parts
+    const fillers=game===4?[..."aeiouõäöübdfghjklmnprstv"]:words.flatMap(w=>w.parts)
+    const extraCount=prefs.level==="1"?0:+prefs.level-(game===4?1:0)
+    const extras=shuffle([...new Set(fillers)].filter(x=>!units.includes(x))).slice(0,extraCount)
+    if(extras.length){
+      const detail="Kasuta "+units.length+(game===4?" tähte.":" silpi.")+" Kõiki pole vaja."
+      node(scene,"p",detail)
+      spoken+=" "+detail
+    }
     if(prefs.type==="write"){
-      const mixed=shuffle(units)
+      const mixed=shuffle([...units,...extras])
       if(mixed.join("")===word)mixed.reverse()
       cue(mixed.join(" · "))
       typeAnswer(word)
-    }else puzzle(units,word)
+    }else puzzle(units,word,extras)
   }
 }
 function wordSearch(word){
@@ -295,9 +311,14 @@ function wordSearch(word){
 }
 function follow(){
   const shapes=[["●","ringi","ring"],["▲","kolmnurka","kolmnurk"],["■","ruutu","ruut"],["★","tähte","täht"]]
-  const order=pick([[0,1,2],[0,2,3],[1,3,2],[2,3,0],[3,1,0],[1,0,3],[2,1,3],[3,2,1]]).slice(0,+prefs.level)
+  const order=pick([[0,1,2],[0,2,3],[1,3,2],[2,3,0],[3,1,0],[1,0,3],[2,1,3],[3,2,1]]).slice(0,prefs.level==="1"?1:3)
   const prompt=["Puuduta ","Siis puuduta ","Lõpuks puuduta "]
-  ask(order.map((v,i)=>prompt[i]+shapes[v][1]+".").join(" "),"","Loe üks lause korraga.")
+  let text=order.map((v,i)=>prompt[i]+shapes[v][1]+".").join(" ")
+  if(prefs.level==="3"){
+    const [a,b,c]=order.map(v=>shapes[v][1])
+    text="Enne kui puudutad "+b+", puuduta "+a+". Viimasena puuduta "+c+"."
+  }
+  ask(text,"","Mõtle, mida tuleb teha kõigepealt.")
   answers.className="shapes"
   let index=0
   for(const v of shuffle([0,1,2,3])){
@@ -332,7 +353,21 @@ function question(){
     const [word,answer,...others]=pick(game?similar:opposites)
     ask(game?"Leia sarnase tähendusega sõna.":"Leia vastandsõna.",word,"Vastus algab tähega "+answer[0].toUpperCase()+".")
     cue(word)
-    choose([answer,...others.slice(0,count-1)],answer,word+(game?" ≈ ":" ↔ ")+answer)
+    const pair=word+(game?" ≈ ":" ↔ ")+answer
+    if(prefs.level==="1")choose([answer,others[0]],answer,pair)
+    else for(const value of shuffle([answer,...others])){
+      button(answers,value,()=>{
+        if(value!==answer)return fail()
+        const [q,a,...rest]=usage[answer]
+        answers.replaceChildren()
+        scene.replaceChildren()
+        cue(pair)
+        ask(q,"","Loe kõik vastused läbi ja mõtle sõna „"+answer+"“ tähendusele.")
+        message("✓ Leidsid sõnapaari.")
+        choose([a,...rest],a,pair)
+        $("prompt").focus()
+      })
+    }
   }else if(game===2){
     const [group,...items]=pick(groups)
     const odd=items.pop()
@@ -343,10 +378,14 @@ function question(){
     const [first,second,clue]=pick(compounds)
     ask("Moodusta liitsõna.",clue,"Teine osa algab tähega "+second[0].toUpperCase()+".")
     node(scene,"p",clue)
-    cue(first+" + ?")
+    if(prefs.level==="1")cue(first+" + ?")
     if(prefs.type==="write"){
       node(scene,"p","Kirjuta terve liitsõna.")
       typeAnswer(first+second)
+    }else if(prefs.level!=="1"){
+      ask("Vali kaks osa ja moodusta liitsõna.",clue,"Esimene osa algab tähega "+first[0].toUpperCase()+".")
+      const extras=shuffle(compounds.filter(row=>row[0]!==first)).slice(0,+prefs.level-1).flatMap(row=>row.slice(0,2))
+      puzzle([first,second],first+second,extras)
     }else{
       const options=shuffle(compounds.map(row=>row[1]).filter(x=>x!==second))
       choose([second,...options.slice(0,count)],second,first+second)
@@ -356,29 +395,68 @@ function question(){
     const row=sentences[i],sentence=row.join(" ")+"."
     if(game===7){
       ask("Koosta lause. Kes? Mida teeb? Kus?","","Alusta sõnaga „"+row[0]+"“.")
-      puzzle(row,sentence," ")
+      if(prefs.level==="1")puzzle(row,sentence)
+      else{
+        const time=shuffle(["hommikul","päeval","õhtul"])[0]
+        const parts=[row[0],row[1],time,row[2]]
+        if(prefs.level==="3")parts.splice(1,1,"ei",row[1].replace(/(vad|b)$/,""))
+        ask(prefs.level==="3"?"Koosta eitav lause. Kes? Mida ei tee? Millal? Kus?":"Koosta lause. Kes? Mida teeb? Millal? Kus?","","Alusta sõnaga „"+row[0]+"“.")
+        puzzle(parts,parts.join(" ")+".")
+      }
     }else{
       const bad=[row[0],mistakes[i],row[2]]
       ask("Milline sõna on lauses vales vormis?",bad.join(" ")+".","Kontrolli, kas tegusõna sobib tegijate arvuga.")
       cue(bad.join(" ")+".")
       shuffle([0,1,2]).forEach(j=>button(answers,bad[j],()=>{
         if(j!==1)return fail("Leia sõna, mis näitab tegevust.")
+        function repaired(){
+          scene.replaceChildren()
+          cue(sentence)
+          done(mistakes[i]+" → "+row[1])
+        }
+        if(prefs.level==="1")return repaired()
         scene.replaceChildren()
-        cue(sentence)
-        done(mistakes[i]+" → "+row[1])
+        answers.replaceChildren()
+        const gap=row[0]+" □ "+row[2]+"."
+        cue(gap)
+        ask("Vali lausesse sobiv sõnavorm.",gap,"Kas tegutsejaid on üks või mitu?")
+        message("")
+        const stem=row[1].replace(/(vad|b)$/,"")
+        for(const v of shuffle([row[1],stem+"n",stem+"d",mistakes[i]].slice(0,+prefs.level+1))){
+          button(answers,v,()=>v===row[1]?repaired():fail("Loe lause valitud sõnaga uuesti läbi."))
+        }
+        answers.firstElementChild.focus()
       }))
     }
   }else if(game===9||game===10){
-    const [events,short,long]=pick(stories)
+    const storyIndex=pick(stories.map((_,i)=>i))
+    const [events,short,long]=stories[storyIndex]
     if(game===9){
       const story=events.slice(0,+prefs.length).join(" ")
-      const [q,a,...other]=prefs.length==="3"&&round%2?long:short
-      ask(q,story,q===short[0]?"Otsi vastust esimesest lausest.":"Loe uuesti kahte viimast lauset.")
+      const several=prefs.length==="3"&&prefs.level!=="1"
+      const questions=several?[short,connections[storyIndex]]:[prefs.length==="3"&&round%2?long:short]
+      if(several&&prefs.level==="3")questions.splice(1,0,long)
       node(scene,"p",story,"reading")
-      choose([a,...other.slice(0,count-1)],a,a)
+      const responses=[]
+      function readNext(){
+        const [q,a,...other]=questions[responses.length]
+        ask(q,story,q===short[0]?"Otsi vastust esimesest lausest.":"Mõtle, mis juhtus alguses ja mis pärast.")
+        answers.replaceChildren()
+        for(const value of shuffle([a,...other.slice(0,count-1)])){
+          button(answers,value,()=>{
+            if(value!==a)return fail("Loe lugu veel kord.")
+            responses.push(a)
+            if(responses.length===questions.length)return done(responses.join(" • "))
+            message("✓ Loe järgmist küsimust.")
+            readNext()
+            $("prompt").focus()
+          })
+        }
+      }
+      readNext()
     }else{
       ask("Mis juhtus kõigepealt? Vali laused järjekorras.","","Esimene sündmus: "+events[0])
-      puzzle(events,"Sündmused on õiges järjekorras."," ")
+      puzzle(events,"Sündmused on õiges järjekorras.")
     }
   }else if(game===11)follow()
   else{

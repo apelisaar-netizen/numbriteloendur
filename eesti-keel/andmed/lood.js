@@ -65,3 +65,28 @@ const examples = [
  ["Mul on neli jalga. Ma haugun. Kes ma olen?","Koer."],
  ["Leia sõna „kala“. Alusta vasakult ja vali tähed ükshaaval.","k → a → l → a"]
 ]
+
+// Loo kolmas küsimus eeldab mitme sündmuse seostamist.
+const connections = [
+ ["Kuidas jõudsid metsamarjad vanaemani?","Mari pakkus talle marjadest tehtud pirukat.","Mari viis talle korvitäie marju.","Vanaema korjas need ise."],
+ ["Mida tegi Jüri pärast seemne külvamist, enne kui taim tärkas?","Ta kastis mulda.","Ta istutas taime aeda.","Ta pani seemne taskusse."],
+ ["Kust leidis Kati selle, mille ta hiljem vennale kinkis?","Rannast","Metsast","Poest"],
+ ["Miks ei saanud Oskar pärast lõunat enam oma lumememmele mütsi pähe panna?","Lumememm oli ära sulanud.","Lund ei olnudki sadanud.","Oskar polnud veel lumememme teinud."],
+ ["Mida võis õuest Liisa aknal näha?","Kollast paberist tähte","Kollast paberist kuud","Valget puust tähte"],
+ ["Mis muutus tiigil pärast koera haukumist?","Kolm parti lendasid minema.","Kolm parti tulid ujuma.","Tõnu nägi parte esimest korda."],
+ ["Kuidas kasutas isa ema toodud jahu?","Ta tegi sellest taina ja küpsetas kukleid.","Ta viis jahu poodi tagasi.","Ta küpsetas sellest pannkooke."],
+ ["Miks viis Triin loetud raamatu raamatukokku tagasi?","Ta oli selle sealt laenanud.","Ta oli selle poest ostnud.","Ta oli raamatu ise kirjutanud."],
+ ["Mida tegi Peeter enne vihma algust?","Ta sõitis rattaga.","Ta ootas bussi.","Ta parandas ratast."],
+ ["Kus oli liblikas enne aeda tagasi lendamist?","Anu toas","Anu koolikotis","Anu käes"]
+]
+const harderExamples = {
+  0:["Leia sõna „suur“ vastandsõna. Mis on väiksem, kas hernes või õun?","suur ↔ väike\nHernes on väiksem."],
+  1:["Leia sõnale „tore“ sarnase tähendusega sõna. Kuidas kiidad mängu?","tore ≈ vahva\nSee on vahva mäng!"],
+  4:["Vali neli tähte. Üks täht jääb üle.\n🐟  a   k   u   a   l","k → a → l → a\nkala"],
+  5:["Vali kaks silpi. Kaks silpi jäävad üle.\n🐟  la   ku   ka   li","ka + la → kala"],
+  6:["Vali kaks osa. Kuhu paned pliiatsid?\npliiatsi • lume • kott • puu","pliiatsi + kott → pliiatsikott"],
+  7:["Kes? Mida teeb? Millal? Kus?","Laps mängib hommikul õues."],
+  8:["Leia viga ja vali õige sõnavorm.\nKoerad haugub.","haugub → hauguvad\nKoerad hauguvad."],
+  9:["Mia sõitis rongiga linna. Seal ostis ta raamatu. Kodus hakkas ta lugema.\nMillega Mia sõitis? Mida ta koju tõi?","Rongiga. Raamatu."],
+  11:["Enne kui puudutad tähte, puuduta ringi. Viimasena puuduta ruutu.","● → ★ → ■"]
+}
