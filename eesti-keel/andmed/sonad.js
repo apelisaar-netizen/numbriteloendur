@@ -50,7 +50,7 @@ const vocabulary = {
     ["rong","🚂","See sõidab rööbastel."],
     ["laev","🚢","See sõidab merel ja peatub sadamas."],
     ["len-nuk","✈️","See tõuseb lennurajalt õhku."],
-    ["jalg-ra-tas","🚲","Sellega sõites väntad pedaale. Sõna algab silbiga „jalg“."]
+    ["jalg-ra-tas","🚲","Sellel on kaks ratast. Sellega sõites väntad pedaale."]
   ]
 }
 // Sõna, õige vastus ja kaks tähenduselt sobimatut valikut.
@@ -95,3 +95,37 @@ const compounds = [
  ["metsa","tee","Seda mööda saad läbi metsa kõndida."],
  ["pildi","raam","See ümbritseb seinale riputatud pilti."]
 ]
+
+// Sõna tähendus olukorras. Õige vastus on esimene.
+const usage = {
+  külm:["Mis on tavaliselt külm?","Jääkuubik","Põlev küünal","Keev vesi"],
+  madal:["Milline takistus on kõige madalam?","Äärekivi","Kahe meetri kõrgune aed","Majasein"],
+  kerge:["Mis on neist kõige kergem?","Üks sulg","Telliskivi","Jalgratas"],
+  valge:["Millal on Eestis õues kõige valgem?","Suvel keskpäeval","Talvel südaööl","Talvel enne päikesetõusu"],
+  aeglane:["Kes liigub neist kõige aeglasemalt?","Roomav tigu","Jooksev hobune","Lendav pääsuke"],
+  lühike:["Kelle teekond kooli on kõige lühem?","Anu kõnnib kooli ühe minuti.","Mia kõnnib sama kiiresti kümme minutit.","Jüri kõnnib sama kiiresti pool tundi"],
+  kuiv:["Millise rätikuga saad end kõige paremini kuivatada?","Päikese käes kuivanud rätikuga","Äsja vette kastetud rätikuga","Läbimärja rätikuga"],
+  kitsas:["Milline tee on kõige kitsam?","Rada, kuhu mahub üks kõndija","Tee, kuhu mahub kaks autot kõrvuti","Tee, kuhu mahub kolm bussi kõrvuti"],
+  must:["Millal on käed kõige mustemad?","Pärast mudas mängimist","Pärast seebiga pesemist","Pärast puhta rätikuga kuivatamist"],
+  tühi:["Igas korvis olid ainult õunad. Kelle korv on nüüd tühi?","Mari võttis kõik õunad välja.","Jüri pani korvi pirni.","Kati jättis korvi ühe õuna."],
+  lähedal:["Kes on koolile kõige lähemal?","Anu seisab kooli ukse ees.","Jüri on koolist kilomeetri kaugusel.","Mari on koolist kümne kilomeetri kaugusel."],
+  pärast:["Mida teed pärast hammaste pesemist?","Loputan hambaharja.","Panen harjale hambapastat.","Võtan enne pesemist harja topsist."],
+  lahti:["Millise ukse kaudu saab kohe sisse astuda?","Uks on pärani.","Uks on lukus.","Uks on naeltega kinni löödud."],
+  all:["Raamat on laual. Kus on laud raamatu suhtes?","Raamatu all","Raamatu peal","Raamatu kõrval"],
+  arg:["Kes käitub kartlikult?","Jänes peidab end ehmunult.","Koer tormab julgelt edasi.","Kass magab rahulikult."],
+  lõbus:["Kellel on lõbus?","Lapsed naeravad nalja peale.","Lapsed nutavad kurbusest.","Lapsed magavad sügavalt."],
+  kaunis:["Millise sõnaga kiidad pildi ilu?","Imeilus","Kandiline","Väike"],
+  ruttu:["Kes tegutseb ruttu?","Mia kiirustab bussi peale.","Oskar jalutab aeglaselt.","Kati seisab paigal."],
+  väike:["Mis on kõige väiksem?","Liivatera","Õun","Arbuus"],
+  jalutama:["Kes läks jalutama?","Mia kõnnib rahulikult pargis.","Jüri ujub basseinis.","Anu sõidab rattaga."],
+  rääkima:["Kes räägib?","Isa jutustab loo.","Ema kuulab vaikides.","Laps loeb mõttes."],
+  hiiglaslik:["Mis on sipelga kõrval hiiglaslik?","Elevant","Liivatera","Mooniseeme"],
+  hõrk:["Mida kiidame sõnaga „hõrk“?","Koogi maitset","Laua kõrgust","Taldriku kuju"],
+  taibukas:["Kes näitas üles nutikust?","Anu leidis keerulisele ülesandele lahenduse.","Kati pani mütsi pähe.","Mari istus pingile."],
+  hüüdma:["Kuidas annad endast eemal olevale sõbrale häälega märku?","Hüüan tema nime.","Sosistan vaikselt.","Lehvitan talle."],
+  kartus:["Kes tunneb hirmu?","Laps kardab äikest.","Laps rõõmustab kingi üle.","Laps ootab põnevusega pidu."],
+  tasa:["Kuidas räägid, et magaja ei ärkaks?","Sosistan.","Hüüan üle toa.","Räägin valju häälega."],
+  mudilane:["Kes on mudilane?","Kolmeaastane laps","Keskkooliõpilane","Vanaisa"],
+  eluase:["Mis võib olla pere eluase?","Korter","Koolikott","Jalgratas"],
+  õnnetu:["Kes tunneb kurbust?","Mia igatseb oma kadunud koera.","Anu naerab nalja peale.","Jüri rõõmustab võidu üle."]
+}

@@ -30,6 +30,90 @@ class Numbrilend(unittest.TestCase):
         self.find("#switchGame").click()
         self.find("#choices button").nth(index).click()
 
+    def test_keelelink(self):
+        self.find("#back").click()
+        self.page.set_viewport_size({"width": 320, "height": 568})
+        link = self.page.get_by_role("link", name="EESTI KEELE MÄNGUD")
+        expect(link).to_be_in_viewport(ratio=1)
+        self.assertTrue((Path(__file__).resolve().parents[1] / link.get_attribute("href")).is_file())
+
+    def test_naited(self):
+        self.page.set_viewport_size({"width": 320, "height": 568})
+        for i in range(14):
+            if i:
+                self.switch_game(i)
+            if i == 1:
+                self.find('#predictionRange [value="10"]').click()
+            if i in (2, 3):
+                self.find("#limits button[type=submit]").click()
+            expect(self.find("#sample")).to_be_in_viewport(ratio=1)
+            self.find("#sample").click()
+            expect(self.find("#lesson")).to_be_visible()
+            self.find("#nextStep").click()
+            expect(self.find("#lessonMath")).not_to_be_empty()
+            self.find("#prevStep").click()
+            self.find("#tryIt").click()
+            expect(self.find("#lesson")).not_to_be_visible()
+
+    def test_ule_kumne(self):
+        for i in (2, 3):
+            self.switch_game(i)
+            self.find("#limit").fill("13")
+            self.find("#crossTen").check()
+            self.page.evaluate("Math.random=()=>0.99")
+            self.find("#limits button[type=submit]").click()
+            self.find("#sample").click()
+            expect(self.find("#lessonMath")).to_have_text("8 + 5 = ?" if i == 2 else "13 − 5 = ?")
+            self.find("#tryIt").click()
+            for attempt in range(3):
+                self.find("#guess").fill("0")
+                self.find("#checkAnswer").click()
+                expect(self.find("#sample")).to_have_text("NÄIDE" if attempt < 2 else "LAHENDUS")
+            self.find("#sample").click()
+            for _ in range(2):
+                self.find("#nextStep").click()
+            expect(self.find("#lessonMath")).to_have_text("4 + 6 = 10" if i == 2 else "13 − 3 = 10")
+            expect(self.find("#lessonDots .moving")).to_have_count(6 if i == 2 else 3)
+            self.find("#nextStep").click()
+            expect(self.find("#lessonMath")).to_have_text("10 + 3 = 13" if i == 2 else "10 − 6 = 4")
+            self.find("#tryIt").click()
+
+    def test_opetaja_piir(self):
+        self.find("#back").click()
+        self.find("#game14").click()
+        self.find('[name=cap]').select_option("10")
+        self.find("#preferences .primary").click()
+        self.find("#game4").click()
+        expect(self.find('#variant option').nth(3)).to_be_disabled()
+        self.switch_game(6)
+        expect(self.find('#variant option[value="KUNI 20"]')).to_be_disabled()
+        self.find("#variant").select_option("SUMMA ON 10")
+        for _ in range(2):
+            expect(self.find("#sample")).to_be_enabled()
+            text = self.find("#task").text_content()
+            self.assertTrue(text.endswith("= 10"))
+            known = int(re.search(r"\d+", text).group())
+            self.find("#answers").get_by_text(str(10-known), exact=True).click()
+        self.page.evaluate("Math.random=()=>0.99999")
+        self.switch_game(11)
+        self.assertEqual(sorted(map(int,self.find("#answers button").all_text_contents())), [7,8,9,10])
+        self.switch_game(2)
+        expect(self.find("#limit")).to_have_attribute("max","10")
+        expect(self.find("#crossTen")).to_be_disabled()
+
+    def test_sajaliste_vihje(self):
+        self.find("#back").click()
+        self.find("#game14").click()
+        self.find('[name=cap]').select_option("100")
+        self.find('[name=difficulty]').select_option("2")
+        self.find("#preferences .primary").click()
+        self.page.evaluate("() => {let values=[.999,.9,.985]; Math.random=()=>values.shift()??.5}")
+        self.find("#game5").click()
+        expect(self.find("#task")).to_have_text("100□99")
+        for _ in range(2):
+            self.find("#answers button").first.click()
+        expect(self.find("#result")).to_contain_text("SAJALISI: 1 JA 0")
+
     def test_pais(self):
         icons = self.find("#tiles b").all_text_contents()[:14]
         self.assertEqual(self.find("#choices button").evaluate_all("items => items.map(b => b.dataset.icon)"), icons)
