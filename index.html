@@ -171,7 +171,11 @@ body.finished #stage{grid-template-columns:1fr;justify-items:center}
 @media(max-height:350px){body:not(.challenge-mode){--gap:3px}}
 body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!important}
 #lobby,#play{width:100%;margin:auto}
-#lobby h1{font-size:clamp(20px,4.6dvh,42px);letter-spacing:.08em;margin:0 0 2dvh}
+.subjects{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:1dvh}
+.subjects a{display:grid;place-items:center;min-height:44px;background:#e8e2ff;color:#403478;border-radius:16px;padding:0 16px;font-size:clamp(12px,1.6vw,17px);text-decoration:none}
+.subjects a:hover,.subjects a:focus-visible{text-decoration:underline}
+@media(max-width:500px){.subjects a{width:125px;padding:0 4px}#lobby .subjects h1{font-size:5vw}}
+#lobby h1{font-size:clamp(20px,4.6dvh,42px);letter-spacing:.08em;margin:0}
 #lobby h1 span{color:var(--green)}
 #tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:min(1.6vw,1.8dvh)}
 #tiles button{display:grid;place-content:center;gap:1dvh;height:min(23dvh,180px);border-radius:22px;font-size:clamp(12px,1.32vw,17px);padding:3px;background:var(--tile);box-shadow:inset 0 -4px #20345410}
@@ -179,11 +183,11 @@ body:not(.classic) > :is(header,#stage,footer),body.noHints #clue{display:none!i
 #tiles button:hover{filter:brightness(.96)}
 @media(max-width:800px) and (orientation:portrait){
  #tiles{grid-template-columns:repeat(3,1fr)}
- #tiles button{height:16.5dvh;font-size:clamp(10px,2.7vw,15px);border-radius:16px}
+ #tiles button{height:min(16.5dvh,calc(18dvh - 10px));font-size:clamp(10px,2.7vw,15px);border-radius:16px}
  #tiles b{font-size:min(9vw,6dvh)}
 }
 @media(max-height:500px){
- #tiles button{font-size:clamp(10px,1.8vw,14px);height:25dvh;border-radius:12px}
+ #tiles button{font-size:clamp(10px,1.8vw,14px);height:min(25dvh,calc(29dvh - 17px));border-radius:12px}
 }
 #settings label{display:flex;align-items:center;justify-content:space-between;margin:9px 0;font-size:14px}
 #settings input{width:24px;height:24px;margin:5px}
@@ -390,8 +394,33 @@ body:not(.disks) .place-card .dots{grid-template-columns:repeat(5,minmax(0,1fr))
  .challenge-mode #visual{gap:2px}
 }
 @media(min-width:701px) and (max-height:850px){#play:has(.word-problem) .word-card{padding:5px}}
+#sample{background:#e8e2ff;color:var(--ink);padding:0 12px;font-size:15px;margin-left:auto}
+#variant:not([hidden])+#sample{margin-left:0}
+#lesson{width:min(96vw,540px);text-align:center;background:#fffcf4}
+#lessonHeading{color:var(--green)}
+#lessonText{font-size:clamp(15px,3.3vw,21px);line-height:1.35;text-wrap:balance}
+#lessonMath{font-size:clamp(19px,4.6vw,32px);line-height:1.3;white-space:pre-line}
+#lessonDots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto}
+#lessonDots span{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:4px;background:#e6ebe7;border-radius:8px}
+#lessonDots i{width:var(--size,16px);background:#fff;border-radius:50%}
+#lessonDots .base{background:#087856}
+#lessonDots .extra{background:#2262ac}
+#lessonDots .taken{background:linear-gradient(45deg,transparent 42%,#9c2424 43% 57%,transparent 58%),#ffc9bc}
+#lessonDots .moving{animation:moveDot .45s ease-out}
+@keyframes moveDot{from{transform:translateY(-13px);opacity:.2}}
+@media(prefers-reduced-motion:reduce){#lessonDots .moving{animation:none}}
+#lesson .primary{background:var(--green);color:white}
+#limitForm label[for=crossTen]{display:flex;align-items:center;justify-content:center;font-size:14px;gap:6px}
+#crossTen{width:22px;min-height:22px;accent-color:var(--green)}
+@media(max-width:520px){
+ #sample{font-size:12px;min-height:44px;padding:0 6px}
+ #playTop:has(#variant:not([hidden])){flex-wrap:wrap}
+ #variant:not([hidden]){order:1;width:100%;max-width:none;text-align:center}
+ #lesson button{font-size:12px;padding:0 7px}
+}
+@media(max-height:400px){#lesson{padding:7px}#lessonText,#lessonDots{margin:5px auto}#lessonMath{font-size:18px}}
 </style>
-<section id="lobby"><h1>✈︎ NUMBRI<span>LEND</span></h1><div id="tiles"></div></section>
+<section id="lobby"><div class="subjects"><h1>✈︎ NUMBRI<span>LEND</span></h1><a href="eesti-keel/index.html">EESTI KEELE MÄNGUD →</a></div><div id="tiles"></div></section>
 <dialog id="settings"><form id="preferences">
 <strong>ÕPETAJA SEADED</strong>
 <label>ÜLESANDEID<select name="lengthChoice"><option>3</option><option>4</option><option selected>5</option></select></label>
@@ -416,7 +445,17 @@ body:not(.disks) .place-card .dots{grid-template-columns:repeat(5,minmax(0,1fr))
 <button id="back" aria-label="AVALEHT"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path d="M2 14 14 3Q16 1 18 3L30 14Q32 17 28 18H27V27Q27 30 24 30H19V20H13V30H8Q5 30 5 27V18H4Q0 17 2 14Z"/></svg><span>AVALEHT</span></button>
 <button id="switchGame" aria-haspopup="dialog" title="VALI MÄNG">LOENDAMINE</button>
 <select id="variant" aria-label="MÄNGUVIIS" hidden></select>
+<button id="sample" aria-haspopup="dialog">NÄIDE</button>
 </header>
+<dialog id="lesson" aria-labelledby="lessonHeading">
+  <strong id="lessonHeading"></strong>
+  <div aria-live="polite">
+    <p id="lessonText"></p><div id="lessonMath"></div>
+    <div id="lessonDots" aria-hidden="true"></div>
+  </div>
+  <button id="prevStep">TAGASI</button><button id="nextStep">EDASI</button>
+  <button id="tryIt" class="primary">PROOVIN ISE</button>
+</dialog>
 <dialog id="picker" aria-label="VALI MÄNG"><div id="choices"></div><button id="closePicker">TAGASI</button></dialog>
 <main id="stage">
 <section id="visual">
@@ -465,6 +504,7 @@ body:not(.disks) .place-card .dots{grid-template-columns:repeat(5,minmax(0,1fr))
     <input id="limit" type="range" min="2" max="100" value="10">
     <div><button type="button">5</button><button type="button">10</button>
       <button type="button">20</button><button type="button">50</button><button type="button">100</button></div>
+    <label for="crossTen"><input id="crossTen" type="checkbox">ÜLE KÜMNE ARVUTAMINE</label>
     <button type="button" id="cancelLimit">TAGASI</button>
     <button type="submit">ALUSTA</button>
   </form>
@@ -481,7 +521,8 @@ return (d===10?units[q]+'kümmend':d===100?(q===1?'':units[q])+'sada':(q===1?'':
 const fmt=n=>String(n).replace(/(\d)(?=\d{3}$)/,'$1 ')
 let n=1,running=false,last,credit,frame,timer,challengeOn=false,stepsDone=0,operation=null,offset=1,firstTryClassic=0,questionMistakeClassic=false
 const rangeChoice=document.getElementById("rangeChoice")
-const maximum=()=>challengeOn||rangeChoice.value==="auto"?9999:Number(rangeChoice.value)
+let teacherLimit=9999
+const maximum=()=>challengeOn||rangeChoice.value==="auto"?teacherLimit:Math.min(teacherLimit,Number(rangeChoice.value))
 rangeChoice.onchange=()=>manual(Math.min(n,maximum()))
 let steps=5
 const tempos=document.querySelectorAll("#speeds button")
@@ -840,13 +881,89 @@ checkButton.id="checkAnswer"
 checkButton.textContent="KONTROLLI"
 checkButton.setAttribute("aria-label","KONTROLLI")
 
+const sample=document.getElementById("sample")
+const crossTen=document.getElementById("crossTen")
+let crossing=false,attempts=0
 const bounds={"+":10,"−":10}
 let pendingMode
 const expression=()=>n+" "+operation+" "+Math.abs(offset)
 const limitDialog=document.getElementById("limits")
 const slider=document.getElementById("limit")
 const presets=limitDialog.querySelectorAll("div button")
+const lesson=document.getElementById("lesson")
+function resetSupport(){
+  attempts=0
+  sample.textContent="NÄIDE"
+  sample.disabled=false
+}
+function offerSolution(){
+  sample.textContent="LAHENDUS"
+}
+function firstStep(a,b,subtract){
+  const gap=subtract?a%10:10-a%10
+  return a%10&&b>gap?gap:0
+}
+function arithmeticHint(){
+  if(!operation)return "LIIDA ARVULE "+n+" ÜKS."
+  const minus=operation==="−",part=firstStep(n,Math.abs(offset),minus)
+  if(part)return minus?"KUI PALJU TULEB ARVUST "+n+" LAHUTADA, ET SAADA "+(n-part)+"?":
+    "KUI PALJU TULEB ARVULE "+n+" LIITA, ET SAADA "+(n+part)+"?"
+  return minus?"ALUSTA ARVUST "+n+" JA LOENDA "+Math.abs(offset)+" SAMMU TAGASI.":"ALUSTA ARVUST "+n+" JA LOENDA "+offset+" SAMMU EDASI."
+}
+// Iga kaader kirjeldab sama tehet. Täis rühmas on kümme kohta.
+function calculation(a,b,subtract=false){
+  const sign=subtract?" − ":" + ",expr=a+sign+b
+  const part=firstStep(a,b,subtract)
+  const value=k=>subtract?a-k:a+k
+  const frames=[["ALUSTA ARVUST "+a+".",expr+" = ?",[a,0,subtract]]]
+  if(part){
+    const rest=b-part
+    frames.push(["JAOTA ARV "+b+" KAHEKS OSAKS.",b+" = "+part+" + "+rest+"\n"+a+sign+part+sign+rest,[a,0,subtract]])
+    frames.push([subtract?"LAHUTA KÕIGEPEALT "+part+".":"LIIDA KÕIGEPEALT "+part+".",a+sign+part+" = "+value(part),[a,part,subtract]])
+    frames.push([subtract?"NÜÜD LAHUTA "+rest+".":"NÜÜD LIIDA "+rest+".",value(part)+sign+rest+" = "+value(b),[a,b,subtract]])
+  }else{
+    frames.push([subtract?"LAHUTA "+b+".":"LIIDA "+b+".",expr+" = "+value(b),[a,b,subtract]])
+  }
+  frames.push([subtract?"LEIDSID VAHE.":"LEIDSID SUMMA.",expr+" = "+value(b),[value(b),0,false]])
+  return frames
+}
+function showLesson(frames,solution=false){
+  const get=id=>document.getElementById(id)
+  let index=0
+  function render(){
+    const [label,formula,dots]=frames[index]
+    get("lessonHeading").textContent=(solution?"LAHENDUS":"NÄIDE")+" · "+(index+1)+" / "+frames.length
+    get("lessonText").textContent=label
+    get("lessonMath").textContent=formula
+    const box=get("lessonDots")
+    box.replaceChildren()
+    if(dots&&dots[0]+(dots[2]?0:dots[1])<=100){
+      const [a,k,subtract]=dots
+      const count=subtract?a:a+k
+      box.style.setProperty("--size",count>40?"8px":count>20?"11px":"16px")
+      let group
+      for(let j=0;j<Math.ceil(count/10)*10;j++){
+        if(j%10===0)group=box.appendChild(document.createElement("span"))
+        const dot=group.appendChild(document.createElement("i"))
+        if(j<count)dot.className=j>=a?"extra moving":subtract&&j>=a-k?"taken moving":"base"
+      }
+    }
+    get("prevStep").disabled=index===0
+    get("nextStep").disabled=index===frames.length-1
+    if(lesson.open)get(index===frames.length-1?"tryIt":"nextStep").focus()
+  }
+  get("prevStep").onclick=()=>{index--;render()}
+  get("nextStep").onclick=()=>{index++;render()}
+  get("tryIt").onclick=()=>lesson.close()
+  render()
+  lesson.showModal()
+  get(frames.length>1?"nextStep":"tryIt").focus()
+}
+
 function showLimit(){
+  crossTen.disabled=slider.valueAsNumber<=10
+  if(crossTen.disabled)crossTen.checked=false
+  crossTen.parentElement.hidden=crossTen.disabled
   document.getElementById("limitValue").value=slider.value
   for(const button of presets)button.setAttribute("aria-pressed",button.textContent===slider.value)
 }
@@ -858,12 +975,21 @@ for(const button of presets)button.onclick=()=>{
 document.getElementById("cancelLimit").onclick=()=>limitDialog.close()
 document.getElementById("limitForm").onsubmit=e=>{
   e.preventDefault()
+  crossing=crossTen.checked&&!crossTen.disabled
   bounds[pendingMode]=slider.valueAsNumber
   limitDialog.close()
   startChallenge(pendingMode)
 }
 function nextProblem(){
   const sumLimit=bounds[operation]
+  if(crossing){
+    // Sama arvukolmik annab liitmise ja selle pöördtehte.
+    const total=11+Math.floor(Math.random()*(Math.min(18,sumLimit)-10))
+    const part=total-9+Math.floor(Math.random()*(19-total))
+    offset=operation==="+"?part:-part
+    manual(operation==="+"?total-part:total)
+    return
+  }
   if(operation==="−"){
     const first=1+Math.floor(Math.random()*sumLimit)
     offset=-(1+Math.floor(Math.random()*first))
@@ -942,6 +1068,7 @@ function firstTrySummary(correct,total){
   return "ESIMESEL KATSEL LAHENDASID ÕIGESTI "+count+".\nÜLESANDEID KOKKU: "+total+"."
 }
 function finishRound(){
+  resetSupport()
   document.body.classList.add("finished")
   feedback.textContent=praise[praiseIndex]+"\n"+firstTrySummary(firstTryClassic,steps);
   praiseIndex=(praiseIndex+1)%praise.length
@@ -968,6 +1095,7 @@ function makeQuestions(limit,random=Math.random){
   return round
 }
 function showQuestion(){
+  resetSupport()
   questionMistakeClassic=false
   challengeText.textContent=""
   challengeTitle.classList.toggle("sum",operation)
@@ -1004,7 +1132,12 @@ checkButton.onclick=()=>{
   feedback.dataset.result=correct?"right":"wrong"
   if(!correct){
     questionMistakeClassic=true
+    attempts++
     feedback.textContent="✗ "+guess.value+" on vale. Proovi uuesti!"
+    if(attempts>=2&&!document.body.classList.contains("noHints")){
+      feedback.textContent="✗ "+arithmeticHint()
+      if(attempts>=3)offerSolution()
+    }
     guess.value=""
     updateChallenge()
     guess.focus()
@@ -1012,6 +1145,7 @@ checkButton.onclick=()=>{
   }
   if(!questionMistakeClassic)firstTryClassic++
   feedback.textContent="✓ Õige! "+(operation?expression()+" = "+answer+". "+(operation==="+"?"SUMMA":"VAHE")+" ON "+answer+".":"")+(!operation?answer:"")
+  sample.disabled=true
   stepsDone++
   guess.value=""
   challengeText.textContent=""
@@ -1102,6 +1236,7 @@ document.getElementById("finishExercise").onclick=()=>{
   if(!challengeOn)return
   unlock()
   challengeOn=false
+  resetSupport()
   selectMode(0)
   challengeText.textContent=""
   manual(savedCount)
@@ -1111,6 +1246,7 @@ function openLimits(mode){
   if(challengeOn&&operation===mode)return
   stop()
   pendingMode=mode
+  crossTen.checked=crossing
   slider.value=bounds[mode]
   limitDialog.setAttribute("aria-label",mode==="−"?"LAHUTAMINE":"LIITMINE")
   document.getElementById("limitLabel").textContent=mode==="−"?"SUURIM ARV":"SUURIM SUMMA"
@@ -1131,7 +1267,7 @@ const icons=["🔢","❓","➕","➖","🧩","⚖️","🤝","👀","🪜","📏
 const colors=["#d4f1e4","#dfeaff","#ffebbc","#ffdeda","#eae1ff"]
 const modes={
   4:["EDASI","TAGASI","KAHEKAUPA","VIIEKAUPA","KÜMNEKAUPA","KAKS LÜNKA"],
-  6:["KUNI 5","KUNI 10","KUNI 20","KUNI 100","KUNI 9999"],
+  6:["KUNI 5","KUNI 10","KUNI 20","KUNI 50","KUNI 100","KUNI 9999","SUMMA ON 5","SUMMA ON 10","SUMMA ON 20","SUMMA ON 50","SUMMA ON 100"],
   8:["KASVAV","KAHANEV"],9:["ARVUD","JAOTISED","LIIDA","LAHUTA"],
   13:["EDASI","TAGASI","KAHEKORDISTA"]
 }
@@ -1141,6 +1277,12 @@ function configure(saved){
   const f=form.elements
   steps=+f.lengthChoice.value
   cap=+f.cap.value
+  teacherLimit=saved?cap:9999
+  slider.max=Math.min(teacherLimit,100)
+  for(const preset of presets)preset.disabled=Number(preset.textContent)>teacherLimit
+  for(const choice of predictionRange.querySelectorAll("button"))choice.disabled=Number(choice.value)>teacherLimit
+  for(const choice of rangeChoice.options)choice.disabled=Number(choice.value)>teacherLimit
+  if(teacherLimit<=10)crossing=false
   level=+f.difficulty.value
   help=f.help.checked
   document.body.classList.toggle("noHints",!help)
@@ -1168,6 +1310,13 @@ function loadPrefs(){
   configure(!!saved)
 }
 loadPrefs()
+function limitDots(){
+  const limit=Number(form.elements.cap.value),dots=form.elements.dots
+  for(const choice of dots.options)choice.disabled=+choice.value>limit
+  if(+dots.value>limit)dots.value="10"
+}
+form.elements.cap.onchange=limitDots
+limitDots()
 form.onsubmit=e=>{
   e.preventDefault()
   const data=Object.fromEntries(new FormData(form))
@@ -1180,7 +1329,7 @@ $("cancelPrefs").onclick=()=>{settings.oncancel();settings.close()}
 settings.oncancel=()=>{for(const el of form.elements){
   if(el.tagName==="SELECT")el.value=el.dataset.current||el.value
   if(el.type==="checkbox")el.checked=help
-}}
+}limitDots()}
 function button(parent,label,click){
   const b=document.createElement("button")
   b.textContent=label
@@ -1218,14 +1367,17 @@ names.forEach((name,i)=>{
   const tile=button($("tiles"),name,()=>{
     if(i===14){
       for(const s of form.querySelectorAll("select"))s.dataset.current=s.value
+      limitDots()
       settings.showModal()
       return
     }
     clearTimers()
+    sample.onclick=openExample
     stop()
     game=i
     lobby.hidden=true
     if(i<4){
+      if(!challengeOn)resetSupport()
       document.body.classList.add("classic")
       if(!play.hidden)showGameName(0)
       play.hidden=true
@@ -1249,9 +1401,15 @@ names.forEach((name,i)=>{
     variant.replaceChildren()
     const options=modes[i]||[]
     variant.hidden=!options.length
-    options.forEach(label=>variant.add(new Option(label)))
+    options.forEach((label,index)=>{
+      const option=new Option(i===6&&label.startsWith("KUNI")?"SUMMA "+label:label,label)
+      if(i===4)option.disabled=[4,4,8,20,40,4][index]>teacherLimit
+      if(i===6)option.disabled=Number(label.split(" ").at(-1))>teacherLimit
+      variant.add(option)
+    })
     if(options.length)variant.selectedIndex=({4:[0,2,5],6:[1,2,3],8:[0,0,1],9:[0,1,2],13:[0,1,2]})[i][level-1]
-    if(i===6)variant.selectedIndex=cap===10?1:cap===9999?4:cap>=100?3:2
+    if(i===6)variant.value="KUNI "+cap
+    if(variant.selectedOptions[0]?.disabled)variant.selectedIndex=0
     restart()
     switchGame.focus()
   })
@@ -1317,10 +1475,24 @@ function report(ok,text){
   result.classList.toggle("ok",ok)
   result.textContent=text
 }
-function wrong(message="✗ VALE. PROOVI UUESTI!"){questionHadMistake=true;report(false,message)}
+function wrong(message="✗ VALE. PROOVI UUESTI!"){
+  questionHadMistake=true
+  attempts++
+  if(attempts>1&&help){
+    if(game===5)message=compareHint(...task.textContent.split("□").map(Number))
+    else if(game===6)message=pairHint
+    else if(game===12)message+= " "+(message.includes("ESIMEST")?"LIIDA ALGNE JA LISANDUNUD KOGUS.":message.includes("TEIST")?"LAHUTA ESIMESE TEHTE TULEMUSEST VIIMANE ARV.":"KASUTA TEISE TEHTE TULEMUST.")
+    else if(game===8)message=variant.selectedIndex?"VALI ÜLEJÄÄNUD ARVUDEST SUURIM.":"VALI ÜLEJÄÄNUD ARVUDEST VÄIKSEIM."
+    else if(game===7)message="VAATA TÄPPE UUESTI. LOENDA VIIEKAUPA."
+    else if(advice.textContent)message=advice.textContent
+    if(attempts>=3)offerSolution()
+  }
+  report(false,message)
+}
 function correct(message="✓ ÕIGE!"){
   if(locked)return
   locked=true
+  sample.disabled=true
   score++
   if(!questionHadMistake)firstTryScore++
   stars()
@@ -1338,6 +1510,7 @@ function correct(message="✓ ÕIGE!"){
     praiseIndex=(praiseIndex+1)%praise.length
     const summary=firstTrySummary(firstTryScore,steps)
     report(true,summary)
+    resetSupport()
     again.hidden=false
     again.focus()
   }
@@ -1368,6 +1541,7 @@ function choose(x,choices,done=correct){
   }
 }
 function question(){
+  resetSupport()
   clearTimers()
   locked=false
   questionHadMistake=false
@@ -1388,7 +1562,7 @@ function question(){
     case 4:case 13:sequence(mode);break
     case 12:wordProblem();break
     case 5:compare();break
-    case 6:pair([5,10,20,100,9999][mode]);break
+    case 6:pair(Number(variant.value.split(" ").at(-1)),variant.value.startsWith("SUMMA ON"));break
     case 7:flash();break
     case 8:order(mode);break
     case 9:numberLine(mode);break
@@ -1400,7 +1574,7 @@ function sequence(mode){
   const rule=game===13,double=rule&&mode===2
   const gap=rule?rand(Math.min(2+level*3,Math.floor(cap/4)),2):[1,1,2,5,10,1][mode]
   const length=double&&cap<16?4:5
-  const max=double?cap:Math.max(cap,4*gap)
+  const max=Math.min(teacherLimit,Math.max(cap,4*gap))
   const base=double?rand(Math.floor(max/2**(length-1))):rand(Math.floor(max/gap)-4,0)*gap
   const row=list(length,i=>double?base*2**i:base+i*gap)
   if(mode===1)row.reverse()
@@ -1416,13 +1590,68 @@ function sequence(mode){
       task.append(s)
     })
     const x=row[holes[0]]
+    solutionFrames=[[advice.textContent,row.join("  ")],["VALI PUUDUV ARV.",String(x)]]
     choose(x,optionsFor(x,max,0),()=>{
       holes.shift()
-      if(holes.length){report(true,"✓ ÕIGE!");next()}
+      if(holes.length){resetSupport();report(true,"✓ ÕIGE!");next()}
       else{task.textContent=row.join("  ");correct()}
     })
   }
   next()
+}
+let pairHint="",solutionFrames=[]
+function exampleFor(i){
+  const mode=variant.selectedIndex
+  switch(i){
+    case 0:return maximum()<10?[["ALUSTA ARVUST SEITSE.","7"],["VAJUTA „+1“.","7 + 1 = 8",[7,1]]]:[["ALUSTA ARVUST KAHEKSA. VAJUTA „+1“.","8 + 1 = 9",[9,0]],["LIIDA VEEL ÜKS. KÜMME ÜHELIST MOODUSTAVAD ÜHE KÜMNELISE.","9 + 1 = 10",[9,1]]]
+    case 1:return [["MIS ARV TULEB PÄRAST ARVU 6?","6, □"],["LOENDA ÜKS SAMM EDASI.","6 + 1 = 7"]]
+    case 2:case 3:{
+      const limit=bounds[i===2?"+":"−"]
+      const total=Math.min(limit,13),part=total>10?5:Math.min(3,total-1)
+      return i===2?calculation(total-part,part):calculation(total,part,true)
+    }
+    case 4:case 13:{
+      const double=i===13&&mode===2
+      const step=i===4?[1,1,2,5,10,1][mode]:2
+      const row=double?[1,2,4,8]:[0,step,2*step,3*step,4*step]
+      if(mode===1)row.reverse()
+      const masked=row.map((v,j)=>i===13?j===row.length-1?"?":v:j===1||mode===5&&j===3?"?":v)
+      return [["VAATA, KUIDAS ARVUD MUUTUVAD.",masked.join("  ")],[double?"LIIDA IGA ARV ISEENDALE.":(mode===1?"LAHUTA IGA KORD ":"LIIDA IGA KORD ")+step+".",row.join("  ")]]
+    }
+    case 5:return cap>=100&&level>1?[["VÕRDLE KÕIGEPEALT SAJALISI.","100 □ 99"],["ARVUS 100 ON ÜKS SAJALINE. ARVUS 99 EI OLE ÜHTEGI SAJALIST.","100 > 99"]]:[["VÕRDLE KÜMNELISI.","9 □ 10"],["ARVUS 10 ON ÜKS KÜMNELINE. ARVUS 9 SEDA EI OLE.","9 < 10"]]
+    case 6:{
+      const total=variant.value.startsWith("SUMMA ON")?Number(variant.value.split(" ").at(-1)):5
+      return [["LEIA PUUDUV LIIDETAV.","2 + □ = "+total],["LAHUTA SUMMAST TEADAOLEV LIIDETAV.",total+" − 2 = "+(total-2)],["KONTROLLI LIITMISEGA.","2 + "+(total-2)+" = "+total]]
+    }
+    case 7:return [["JÄTA TÄPPIDE ARV MEELDE.","",[4,0]],["VALI ARV, MIS NÄITAB TÄPPIDE HULKA.","4"]]
+    case 8:return [["VAATA KÕIKI ARVE.","3   1   5"],[mode?"ALUSTA SUURIMAST.":"ALUSTA VÄIKSEIMAST.",mode?"5   3   1":"1   3   5"]]
+    case 9:return [[mode>=2?"ALUSTA ARVUST 5.":"LEIA ARV 7.",mode===3?"5 − 2 = ?":mode===2?"5 + 2 = ?":"5   |   |   |   |   10"],[mode===3?"LIIGU KAKS SAMMU VASAKULE.":"LIIGU VIIEST KAKS SAMMU PAREMALE.",mode===3?"5 → 4 → 3":"5 → 6 → 7"]]
+    case 10:return [["ÜKS KÜMNELINE JA NULL ÜHELIST.","10 + 0"],["KIRJUTA KÜMNELISTE LAHTRISSE 1 JA MUJALE 0.","0   0   1   0"]]
+    case 11:return [["KUI KUULED SÕNA „KUUS“, LEIA VASTAV ARV.","5   6   7   8"],["VALI KUUS.","6"]]
+    case 12:return [["IDAL OLI 4 ÕUNA. TA SAI VEEL 3 ÕUNA JA ANDIS 2 ÕUNA ÄRA. MITU ÕUNA JÄI IDAL ALLES?","4 + 3 = □"],["LIIDA JUURDE SAADUD ÕUNAD.","4 + 3 = 7"],["LAHUTA ÄRA ANTUD ÕUNAD.","7 − 2 = 5"],["IDAL JÄI ALLES 5 ÕUNA.","5"]]
+  }
+}
+function openExample(){
+  stop()
+  silence()
+  audio.pause()
+  const classic=document.body.classList.contains("classic")
+  const i=classic?(!challengeOn?0:!operation?1:operation==="+"?2:3):game
+  const solve=attempts>=3&&help
+  const frames=solve?(classic?calculation(n,Math.abs(offset),operation==="−"):solutionFrames):exampleFor(i)
+  showLesson(frames,solve)
+}
+sample.onclick=openExample
+
+function compareHint(a,b){
+  const labels=["ÜHELISI","KÜMNELISI","SAJALISI","TUHANDELISI"]
+  const lines=[]
+  for(let j=String(Math.max(a,b)).length-1;j>=0;j--){
+    const x=Math.floor(a/10**j)%10,y=Math.floor(b/10**j)%10
+    lines.push(labels[j]+": "+x+" JA "+y+".")
+    if(x!==y)break
+  }
+  return "VÕRDLE ALATES SUURIMAST JÄRGUST. "+lines.join(" ")
 }
 function compare(){
   const max=Math.min(cap,[10,100,9999][level-1])
@@ -1436,13 +1665,14 @@ function compare(){
   task.append(left,slot,right)
   advice.className="row"
   if(max<=20){dots(advice,a);advice.append(" □ ");dots(advice,b)}
-  else advice.textContent=max<=100?"VÕRDLE KÜMNELISI JA ÜHELISI.":"VÕRDLE ALUSTADES SUURIMAST JÄRGUST."
+  else advice.textContent=compareHint(a,b)
+  solutionFrames=[[compareHint(a,b),a+" □ "+b],["VÕRDLUSMÄRK NÄITAB ARVUDE SEOSET.",a+" "+sign+" "+b]]
   choose(sign,["<","=",">"],()=>{slot.textContent=sign;correct("✓ ÕIGE. "+a+(sign==="<"?" ON VÄIKSEM KUI ":sign==="="?" ON VÕRDNE ARVUGA ":" ON SUUREM KUI ")+b+".")})
 }
-function pair(total){
-  const sum=target(total-1)+1
+function pair(total,fixed){
+  const sum=fixed?total:target(total-1)+1
   const a=target(sum-1),b=sum-a
-  const missing=score%2?2:rand(1,0)
+  const missing=!fixed&&score%2?2:rand(1,0)
   const answer=missing===0?a:missing===1?b:sum
   title.textContent="LEIA PUUDUV ARV."
   task.replaceChildren()
@@ -1452,14 +1682,16 @@ function pair(total){
   if(missing===0)task.append(slot,document.createTextNode(" + "+b+" = "+sum))
   else if(missing===1)task.append(document.createTextNode(a+" + "),slot,document.createTextNode(" = "+sum))
   else task.append(document.createTextNode(a+" + "+b+" = "),slot)
-  advice.textContent="LIIDETAV + LIIDETAV = SUMMA."
+  pairHint=missing===2?"LIIDA "+a+" JA "+b+".":"LAHUTA SUMMAST "+sum+" TEADAOLEV LIIDETAV "+(missing===0?b:a)+"."
+  advice.textContent=pairHint
+  solutionFrames=missing===2?calculation(a,b):[...calculation(sum,missing===0?b:a,true),["KONTROLLI LIITMISEGA.",a+" + "+b+" = "+sum]]
   choose(answer,optionsFor(answer,total,1),()=>{
     slot.textContent=answer
     correct("✓ ÕIGE. "+a+" + "+b+" = "+sum+". "+(missing===2?"SUMMA ON ":"PUUDUV LIIDETAV ON ")+answer+".")
   })
 }
 function flash(){
-  const max=+form.elements.dots.value,x=target(max)
+  const max=Math.min(teacherLimit,+form.elements.dots.value),x=target(max)
   tip.hidden=true
   function reveal(){
     report(false,"")
@@ -1467,7 +1699,14 @@ function flash(){
     task.replaceChildren()
     answers.replaceChildren()
     dots(task,x)
+    sample.onclick=()=>{
+      clearTimeout(timeout)
+      lesson.onclose=()=>{lesson.onclose=null;reveal()}
+      openExample()
+    }
+    solutionFrames=[["LOENDA TÄPID.",String(x),[x,0]]]
     timeout=setTimeout(()=>{
+      sample.onclick=openExample
       task.replaceChildren()
       title.textContent="MITU TÄPPI NÄGID?"
       choose(x,optionsFor(x,max))
@@ -1481,6 +1720,7 @@ function order(desc){
   const sorted=[...values].sort((a,b)=>desc?b-a:a-b)
   if(values.every((x,i)=>x===sorted[i]))values.reverse()
   title.textContent=desc?"ALUSTA SUURIMAST":"ALUSTA VÄIKSEIMAST"
+  solutionFrames=[[title.textContent,sorted.join("  ")]]
   let i=0
   const render=()=>{
     task.textContent=sorted.map((x,j)=>j<i?x:"_").join("  ")
@@ -1505,6 +1745,7 @@ function numberLine(mode){
   const from=mode===2?rand(x-1,start):rand(start+10,x+1)
   title.textContent=mode<2?"LEIA ARV "+x:from+(mode===2?" + ":" − ")+Math.abs(from-x)+" = ?"
   advice.textContent=mode<2?"LOENDA ARVUST "+start+" EDASI.":"LIIGU "+Math.abs(from-x)+" SAMMU "+(mode===2?"PAREMALE.":"VASAKULE.")
+  solutionFrames=[[advice.textContent,mode<2?start+" + "+(x-start)+" = "+x:title.textContent.replace("?",x)]]
   answers.className="line"
   const marks=list(11,i=>{
     const v=start+i
@@ -1533,6 +1774,7 @@ function build(){
   title.textContent="MOODUSTA ARV JÄRKUDE KAUPA."
   advice.hidden=false;tip.hidden=true
   advice.textContent="MOODUSTA ARV: "+digits.map((d,i)=>d+" "+(d===1?places[i]:plural[i])).join(", ")+". "
+  solutionFrames=[[advice.textContent,digits.join("   ")],["LIIDA JÄRKUDE VÄÄRTUSED.",digits.map((d,i)=>d*10**(3-i)).filter(Boolean).join(" + ")+" = "+x]]
   const inputs=[]
   digits.forEach((digit,i)=>{
     const group=document.createElement("label")
@@ -1555,9 +1797,10 @@ function build(){
   }).className="primary"
 }
 function listen(){
-  const max=clips.length,x=target(max)
+  const max=Math.min(teacherLimit,clips.length),x=target(max)
   title.textContent="KUULA JA VALI ARV"
   advice.textContent=spell(x)
+  solutionFrames=[[spell(x).toUpperCase(),String(x)]]
   audio.src="data:audio/mpeg;base64,"+clips[x-1]
   function sound(){
     audio.currentTime=0
@@ -1591,6 +1834,7 @@ function wordProblem(){
   const after=start+added
   const given=rand(after,1)
   const left=after-given
+  solutionFrames=[["LIIDA ALGNE JA LISANDUNUD KOGUS.",start+" + "+added+" = "+after],["LAHUTA ESIMESE TEHTE TULEMUSEST "+given+".",after+" − "+given+" = "+left],[scenario.prefix+count(left,scenario.one,scenario.many)+".",String(left)]]
   const finalPrefix=scenario.prefix
   const finalSuffix=" "+(left===1?scenario.one:scenario.many)+"."
   const card=document.createElement("div")

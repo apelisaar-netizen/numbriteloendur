@@ -2,6 +2,8 @@
 
 **[Ava Numbrilend veebis](https://apelisaar-netizen.github.io/numbriteloendur/)**
 
+Avalehe link **EESTI KEELE MÄNGUD** avab [Keelelennu](eesti-keel/index.html). Võrguühenduseta kasutamiseks hoia kaust `eesti-keel` koos selle sisuga Numbrilennu faili `index.html` kõrval.
+
 Numbrilend aitab lapsel harjutada loendamist ja arvu ehitust **1–9999 piires**. Sama arv on ekraanil numbri, sõna ja kohaväärtuse mudelina. Loenduri ja järgutabeli igal täidetud mullil on oma väärtus. Rohelisel on 1, sinisel 10, punasel 100 ja lillal 1000. Tühjad kohad jäävad märgistuseta. Iga kaart näitab ka vastava järgu arvutust, näiteks 6 × 10 = 60. Vaikimisi on valitud **AUTO**. Arvudel 1–9 näeb ainult ühelisi, alates 10 lisanduvad kümnelised, alates 100 sajalised ja arvu 1000 juures tuhandelised. Kaartide arv muutub ka tagasi loendades ja arvu kirjutades. Õpetaja saab valida arvupiiri 10, 20, 50, 100 või 9999. Ekraanile jäävad valitud vahemiku jaoks vajalikud järgukaardid. Kui uus piir on kuvatud arvust väiksem, liigub loendur uue piirini.
 
 Puuduta loenduril suurt arvu ja kirjuta uus arv. Automaatne loendamine peatub. Kinnita sisestus klahviga Enter või puuduta mujale. Esc taastab algse arvu.
@@ -24,7 +26,11 @@ Avalehel on 14 mängu. Puuduta mängukaarti, et alustada. Vajuta päises mängu 
 
 Vali **ÕPETAJA SEADED**. Määra 3, 4 või 5 ülesannet, soovitud arvupiir ja raskusaste. Vali, kas laps saab kasutada vihjeid. Mängus **MITU TÄPPI NÄGID?** saab eraldi määrata suurima täppide arvu (5, 10 või 20) ning kuvamisaja (0,5–8 sekundit). Vajuta **SALVESTA**. Seaded jäävad samasse brauserisse, kui see lubab kohalikku salvestamist. Laste nimesid ja tulemusi ei salvestata.
 
-Arvupiir on lähtevalik. Varem salvestatud piir 1000 asendub automaatselt piiriga 9999. Neljakohalisi arve saab harjutada ka arvujadades, järjestamisel, arvu ehitamisel ning raamatu- ja pliiatsilao tekstülesannetes. Loenduris ja tehetes saab seda muuta. Ennustamises kinnita sobiv vahemik. Liitmine, lahutamine ja arvukiir ulatuvad kuni sajani. Mängus **KUULA JA LEIA** kasutatakse alati arve 1–100, sõltumata õpetaja üldisest arvupiirist. Võrdlemise suurim arv sõltub raskusastmest: 10, 100 või 9999. Raskusaste muudab näiteks järjestatavate arvude hulka ning pakutavat mänguviisi. Liitmistehte sihtsumma ja arvujada loendussamm valitakse mängus eraldi. Viie- ja kümnekaupa loendamine vajab vähemalt 20 või 40 piires arvurida.
+Salvestatud arvupiir kehtib kõigis mängudes. Laps saab valida väiksema vahemiku. Enne esimest salvestamist on kasutusel mängude tavapärased vahemikud. Liitmise, lahutamise, arvukiire ja kuulamismängu suurim arv on 100. Võrdlemise ülempiir sõltub ka raskusastmest (10, 100 või 9999). Viiekaupa loendamiseks peab arvupiir olema vähemalt 20, kümnekaupa loendamiseks vähemalt 40.
+
+Kõigis 14 mängus avab **NÄIDE** eraldi näidisülesande. Nuppudega **EDASI** ja **TAGASI** saab samme korrata. **PROOVIN ISE** viib tagasi pooleli jäänud ülesande juurde. Kui vihjed on lubatud, saab laps pärast esimest eksimust uuesti proovida, pärast teist vihje ja pärast kolmandat avada sama ülesande lahenduse nupuga **LAHENDUS**.
+
+Kui valid liitmisel või lahutamisel ülempiiriks vähemalt 11, saad märkida **ÜLE KÜMNE ARVUTAMINE**. Laps harjutab kahe ühekohalise arvu liitmist üle kümne ja vastavaid lahutamistehteid. Näites jõuab laps esmalt kümneni ja liidab või lahutab siis ülejäänud osa.
 
 ## Kümme uut mängu
 
@@ -32,7 +38,7 @@ Arvupiir on lähtevalik. Varem salvestatud piir 1000 asendub automaatselt piirig
 | --- | --- |
 | ARVUJADA LÜNK | Leia arvujadast puuduv arv. Vali edasi- või tagasiloendamine, samm 2, 5 või 10 või kaks lünka. See ülesanne harjutab arvujada jätkamist. |
 | VÕRDLE ARVE | Võrdle arve. Vali õige märk: <, = või >. Õige märk ilmub ruutu. Väikeste arvude võrdlemisel saad abiks võtta täpid. |
-| PUUDUV ARV LIITMISTEHTES | Täida liitmistehe. Kord puudub üks liidetav, kord summa. Vali sihtsumma 5, 10, 20, 100 või 9999. |
+| PUUDUV ARV LIITMISTEHTES | **SUMMA ON 10** korral otsi puuduv liidetav, et saada alati 10. **SUMMA KUNI 10** korral võib summa olla ka väiksem. Kord puudub liidetav, kord summa. |
 | MITU TÄPPI NÄGID? | Vaata täppe valitud aja jooksul. Jäta täppide arv meelde ja vali pärast nende kadumist vastus. Õpetaja saab valida 0,5–8 sekundit. Kui vihjed on lubatud, saab täppe uuesti vaadata. |
 | JÄRJESTA | Puuduta arve kasvavas või kahanevas järjekorras. |
 | ARVUKIIR | Leia õige koht arvudega või osaliselt peidetud jaotistega arvukiirel. Tehte korral alusta raamiga arvust. |
