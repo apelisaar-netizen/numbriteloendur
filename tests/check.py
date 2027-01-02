@@ -132,6 +132,12 @@ class Numbrilend(unittest.TestCase):
         expect(self.find("#board .place-3 .place-value")).to_have_text("1 × 1 000 = 1 000")
         expect(self.find("#board .place-3 .hundred-layer")).to_have_count(10)
 
+    def test_vordle_arve_nimetus(self):
+        self.find("#back").click()
+        expect(self.find("#game5")).to_contain_text("VÕRDLE ARVE")
+        self.find("#game5").click()
+        expect(self.find("#instruction")).to_have_text("VALI ÕIGE MÄRK: <, = VÕI >.")
+
     def test_automaatsed_jargud(self):
         names = ["tuhandelised", "sajalised", "kümnelised", "ühelised"]
         visible = self.find("#board article:visible")
@@ -410,7 +416,7 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#result")).to_contain_text(f"1. TEHE: {start} + {added} = {after}.")
             expect(self.find("#result")).to_contain_text(f"2. TEHE: {after} − {given} = {remaining}.")
             if "MANDARIIN" in story:
-                prefix, singular, plural = "IDAL JÄI ", " MANDARIIN.", " MANDARIINI."
+                prefix, singular, plural = "IDALE JÄI ", " MANDARIIN.", " MANDARIINI."
             elif "MÄNGUVÄLJAK" in story:
                 prefix, singular, plural = "MÄNGUVÄLJAKULE JÄI ", " LAPS.", " LAST."
             else:
