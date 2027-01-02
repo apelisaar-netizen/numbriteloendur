@@ -330,15 +330,18 @@ body.disks.classic:not(.challenge-mode){--gap:clamp(3px,1dvh,12px)}
 .place-value{display:block;min-height:1em;margin:.1em auto 0;font-size:clamp(9px,1.15vw,13px);line-height:1.05;font-weight:700;color:var(--c)}
 .place-card .dots>i.on{display:flex;align-items:center;justify-content:center}
 .place-1 .dots>i.on,.place-2 .dots>i.on,.place-3 .dots>i.on{background:transparent;border-radius:4px}
-.ten-stick{width:9px;height:min(90%,34px);display:grid;grid-template-rows:repeat(10,1fr);gap:1px;border-left:2px solid var(--c);padding-left:2px}
-.ten-bead{display:block;aspect-ratio:1;width:5px;border-radius:50%;background:var(--c)}
-.hundred-plate{width:min(100%,34px);aspect-ratio:1;display:grid;grid-template-columns:repeat(10,1fr);gap:1px;padding:2px;border:1px solid var(--c);background:var(--t)}
+.ten-stick{width:9px;height:100%;max-height:34px;display:grid;grid-template-rows:repeat(10,minmax(0,1fr));border-left:2px solid var(--c);padding-left:2px}
+.ten-bead{display:block;aspect-ratio:1;height:90%;max-width:100%;border-radius:50%;background:var(--c)}
+.hundred-plate{width:min(100%,34px);aspect-ratio:1;display:grid;grid-template-columns:repeat(10,1fr);border:1px solid var(--c);background:var(--t)}
 .hundred-dot{display:block;aspect-ratio:1;border-radius:50%;background:var(--c)}
 .thousand-stack{width:min(100%,36px);height:30px;display:grid;grid-template-rows:repeat(10,1fr);gap:1px;transform:skewY(-7deg);position:relative}
 .hundred-layer{display:block;min-height:1px;border:1px solid var(--c);background:var(--t)}
 .thousand-caption{position:absolute;inset:40% 1px auto;padding:1px 0;background:#fff;color:var(--c);font-size:7px;line-height:1;font-weight:700;text-align:center}
 .disks .place-value,.disks .unit-model{display:none!important}
-@media(max-height:400px){.place-value{display:none}.ten-stick{height:25px}.hundred-plate{width:27px}.thousand-stack{height:24px}}
+@media(max-height:400px){.place-value{font-size:9px;margin:0}.thousand-stack{height:100%}}
+body:not(.disks) .place-card .dots{grid-template-columns:repeat(5,minmax(0,1fr))}
+.place-card .dots>i{min-width:0}
+@media(max-height:400px){body:not(.disks) .place-card .dots{width:min(95%,26dvh)}}
 </style>
 <section id="lobby"><h1>✈︎ NUMBRI<span>LEND</span></h1><div id="tiles"></div></section>
 <dialog id="settings"><form id="preferences">
