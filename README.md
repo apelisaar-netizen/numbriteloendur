@@ -42,6 +42,8 @@ Arvupiir on lähtevalik. Loenduris ja tehetes saab seda muuta. Ennustamises kinn
 
 | LEIA REEGEL | Leia järgmine arv. Reegel võib olla sama arvu liitmine, lahutamine või eelmise arvu kahekordistamine. |
 
+Õpetaja seadetes saab valida **TEKSTÜLESANDE VASTUSE KUVAMISE AJA**. Valikuga **KÄSITSI** (vaikeseade) jääb õige lahendus ekraanile, kuni laps vajutab **JÄRGMINE ÜLESANNE** või vooru lõpus **VAATA KOKKUVÕTET**. Valida saab ka 3, 5, 10, 15 või 30 sekundit. Sel juhul liigub mäng ise edasi, kuid laps saab nuppu vajutades varem jätkata. Vale vastuse korral saab laps ülesannet edasi lahendada. Tekstülesannetes eraldi vihjenuppu ei ole.
+
 Näiteks räägib lugu mandariinidest. Laps kirjutab esimese tehte tulemuse, kasutab seda teises tehtes ja sisestab lõppvastuse. Õige vastuse järel näeb laps mõlemat tehet ja lõppvastust.
 
 ## Matemaatilised mõisted

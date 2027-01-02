@@ -299,6 +299,8 @@ class Numbrilend(unittest.TestCase):
                 expect(self.find("#instruction")).to_have_text("KIRJUTA MÕLEMA TEHTE TULEMUS JA LÕPPVASTUS.")
                 expect(self.find("#task .word-story")).to_be_visible()
                 expect(self.find("#task .word-answer")).to_have_count(3)
+                expect(self.find("#tip")).to_be_hidden()
+                expect(self.find("#advice")).to_be_empty()
                 for width, height in ((320, 568), (568, 320)):
                     self.page.set_viewport_size(dict(width=width, height=height))
                     overflow = self.page.evaluate("[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight]")
@@ -382,6 +384,7 @@ class Numbrilend(unittest.TestCase):
             expect(self.find("#result")).to_contain_text(f"1. TEHE: {start} + {added} = {after}.")
             expect(self.find("#result")).to_contain_text(f"2. TEHE: {after} − {given} = {remaining}.")
             expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: {prefix}{remaining}{singular if remaining == 1 else plural}")
+            self.find("#word-next").click()
 
     def test_tekstulesanne_kirjutamine(self):
         self.find("#back").click()
@@ -422,6 +425,8 @@ class Numbrilend(unittest.TestCase):
             else:
                 prefix, singular, plural = "KATI KARPI JÄI ", " KLEEPS.", " KLEEPSU."
             expect(self.find("#result")).to_contain_text(f"LÕPPVASTUS: {prefix}{remaining}{singular if remaining == 1 else plural}")
+            expect(self.find("#word-next")).to_have_text("VAATA KOKKUVÕTET" if round_number == 2 else "JÄRGMINE ÜLESANNE")
+            self.find("#word-next").press("Enter")
 
             expect(self.find("#earned")).to_have_text("★" * (round_number + 1) + "☆" * (2 - round_number))
         expect(self.find("#result")).to_contain_text("ESIMESEL KATSEL LAHENDASID ÕIGESTI 2 ÜLESANNET.")
@@ -430,6 +435,31 @@ class Numbrilend(unittest.TestCase):
         expect(self.find("#result")).not_to_contain_text("LÕPPVASTUS:")
         self.page.set_viewport_size(dict(width=568, height=320))
         self.assertEqual(self.page.evaluate("[document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight]"), [0, 0])
+    def test_vastuse_aeg(self):
+        self.page.clock.install()
+        self.page.evaluate("Math.random=()=>0")
+        for seconds in (0, 10, 3):
+            self.find("#back").click()
+            self.find("#game14").click()
+            delay = self.find("[name=wordDelay]")
+            if not seconds:
+                expect(delay).to_have_value("0")
+            delay.select_option(str(seconds))
+            self.find("#preferences .primary").click()
+            self.find("#game12").click()
+            for field, value in zip(self.find(".word-answer").all(), ("2", "1", "1")):
+                field.fill(value)
+            self.find("#word-check").click()
+            self.page.clock.fast_forward(seconds * 1000 - 1000 if seconds else 60000)
+            expect(self.find("#result")).to_contain_text("LÕPPVASTUS:")
+            if seconds == 10:
+                self.page.clock.fast_forward(1100)
+            else:
+                self.find("#word-next").click()
+                self.page.clock.fast_forward(5000)
+            expect(self.find("#result")).to_have_text("")
+            expect(self.find("#word-check")).to_be_visible()
+
     def test_seaded(self):
         self.find("#back").click()
         self.find("#game14").click()

@@ -342,6 +342,15 @@ body.disks.classic:not(.challenge-mode){--gap:clamp(3px,1dvh,12px)}
 body:not(.disks) .place-card .dots{grid-template-columns:repeat(5,minmax(0,1fr))}
 .place-card .dots>i{min-width:0}
 @media(max-height:400px){body:not(.disks) .place-card .dots{width:min(95%,26dvh)}}
+#settings select[name=wordDelay]{flex-shrink:0;padding:0 6px}
+#tools:has(#tip[hidden]):has(#again[hidden]){display:none}
+@media(min-width:701px) and (max-height:850px){
+ #play:has(.word-problem),#quest:has(.word-problem){gap:6px}
+ #quest:has(.word-problem){padding:8px 2%}
+ #task.word-problem,.word-equation,#quest:has(.word-problem) #instruction{font-size:clamp(16px,3dvh,23px)}
+ .word-card{padding:10px;gap:4px}
+ #task.word-problem + #answers button{font-size:20px;min-height:44px}
+}
 </style>
 <section id="lobby"><h1>✈︎ NUMBRI<span>LEND</span></h1><div id="tiles"></div></section>
 <dialog id="settings"><form id="preferences">
@@ -351,6 +360,9 @@ body:not(.disks) .place-card .dots{grid-template-columns:repeat(5,minmax(0,1fr))
 <label>RASKUSASTE<select name="difficulty"><option value="1">LIHTNE</option><option value="2">KESKMINE</option><option value="3">RASKE</option></select></label>
 <label>TÄPPIDE NÄITAMISE AEG<select name="seconds"><option value="0.5">0,5 S</option><option value="1">1 S</option><option value="2">2 S</option><option value="4">4 S</option><option value="6">6 S</option><option value="8" selected>8 S</option></select></label>
 <label>SUURIM TÄPPIDE ARV<select name="dots"><option>5</option><option selected>10</option><option>20</option></select></label>
+<label>TEKSTÜLESANDE VASTUSE KUVAMISE AEG<select name="wordDelay">
+<option value="0">KÄSITSI</option><option value="3">3 S</option><option value="5">5 S</option><option value="10">10 S</option><option value="15">15 S</option><option value="30">30 S</option>
+</select></label>
 <label>LUBA VIHJEID<input type="checkbox" name="help" checked></label>
 <button type="button" id="cancelPrefs">TAGASI</button><button class="primary">SALVESTA</button>
 </form></dialog>
@@ -1276,7 +1288,7 @@ function correct(message="✓ ÕIGE!"){
   task.inert=answers.inert=true
   if(game===11)audio.pause()
   tip.hidden=advice.hidden=true
-  timeout=setTimeout(()=>{
+  function advance(){
     if(score<steps){question();return}
     clearTimers()
     task.replaceChildren()
@@ -1288,7 +1300,18 @@ function correct(message="✓ ÕIGE!"){
     report(true,summary)
     again.hidden=false
     again.focus()
-  },game===12?3000:950)
+  }
+  if(game===12){
+    answers.replaceChildren()
+    answers.inert=false
+    const next=button(answers,score<steps?"JÄRGMINE ÜLESANNE":"VAATA KOKKUVÕTET",advance)
+    next.className="primary"
+    next.id="word-next"
+    next.setAttribute("aria-describedby","result")
+    next.focus()
+    const seconds=Number(form.elements.wordDelay.value)
+    if(seconds>0)timeout=setTimeout(advance,seconds*1000)
+  }else timeout=setTimeout(advance,950)
 }
 function optionsFor(x,max,min=1){
   const start=Math.max(min,Math.min(x-rand(3,0),max-3))
@@ -1561,7 +1584,7 @@ function wordProblem(){
   task.classList.add("word-problem")
   task.replaceChildren(card)
   title.textContent="KIRJUTA MÕLEMA TEHTE TULEMUS JA LÕPPVASTUS."
-  advice.textContent="ARVUTA KÕIGEPEALT ESIMENE TEHE. SIIS ARVUTA TEINE."
+  tip.hidden=true
   firstAnswer.addEventListener("input",()=>{carried.textContent=firstAnswer.value||"□";report(false,"")})
   for(const input of [secondAnswer,finalAnswer])input.addEventListener("input",()=>report(false,""))
   const check=button(answers,"KONTROLLI",()=>{
@@ -1571,7 +1594,7 @@ function wordProblem(){
     if(Number(firstAnswer.value)!==after)return wrong("KONTROLLI ESIMEST TEHET.")
     if(Number(secondAnswer.value)!==left)return wrong("KONTROLLI TEIST TEHET.")
     if(Number(finalAnswer.value)!==left)return wrong("KONTROLLI LÕPPVASTUST.")
-    correct("✓ 1. TEHE: "+start+" + "+added+" = "+after+".\\n2. TEHE: "+after+" − "+given+" = "+left+".\\nLÕPPVASTUS: "+finalPrefix+left+finalSuffix)
+    correct("✓ 1. TEHE: "+start+" + "+added+" = "+after+".\n2. TEHE: "+after+" − "+given+" = "+left+".\nLÕPPVASTUS: "+finalPrefix+left+finalSuffix)
   })
   check.className="primary";check.id="word-check"
   for(const input of [firstAnswer,secondAnswer,finalAnswer])input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();check.click()}})
